@@ -2,27 +2,37 @@
 
 ## What This Is For
 
-This project is a browser-based research collation tool for design students.
+This project is a browser-based research-collation tool for design students.
 
-Version 1 lets a user:
+Version 1 is the full storyboard flow:
 
-- Create, name, and switch between design projects
-- Add images and pasted text
-- Record a source as a link or title
-- View a project’s research as cards
-- Manually connect related cards
-- Retain projects, items, sources, and connections after browser reload
+1. Choose a project type
+2. Choose connection types
+3. Drop in research
+4. View the connection map
+5. Choose an output format
+6. Export
 
-Exports are required later, in this order:
+Version 1 is complete when:
 
-1. Cards
-2. Written report
-3. Mind map
-4. Audio
+- Multiple projects can be created, named, switched, and retained after reload
+- Pasted text and images can be added with sources
+- The selected project's cards appear in a connection map
+- Colour-based suggestions work in the browser
+- Users can accept, reject, or add connections manually
+- The cards output works
+
+Other connection types and exports are required later stages:
+
+- Texture, shape, and form: test separately, then add only those that work well enough
+- Mood board
+- Written report
+- Mind map
+- Audio
 
 ## Who Uses It
 
-The primary user is a design student working on their own design projects.
+The primary user is a design student working on their own projects.
 
 ## Where It Runs
 
@@ -33,109 +43,70 @@ The app runs in a modern browser:
 - Use no backend
 - Prefer plain HTML, CSS, and JavaScript
 - Store project data locally in the browser where practical
-- Avoid accounts and external services unless a feature explicitly requires them
 
-## Rules
+## Visual and Workflow Reference
 
-### Development
+- Use `storyboard.jpg` for the six-step workflow.
+- Use `design.png` for visual style: pale surfaces, thin borders, muted green accents, serif titles, restrained sans-serif labels, a left progress rail, and simple step navigation.
 
-- Build and verify one feature at a time
-- Explain every change in plain English
-- Ask before deleting or installing anything
-- Ask before deleting a project
-- Never change or override the user's git author details
-- Do not begin the next export until the previous export works
-- Keep data export and recovery in mind
+## Projects and Research
 
-### Projects and Research Data
+- Users can create, name, switch, edit, and retain multiple projects.
+- Each project keeps its own cards, sources, and connections.
+- Export data only from the selected project.
+- Ask before deleting a project or deleting research items.
+- Every image or text card retains a source link or title.
+- When pasted from Safari, inspect copied web-image clipboard data for a real web address.
+- If found, suggest it in an editable source field.
+- If none is found, ask for the page link.
+- Never invent a source or claim an image address identifies the creator.
 
-- Users must be able to create, name, and switch projects
-- Each project must keep its own cards, sources, and links
-- Project data must remain available after browser reload
-- Every image or text note must retain a source
-- Sources may be links or titles
-- Users must be able to view, edit, and remove items
-- Card relationships must be manually created and reversible
-- Do not silently discard source information
-- Keep original notes separate from arranged or exported content
-- Deleting a project requires explicit confirmation
+## Connections
 
-### Cards
+- Build colour suggestions first.
+- Images and image analysis stay in the browser and must not be sent to external services.
+- Explain why each colour, and later visual characteristic, suggests a connection.
+- Users can accept or reject suggestions and add or remove connections manually.
+- Test texture, shape, and form separately before building each one.
+- Add only a tested connection type that works well enough; for each type that does not, explain why and ask what to do.
 
-- Make cards readable and easy to compare
-- Keep sources visible or easy to inspect
-- The core prototype must support:
-  - Creating, naming, and switching projects
-  - Adding an image or pasted text
-  - Adding a source link or title
-  - Viewing project items together
-  - Manually linking related cards
-  - Retaining projects and connections after browser reload
+## Export Stages
 
-### Card Export
+Build and verify one stage at a time, in this order:
 
-- Export cards from only the selected project
-- Preserve source information
-- Preserve applicable card relationships
-- Do not require the original app to open the export
+1. Physical cards
+2. Mood board
+3. Written report
+4. Mind map
+5. Audio
 
-### Written Report Export
+Export rules:
 
-- Arrange only the selected project's own notes and sources
-- Do not generate new report text
-- Preserve source links or titles
-- Keep the arrangement independently readable and saveable
+- Keep cards, mood boards, and mind maps based only on the selected project's data.
+- Physical card and mood-board exports preserve source information.
+- A written report arranges the user's own notes and sources without generating new text.
+- A mind map represents only the selected project's cards and accepted or manual connections.
+- Do not start an export stage until the previous stage works.
 
-### Mind Map Export
+### Audio
 
-- Represent only the selected project's cards and relationships
-- Retain links to source information
-- Ensure the mind map matches the current project data
-- Do not require the original app to open the export
+- Before the full audio export, run a small Safari test that converts one sentence into a downloadable audio file.
+- Only run a browser-based speech model locally.
+- Never send research text to an external speech service.
+- If the Safari test succeeds, build the downloadable audio export.
+- If it fails, explain why and ask what to do; recording the user's own voice may be offered as a backup.
 
-### Audio Export
+## Development Rules
 
-- Run a speech model in the browser
-- Never send research text to an external speech service
-- Downloading the library and model is allowed only for this feature
-- Generate audio only from the selected project's report or arrangement
-- Clearly explain privacy and browser compatibility
-- Produce and download an audio file
-- Do not include API keys
-- Provide a fallback if the browser cannot run local speech
-
-Before building the full audio export:
-
-- Create a small test in Safari
-- Turn one sentence into a downloadable audio file
-- If it does not work, explain why and ask what to do
-- Recording the user's own voice is a possible backup
-
-### Quality
-
-- Test project creation, naming, switching, and reload behavior
-- Test that one project's cards, sources, and links remain separate
-- Test that exports contain only the selected project
-- Test with images and pasted text
-- Test links and titles
-- Test browser storage
-- Test every export in a browser
-- Keep changes small and focused
-- Fix core usability before expanding features
+- Build and verify one feature at a time.
+- Explain every change in plain English.
+- Ask before deleting or installing anything.
+- Never change or override git author details.
+- Test project isolation, reload persistence, Safari clipboard sources, local image processing, and every export independently.
+- Keep changes small and focused.
 
 ## What Done Means
 
-### Version 1 Core Definition
+Core version 1 is complete only when the full storyboard flow works for multiple projects, cards and sources persist after reload, colour suggestions are explained and controllable, manual connections work, and physical card export works.
 
-Version 1 is done when:
-
-- The user can create, name, and switch between design projects
-- The user can add an image or pasted text
-- The user can enter a source link or title
-- All items from the selected project appear together as cards
-- The user can manually connect related cards
-- Projects, items, sources, and connections remain available after reload
-- Each project is isolated from every other project
-- The prototype is usable for multiple design research projects
-
-The card, written report, mind map, and audio exports are required later stages, not conditions for calling the core prototype complete.
+The connection types that pass separate testing and the remaining required exports are later stages. They do not need to block the core definition, but none should be treated as complete until individually built and tested.
