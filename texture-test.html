@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Findings — Texture Connection Test</title>
+  <style>
+    :root {
+      --blue: #6C88C4;
+      --coral: #FF5768;
+      --raspberry: #C05780;
+      --app-font: "Eurostile", "Eurostile LT Std", "Microgramma", "Michroma", "Helvetica Neue", Arial, sans-serif;
+      --line: #dfe3e8;
+      --text: #20242a;
+      --canvas: #f7f8fa;
+    }
+    * { box-sizing: border-box; font-family: var(--app-font); }
+    body { margin: 0; min-height: 100vh; background: var(--canvas); color: var(--text); }
+    .shell { width: min(980px, calc(100% - 32px)); margin: 24px auto; }
+    .panel { border: 1px solid var(--line); border-radius: 10px; background: white; padding: 22px; }
+    h1 { margin: 0 0 8px; color: var(--raspberry); font-family: var(--app-font); }
+    .intro { margin: 0 0 18px; color: #737b82; line-height: 1.5; }
+    .controls { display: flex; align-items: end; gap: 10px; margin-bottom: 14px; }
+    label { display: grid; gap: 5px; color: #4f5761; font-size: 12px; }
+    select { height: 38px; min-width: 260px; border: 1px solid var(--line); border-radius: 7px; background: white; padding: 0 10px; }
+    button { min-height: 38px; border: 1px solid var(--blue); border-radius: 7px; background: var(--blue); color: #20242a; padding: 0 14px; cursor: pointer; }
+    button:focus-visible, select:focus-visible { outline: 3px solid rgba(108,136,196,.35); outline-offset: 2px; }
+    .status { min-height: 20px; color: #737b82; font-size: 12px; }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+    .metric-note { border: 1px solid var(--line); border-radius: 8px; padding: 9px; color: #737b82; font-size: 11px; }
+    .pairs { display: grid; gap: 10px; }
+    .pair { display: grid; grid-template-columns: 92px 92px minmax(0, 1fr) 78px; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+    .pair img { width: 92px; height: 72px; object-fit: cover; border-radius: 6px; background: #eef0f2; }
+    .pair-copy { min-width: 0; }
+    .pair-copy strong { display: block; margin-bottom: 4px; color: #414750; }
+    .pair-copy span { color: #737b82; font-size: 12px; line-height: 1.35; }
+    .score { text-align: right; color: var(--raspberry); font-weight: 700; }
+    .empty { border: 1px dashed var(--line); border-radius: 8px; padding: 28px; text-align: center; color: #737b82; }
+    @media (max-width: 700px) {
+      .controls { align-items: stretch; flex-direction: column; }
+      select { width: 100%; min-width: 0; }
+      .metrics { grid-template-columns: 1fr; }
+      .pair { grid-template-columns: 72px 72px minmax(0, 1fr); }
+      .pair img { width: 72px; height: 58px; }
+      .score { grid-column: 3; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="panel">
+      <h1>Texture connection test</h1>
+      <p class="intro">A small browser-only test comparing edge strength, contrast and fine detail. It reads the selected project's saved cards locally and does not upload or download anything.</p>
+      <div class="controls">
+        <label>Project
+          <select id="projectSelect"></select>
+        </label>
+        <button id="analyseButton" type="button">Compare textures</button>
+      </div>
+      <p class="status" id="status" role="status">Reading saved projects…</p>
+      <div class="metrics">
+        <div class="metric-note"><strong>Edge strength</strong><br>How strong and frequent visual edges are.</div>
+        <div class="metric-note"><strong>Contrast</strong><br>How wide the light and dark tonal range is.</div>
+        <div class="metric-note"><strong>Fine detail</strong><br>How much small-scale visual variation is present.</div>
+      </div>
+      <div class="pairs" id="pairs"></div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'findings.projects.v1';
+      const DB_NAME = 'findings-card-storage';
+      const STORE_NAME = 'cards';
+      const projectSelect = document.querySelector('#projectSelect');
+      const analyseButton = document.querySelector('#analyseButton');
+      const status = document.querySelector('#status');
+      const pairs = document.querySelector('#pairs');
+      let projects = [];
+
+      function openDatabase() {
+        return new Promise((resolve, reject) => {
+          const request = indexedDB.open(DB_NAME, 1);
+          request.onupgradeneeded = () => {
+            const db = request.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          };
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+      }
+
+      function readCards(db, projectId) {
+        return new Promise((resolve, reject) => {
+          const transaction = db.transaction(STORE_NAME, 'readonly');
+          const request = transaction.objectStore(STORE_NAME).getAll();
+          request.onsuccess = () => resolve(request.result.filter(card => card.projectId === projectId && card.type === 'image').sort((a, b) => a.createdAt - b.createdAt));
+          request.onerror = () => reject(request.error);
+        });
+      }
+
+      function loadProjects() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          projects = saved && Array.isArray(saved.projects) ? saved.projects : [];
+          projectSelect.replaceChildren();
+          projects.forEach(project => {
+            const option = document.createElement('option');
+            option.value = project.id;
+            option.textContent = project.name || 'Untitled project';
+            projectSelect.append(option);
+          });
+          if (saved && saved.activeId && projects.some(project => project.id === saved.activeId)) {
+            projectSelect.value = saved.activeId;
+          }
+          if (!projects.length) {
+            status.textContent = 'No saved projects found in this browser location.';
+            analyseButton.disabled = true;
+          } else {
+            status.textContent = 'Saved projects found. Choose one and compare textures.';
+          }
+        } catch (_) {
+          status.textContent = 'Saved project data could not be read.';
+          analyseButton.disabled = true;
+        }
+      }
+
+      function loadImage(card) {
+        const source = card.cutoutDataUrl
+          || card.imageDataUrl
+          || (typeof card.content === 'string' && card.content.startsWith('data:image/') ? card.content : '');
+        if (!source) return Promise.reject(new Error('No image data'));
+        return new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = () => reject(new Error('Image could not be decoded'));
+          image.src = source;
+        });
+      }
+
+      function measureTexture(image) {
+        const size = 96;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const context = canvas.getContext('2d', { willReadFrequently: true });
+        context.drawImage(image, 0, 0, size, size);
+        const data = context.getImageData(0, 0, size, size).data;
+        const grey = new Float32Array(size * size);
+        let luminanceSum = 0;
+
+        for (let i = 0, p = 0; i < data.length; i += 4, p += 1) {
+          const value = data[i] * 0.2126 + data[i + 1] * 0.7152 + data[i + 2] * 0.0722;
+          grey[p] = value;
+          luminanceSum += value;
+        }
+
+        const mean = luminanceSum / grey.length;
+        let contrastSquared = 0;
+        let edgeMagnitude = 0;
+        let fineDetail = 0;
+
+        for (let y = 0; y < size; y += 1) {
+          for (let x = 0; x < size; x += 1) {
+            const index = y * size + x;
+            const value = grey[index];
+            contrastSquared += (value - mean) * (value - mean);
+
+            if (x > 0 && y > 0 && x < size - 1 && y < size - 1) {
+              const gx = grey[index + 1] - grey[index - 1];
+              const gy = grey[index + size] - grey[index - size];
+              const magnitude = Math.sqrt(gx * gx + gy * gy);
+              edgeMagnitude += magnitude;
+
+              const laplacian = Math.abs(4 * value - grey[index - 1] - grey[index + 1] - grey[index - size] - grey[index + size]);
+              fineDetail += laplacian;
+            }
+          }
+        }
+
+        const contrast = Math.sqrt(contrastSquared / grey.length);
+        edgeMagnitude /= (size - 2) * (size - 2);
+        fineDetail /= (size - 2) * (size - 2);
+
+        return {
+          contrast: contrast / 128,
+          edgeStrength: Math.min(1, edgeMagnitude / 180),
+          fineDetail: Math.min(1, fineDetail / 100)
+        };
+      }
+
+      function cardLabel(card, index) {
+        if (card.source && card.source.trim()) return card.source.trim();
+        return `Image ${index + 1}`;
+      }
+
+      function explainSimilarity(a, b) {
+        const averageFine = (a.fineDetail + b.fineDetail) / 2;
+        const averageEdge = (a.edgeStrength + b.edgeStrength) / 2;
+        const averageContrast = (a.contrast + b.contrast) / 2;
+
+        if (averageFine > 0.45 && averageEdge > 0.35) return 'Both have fine, repeated detail and strong edge activity.';
+        if (averageEdge < 0.22 && averageContrast < 0.28) return 'Both are visually smooth, with soft edges and low contrast.';
+        if (averageContrast > 0.58) return 'Both have strong tonal contrast and prominent visual variation.';
+        if (averageEdge > 0.45) return 'Both have noticeable edge detail and similar visual structure.';
+        if (averageFine < 0.25) return 'Both contain mostly broad, low-detail areas rather than fine texture.';
+        return 'Both have a reasonably close balance of detail, contrast and edge strength.';
+      }
+
+      async function analyse() {
+        const projectId = projectSelect.value;
+        const project = projects.find(item => item.id === projectId);
+        pairs.replaceChildren();
+        if (!project) {
+          status.textContent = 'Choose a saved project first.';
+          return;
+        }
+
+        status.textContent = 'Opening saved images locally…';
+        analyseButton.disabled = true;
+        try {
+          const db = await openDatabase();
+          const cards = await readCards(db, projectId);
+          if (cards.length < 2) {
+            pairs.innerHTML = '<div class="empty">Add at least two image cards to compare texture.</div>';
+            status.textContent = 'This project does not have enough image cards.';
+            analyseButton.disabled = false;
+            db.close();
+            return;
+          }
+
+          const measured = [];
+          for (let index = 0; index < cards.length; index += 1) {
+            try {
+              const image = await loadImage(cards[index]);
+              measured.push({ card: cards[index], index, image, metrics: measureTexture(image) });
+              status.textContent = `Analysed ${index + 1} of ${cards.length} images.`;
+            } catch (_) {
+              measured.push({ card: cards[index], index, image: null, metrics: null });
+            }
+          }
+
+          const valid = measured.filter(item => item.image && item.metrics);
+          const ranked = [];
+          for (let i = 0; i < valid.length; i += 1) {
+            for (let j = i + 1; j < valid.length; j += 1) {
+              const a = valid[i];
+              const b = valid[j];
+              const distance = Math.sqrt(
+                (a.metrics.edgeStrength - b.metrics.edgeStrength) ** 2 +
+                (a.metrics.contrast - b.metrics.contrast) ** 2 +
+                (a.metrics.fineDetail - b.metrics.fineDetail) ** 2
+              );
+              const score = Math.max(0, Math.min(100, Math.round((1 - distance / 1.25) * 100)));
+              ranked.push({ a, b, score, distance });
+            }
+          }
+
+          ranked.sort((x, y) => y.score - x.score);
+          pairs.replaceChildren();
+          if (!ranked.length) {
+            pairs.innerHTML = '<div class="empty">No decoded image pairs were available for comparison.</div>';
+          } else {
+            ranked.forEach(result => {
+              const row = document.createElement('article');
+              row.className = 'pair';
+
+              const imageA = document.createElement('img');
+              imageA.src = result.a.image.src;
+              imageA.alt = cardLabel(result.a.card, result.a.index);
+
+              const imageB = document.createElement('img');
+              imageB.src = result.b.image.src;
+              imageB.alt = cardLabel(result.b.card, result.b.index);
+
+              const copy = document.createElement('div');
+              copy.className = 'pair-copy';
+              const title = document.createElement('strong');
+              title.textContent = `${cardLabel(result.a.card, result.a.index)} — ${cardLabel(result.b.card, result.b.index)}`;
+              const reason = document.createElement('span');
+              reason.textContent = explainSimilarity(result.a.metrics, result.b.metrics);
+              copy.append(title, reason);
+
+              const score = document.createElement('div');
+              score.className = 'score';
+              score.textContent = `${result.score}%`;
+
+              row.append(imageA, imageB, copy, score);
+              pairs.append(row);
+            });
+          }
+
+          status.textContent = `Compared ${valid.length} decoded images. This is a simple ranking, not a semantic texture classification.`;
+          db.close();
+        } catch (_) {
+          status.textContent = 'The saved image database could not be read in this browser location.';
+        } finally {
+          analyseButton.disabled = false;
+        }
+      }
+
+      analyseButton.addEventListener('click', analyse);
+      projectSelect.addEventListener('change', () => {
+        pairs.replaceChildren();
+        status.textContent = 'Project selected. Choose “Compare textures”.';
+      });
+      loadProjects();
+    })();
+  </script>
+</body>
+</html>
