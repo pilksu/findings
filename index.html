@@ -409,6 +409,114 @@
       cursor: pointer;
     }
 
+    .map-layout {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .map-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+
+    .manual-link-controls {
+      display: grid;
+      grid-template-columns: minmax(120px, 1fr) minmax(120px, 1fr) auto;
+      gap: 8px;
+    }
+
+    .map-canvas {
+      position: relative;
+      min-height: 330px;
+      border: 1px solid #edf0f2;
+      border-radius: 8px;
+      background: #fbfcfc;
+      overflow: hidden;
+    }
+
+    .map-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .map-node {
+      position: absolute;
+      width: 132px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(44, 55, 65, 0.05);
+      text-align: left;
+    }
+
+    .map-node img {
+      width: 100%;
+      height: 92px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .map-node-body {
+      padding: 7px;
+      min-height: 48px;
+    }
+
+    .map-node-name {
+      display: block;
+      font-size: 11px;
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .palette-strip {
+      display: flex;
+      gap: 3px;
+      margin-top: 6px;
+    }
+
+    .palette-swatch {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .suggestions-panel {
+      margin-top: 12px;
+      border: 1px solid #edf0f2;
+      border-radius: 8px;
+      max-height: 210px;
+      overflow: auto;
+    }
+
+    .suggestion-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 9px 10px;
+      border-bottom: 1px solid #edf0f2;
+    }
+
+    .suggestion-row:last-child { border-bottom: 0; }
+
+    .suggestion-copy { font-size: 12px; color: #4f5761; }
+
+    .shared-colours { display: inline-flex; gap: 3px; margin: 5px 0 0 6px; vertical-align: middle; }
+
+    .suggestion-actions { display: flex; gap: 6px; }
+    .suggestion-actions .button { min-height: 32px; padding: 0 10px; }
+
     .empty-cards {
       grid-column: 1 / -1;
       min-height: 120px;
@@ -446,6 +554,9 @@
       .research-input { grid-template-columns: 1fr; }
       .card-tools { grid-template-columns: 1fr; }
       .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .map-toolbar { grid-template-columns: 1fr; }
+      .manual-link-controls { grid-template-columns: 1fr 1fr auto; }
+      .map-canvas { min-height: 290px; }
     }
   </style>
 </head>
@@ -538,6 +649,29 @@
           </div>
         </div>
 
+        <div id="stepMap" class="hidden">
+          <div class="step-count">04 / 06</div>
+          <h1>Review your connection map</h1>
+          <p class="subtitle">Colour suggestions stay in this browser. Accept, reject, or add a link.</p>
+
+          <div class="map-layout">
+            <div class="map-toolbar">
+              <p class="research-status" id="mapStatus" role="status">Analysing local images…</p>
+              <div class="manual-link-controls">
+                <select id="manualLinkFrom" aria-label="Link from card"></select>
+                <select id="manualLinkTo" aria-label="Link to card"></select>
+                <button class="button primary" id="addManualLink" type="button">Add link</button>
+              </div>
+            </div>
+
+            <div class="map-canvas" id="mapCanvas">
+              <svg class="map-lines" id="mapLines" aria-hidden="true"></svg>
+            </div>
+
+            <div class="suggestions-panel" id="suggestionsPanel"></div>
+          </div>
+        </div>
+
         <div id="stepPlaceholder" class="hidden">
           <div class="step-count" id="placeholderCount">02 / 06</div>
           <h1 id="placeholderTitle">Choose connections</h1>
@@ -569,6 +703,7 @@
       const deleteProjectButton = document.querySelector('#deleteProjectButton');
       const stepProject = document.querySelector('#stepProject');
       const stepResearch = document.querySelector('#stepResearch');
+      const stepMap = document.querySelector('#stepMap');
       const stepPlaceholder = document.querySelector('#stepPlaceholder');
       const progressItems = [...document.querySelectorAll('.progress-item')];
       const backButton = document.querySelector('#backButton');
@@ -581,6 +716,13 @@
       const addTextButton = document.querySelector('#addTextButton');
       const dropZone = document.querySelector('#dropZone');
       const imageFile = document.querySelector('#imageFile');
+      const mapCanvas = document.querySelector('#mapCanvas');
+      const mapLines = document.querySelector('#mapLines');
+      const mapStatus = document.querySelector('#mapStatus');
+      const suggestionsPanel = document.querySelector('#suggestionsPanel');
+      const manualLinkFrom = document.querySelector('#manualLinkFrom');
+      const manualLinkTo = document.querySelector('#manualLinkTo');
+      const addManualLink = document.querySelector('#addManualLink');
       let cardDb = null;
       const imageUrls = new Map();
 
@@ -641,6 +783,64 @@
         });
       }
 
+      async function verifyImageDecodes(source) {
+        const objectUrl = typeof source === 'string' && source.startsWith('data:image/')
+          ? null
+          : URL.createObjectURL(source);
+        const url = objectUrl || source;
+        try {
+          await new Promise((resolve, reject) => {
+            const image = new Image();
+            image.onload = resolve;
+            image.onerror = () => reject(new Error('Image format could not be decoded by this browser'));
+            image.src = url;
+          });
+        } finally {
+          if (objectUrl) URL.revokeObjectURL(objectUrl);
+        }
+      }
+
+      function blobToDataUrl(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      async function normaliseImageCard(card) {
+        if (card.type !== 'image' || !card.content) return false;
+        if (typeof card.content === 'string') {
+          if (card.content.startsWith('data:image/')) {
+            card.imageDataUrl = card.content;
+            card.contentType = card.contentType || card.content.slice(5, card.content.indexOf(';'));
+            return false;
+          }
+          return false;
+        }
+
+        let blob = card.content;
+        if (blob instanceof ArrayBuffer) {
+          blob = new Blob([blob], { type: card.contentType || 'image/jpeg' });
+        } else if (typeof Blob !== 'undefined' && !(blob instanceof Blob) && blob && typeof blob === 'object') {
+          try {
+            blob = new Blob([blob], { type: card.contentType || 'image/jpeg' });
+          } catch (_) {
+            return false;
+          }
+        }
+
+        if (typeof Blob !== 'undefined' && blob instanceof Blob) {
+          card.content = await blobToDataUrl(blob);
+          card.imageDataUrl = card.content;
+          card.contentType = blob.type || card.contentType || 'image/*';
+          await dbPut(card);
+          return true;
+        }
+        return false;
+      }
+
       async function dbDelete(cardId) {
         if (!cardDb) cardDb = await openCardDb();
         return new Promise((resolve, reject) => {
@@ -654,6 +854,7 @@
       async function loadCards() {
         try {
           state.cards = await dbCards(state.activeId);
+          await Promise.all(state.cards.map(normaliseImageCard));
           renderCards();
           storageStatus.textContent = 'Saved locally';
         } catch (_) {
@@ -733,11 +934,13 @@
       function updateStep() {
         const isProjectStep = state.step === 0;
         const isResearchStep = state.step === 2;
+        const isMapStep = state.step === 3;
         stepProject.classList.toggle('hidden', !isProjectStep);
         stepResearch.classList.toggle('hidden', !isResearchStep);
-        stepPlaceholder.classList.toggle('hidden', isProjectStep || isResearchStep);
+        stepMap.classList.toggle('hidden', !isMapStep);
+        stepPlaceholder.classList.toggle('hidden', isProjectStep || isResearchStep || isMapStep);
 
-        if (!isProjectStep && !isResearchStep) {
+        if (!isProjectStep && !isResearchStep && !isMapStep) {
           document.querySelector('#placeholderCount').textContent = `${String(state.step + 1).padStart(2, '0')} / 06`;
           document.querySelector('#placeholderTitle').textContent = stepTitles[state.step];
           document.querySelector('#placeholderSubtitle').textContent = stepDescriptions[state.step];
@@ -753,6 +956,7 @@
         });
 
         if (isResearchStep) loadCards();
+        if (isMapStep) loadCards().then(loadMap);
       }
 
       function createProject() {
@@ -781,7 +985,11 @@
           type,
           content,
           source,
-          createdAt: Date.now()
+          contentType: type === 'image' && content && content.type ? content.type : undefined,
+          createdAt: Date.now(),
+          colourPalette: [],
+          links: [],
+          suggestionDecisions: {}
         };
       }
 
@@ -811,9 +1019,27 @@
             const image = document.createElement('img');
             image.className = 'research-card-image';
             image.alt = 'Pasted research';
-            const url = URL.createObjectURL(card.content);
-            imageUrls.set(card.id, url);
-            image.src = url;
+            const storedDataUrl = card.imageDataUrl || (typeof card.content === 'string' && card.content.startsWith('data:image/') ? card.content : '');
+          if (storedDataUrl) {
+              image.src = storedDataUrl;
+              image.onerror = () => {
+                image.style.display = 'none';
+                const warning = document.createElement('div');
+                warning.className = 'empty-cards';
+                warning.textContent = 'Image data could not be decoded by Safari';
+                article.insertBefore(warning, body);
+              };
+            } else if (card.content && typeof Blob !== 'undefined' && card.content instanceof Blob) {
+              const url = URL.createObjectURL(card.content);
+              imageUrls.set(card.id, url);
+              image.src = url;
+            } else {
+              image.style.display = 'none';
+              const warning = document.createElement('div');
+              warning.className = 'empty-cards';
+              warning.textContent = 'Image data is missing. This is not a web address.';
+              article.insertBefore(warning, body);
+            }
             article.append(image);
           }
 
@@ -924,7 +1150,17 @@
           return;
         }
 
-        const card = makeCard('image', blob, suggestedSource);
+        try {
+          await verifyImageDecodes(blob);
+        } catch (_) {
+          researchStatus.textContent = 'Safari could not decode this image format. Try a PNG or JPG copied or uploaded from the file.';
+          return;
+        }
+
+        const dataUrl = await blobToDataUrl(blob);
+        const card = makeCard('image', dataUrl, suggestedSource);
+        card.imageDataUrl = dataUrl;
+        card.contentType = blob.type || 'image/*';
         await dbPut(card);
         state.cards.push(card);
         renderCards();
@@ -935,6 +1171,364 @@
           researchStatus.textContent = 'Image added. Enter the page link or source title on the card; this app has not guessed a source.';
         }
       }
+
+      function rgbDistance(a, b) {
+        return Math.sqrt((a[0]-b[0])**2 + (a[1]-b[1])**2 + (a[2]-b[2])**2);
+      }
+
+      function rgbHex(rgb) {
+        return '#' + rgb.map(value => value.toString(16).padStart(2, '0')).join('');
+      }
+
+      async function analyseColourPalette(blob) {
+        const url = typeof blob === 'string' && blob.startsWith('data:image/')
+          ? blob
+          : URL.createObjectURL(blob);
+        try {
+          const image = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error('Could not read image'));
+            img.src = url;
+          });
+
+          const canvas = document.createElement('canvas');
+          canvas.width = 48;
+          canvas.height = 48;
+          const context = canvas.getContext('2d', { willReadFrequently: true });
+          context.drawImage(image, 0, 0, 48, 48);
+          const pixels = context.getImageData(0, 0, 48, 48).data;
+          const buckets = new Map();
+
+          for (let i = 0; i < pixels.length; i += 4) {
+            if (pixels[i + 3] < 128) continue;
+            const rgb = [pixels[i], pixels[i + 1], pixels[i + 2]];
+            const lightness = (rgb[0] + rgb[1] + rgb[2]) / 3;
+            if (lightness > 248) continue;
+            const key = rgb.map(value => Math.round(value / 32) * 32).join('-');
+            buckets.set(key, (buckets.get(key) || 0) + 1);
+          }
+
+          const centres = [...buckets.entries()].sort((a, b) => b[1] - a[1]).map(([key]) => key.split('-').map(Number));
+          const palette = [];
+          for (const colour of centres) {
+            if (palette.every(existing => rgbDistance(existing, colour) > 42)) palette.push(colour);
+            if (palette.length === 4) break;
+          }
+          return palette;
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      }
+
+      function pairKey(a, b) {
+        return [a, b].sort().join('|');
+      }
+
+      function cardName(card) {
+        return card.source || (card.type === 'text' ? card.content.slice(0, 28) : 'Pasted image');
+      }
+
+      function findSharedColours(a, b) {
+        const matches = [];
+        (a.colourPalette || []).forEach(colA => {
+          (b.colourPalette || []).forEach(colB => {
+            const distance = rgbDistance(colA, colB);
+            if (distance <= 80) {
+              const existing = matches.find(match => rgbDistance(match, colA) < 28);
+              if (!existing) matches.push(colA);
+            }
+          });
+        });
+        return matches.slice(0, 3);
+      }
+
+      function ensureCardLinkFields(card) {
+        if (!Array.isArray(card.links)) card.links = [];
+        if (!card.suggestionDecisions || typeof card.suggestionDecisions !== 'object') card.suggestionDecisions = {};
+      }
+
+      async function saveColourChoices() {
+        await Promise.all(state.cards.map(dbPut));
+        mapStatus.textContent = 'Your choices are saved locally.';
+      }
+
+      async function analyseMissingPalettes() {
+        const images = state.cards.filter(card => card.type === 'image');
+        let changed = false;
+        for (const card of images) {
+          ensureCardLinkFields(card);
+          if (!Array.isArray(card.colourPalette) || card.colourPalette.length === 0) {
+            try {
+              card.colourPalette = await analyseColourPalette(card.content);
+              await dbPut(card);
+              changed = true;
+            } catch (_) {
+              card.colourPalette = [];
+            }
+          }
+        }
+        if (changed) mapStatus.textContent = 'Colour analysis updated.';
+      }
+
+      async function setSuggestionDecision(cardA, cardB, decision) {
+        ensureCardLinkFields(cardA);
+        ensureCardLinkFields(cardB);
+        const key = pairKey(cardA.id, cardB.id);
+        cardA.suggestionDecisions[key] = decision;
+        cardB.suggestionDecisions[key] = decision;
+
+        if (decision === 'accepted') {
+          if (!cardA.links.includes(cardB.id)) cardA.links.push(cardB.id);
+          if (!cardB.links.includes(cardA.id)) cardB.links.push(cardA.id);
+        }
+
+        await Promise.all([dbPut(cardA), dbPut(cardB)]);
+        await loadMap();
+      }
+
+      async function removeLink(cardA, cardB) {
+        ensureCardLinkFields(cardA);
+        ensureCardLinkFields(cardB);
+        cardA.links = cardA.links.filter(id => id !== cardB.id);
+        cardB.links = cardB.links.filter(id => id !== cardA.id);
+        const key = pairKey(cardA.id, cardB.id);
+        if (cardA.suggestionDecisions[key] === 'accepted') {
+          delete cardA.suggestionDecisions[key];
+          delete cardB.suggestionDecisions[key];
+        }
+        await Promise.all([dbPut(cardA), dbPut(cardB)]);
+        await loadMap();
+      }
+
+      function renderManualLinkOptions(images) {
+        manualLinkFrom.replaceChildren();
+        manualLinkTo.replaceChildren();
+        images.forEach(card => {
+          const from = document.createElement('option');
+          from.value = card.id;
+          from.textContent = cardName(card);
+          manualLinkFrom.append(from);
+
+          const to = document.createElement('option');
+          to.value = card.id;
+          to.textContent = cardName(card);
+          manualLinkTo.append(to);
+        });
+        if (images.length > 1) manualLinkTo.selectedIndex = 1;
+      }
+
+      function linkLine(cardA, cardB) {
+        const nodeA = mapCanvas.querySelector(`[data-node-id="${CSS.escape(cardA.id)}"]`);
+        const nodeB = mapCanvas.querySelector(`[data-node-id="${CSS.escape(cardB.id)}"]`);
+        if (!nodeA || !nodeB) return;
+
+        const canvasRect = mapCanvas.getBoundingClientRect();
+        const rectA = nodeA.getBoundingClientRect();
+        const rectB = nodeB.getBoundingClientRect();
+        const x1 = rectA.left - canvasRect.left + rectA.width / 2;
+        const y1 = rectA.top - canvasRect.top + rectA.height / 2;
+        const x2 = rectB.left - canvasRect.left + rectB.width / 2;
+        const y2 = rectB.top - canvasRect.top + rectB.height / 2;
+
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', x1);
+        line.setAttribute('y1', y1);
+        line.setAttribute('x2', x2);
+        line.setAttribute('y2', y2);
+        line.setAttribute('stroke', '#9ab6ab');
+        line.setAttribute('stroke-width', '2');
+        mapLines.append(line);
+      }
+
+      async function loadMap() {
+        const images = state.cards.filter(card => card.type === 'image');
+        mapCanvas.querySelectorAll('.map-node').forEach(node => node.remove());
+        mapLines.replaceChildren();
+        suggestionsPanel.replaceChildren();
+
+        if (!images.length) {
+          mapStatus.textContent = 'Add at least two images to see colour connections.';
+          renderManualLinkOptions([]);
+          return;
+        }
+
+        mapStatus.textContent = 'Analysing images in this browser…';
+        await analyseMissingPalettes();
+        renderManualLinkOptions(images);
+
+        const width = mapCanvas.clientWidth || 820;
+        const height = mapCanvas.clientHeight || 330;
+        const columns = Math.max(2, Math.ceil(Math.sqrt(images.length)));
+
+        images.forEach((card, index) => {
+          const node = document.createElement('article');
+          node.className = 'map-node';
+          node.dataset.nodeId = card.id;
+          const col = index % columns;
+          const row = Math.floor(index / columns);
+          const left = 24 + col * ((width - 180) / Math.max(1, columns - 1));
+          const top = 24 + row * Math.min(150, (height - 170) / Math.max(1, Math.ceil(images.length / columns) - 1));
+          node.style.left = `${Math.min(left, width - 156)}px`;
+          node.style.top = `${Math.min(top, height - 155)}px`;
+
+          const storedDataUrl = card.imageDataUrl || (typeof card.content === 'string' && card.content.startsWith('data:image/') ? card.content : '');
+          const imageUrl = storedDataUrl
+            ? storedDataUrl
+            : (card.content && typeof Blob !== 'undefined' && card.content instanceof Blob
+              ? URL.createObjectURL(card.content)
+              : '');
+          if (!imageUrl) return;
+          const image = document.createElement('img');
+          image.src = imageUrl;
+          image.alt = 'Pasted research';
+
+          const body = document.createElement('div');
+          body.className = 'map-node-body';
+          const name = document.createElement('span');
+          name.className = 'map-node-name';
+          name.textContent = cardName(card);
+          const palette = document.createElement('div');
+          palette.className = 'palette-strip';
+          (card.colourPalette || []).forEach(colour => {
+            const swatch = document.createElement('span');
+            swatch.className = 'palette-swatch';
+            swatch.style.background = rgbHex(colour);
+            palette.append(swatch);
+          });
+          body.append(name, palette);
+          node.append(image, body);
+          mapCanvas.append(node);
+        });
+
+        requestAnimationFrame(() => {
+          mapLines.setAttribute('viewBox', `0 0 ${mapCanvas.clientWidth} ${mapCanvas.clientHeight}`);
+
+          const seenLinks = new Set();
+          images.forEach(cardA => {
+            ensureCardLinkFields(cardA);
+            cardA.links.forEach(id => {
+              const cardB = images.find(card => card.id === id);
+              if (!cardB) return;
+              const key = pairKey(cardA.id, cardB.id);
+              if (seenLinks.has(key)) return;
+              seenLinks.add(key);
+              linkLine(cardA, cardB);
+            });
+          });
+        });
+
+        const suggestions = [];
+        for (let i = 0; i < images.length; i += 1) {
+          for (let j = i + 1; j < images.length; j += 1) {
+            const cardA = images[i];
+            const cardB = images[j];
+            ensureCardLinkFields(cardA);
+            ensureCardLinkFields(cardB);
+            const key = pairKey(cardA.id, cardB.id);
+            const decision = cardA.suggestionDecisions[key];
+            if (decision === 'accepted' || decision === 'rejected') continue;
+            if (cardA.links.includes(cardB.id)) continue;
+            const shared = findSharedColours(cardA, cardB);
+            if (shared.length) suggestions.push({ cardA, cardB, shared });
+          }
+        }
+
+        if (!suggestions.length) {
+          const empty = document.createElement('div');
+          empty.className = 'suggestion-row';
+          empty.innerHTML = '<span class="suggestion-copy">No new colour similarities found. You can add a link manually above.</span>';
+          suggestionsPanel.append(empty);
+        }
+
+        suggestions.forEach(({ cardA, cardB, shared }) => {
+          const key = pairKey(cardA.id, cardB.id);
+          const row = document.createElement('div');
+          row.className = 'suggestion-row';
+
+          const copy = document.createElement('div');
+          copy.className = 'suggestion-copy';
+          copy.textContent = `${cardName(cardA)} and ${cardName(cardB)} share similar colours. `;
+
+          const swatches = document.createElement('span');
+          swatches.className = 'shared-colours';
+          shared.forEach(colour => {
+            const swatch = document.createElement('span');
+            swatch.className = 'palette-swatch';
+            swatch.style.background = rgbHex(colour);
+            swatches.append(swatch);
+          });
+          copy.append(swatches);
+
+          const actions = document.createElement('div');
+          actions.className = 'suggestion-actions';
+          const accept = document.createElement('button');
+          accept.type = 'button';
+          accept.className = 'button primary';
+          accept.textContent = 'Accept';
+          accept.addEventListener('click', () => setSuggestionDecision(cardA, cardB, 'accepted'));
+
+          const reject = document.createElement('button');
+          reject.type = 'button';
+          reject.className = 'button';
+          reject.textContent = 'Reject';
+          reject.addEventListener('click', () => setSuggestionDecision(cardA, cardB, 'rejected'));
+
+          actions.append(accept, reject);
+          row.append(copy, actions);
+          suggestionsPanel.append(row);
+        });
+
+        const linkedPairs = [];
+        const seen = new Set();
+        images.forEach(cardA => {
+          (cardA.links || []).forEach(id => {
+            const cardB = images.find(card => card.id === id);
+            if (!cardB) return;
+            const key = pairKey(cardA.id, cardB.id);
+            if (seen.has(key)) return;
+            seen.add(key);
+            linkedPairs.push([cardA, cardB]);
+          });
+        });
+
+        linkedPairs.forEach(([cardA, cardB]) => {
+          const key = pairKey(cardA.id, cardB.id);
+          const acceptedSuggestion = cardA.suggestionDecisions[key] === 'accepted';
+          const row = document.createElement('div');
+          row.className = 'suggestion-row';
+          const copy = document.createElement('div');
+          copy.className = 'suggestion-copy';
+          copy.textContent = `${acceptedSuggestion ? 'Accepted colour link' : 'Manual link'}: ${cardName(cardA)} — ${cardName(cardB)}`;
+          const actions = document.createElement('div');
+          actions.className = 'suggestion-actions';
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'button danger';
+          remove.textContent = 'Remove';
+          remove.addEventListener('click', () => removeLink(cardA, cardB));
+          actions.append(remove);
+          row.append(copy, actions);
+          suggestionsPanel.append(row);
+        });
+
+        mapStatus.textContent = `${images.length} image${images.length === 1 ? '' : 's'} analysed locally. ${suggestions.length} colour suggestion${suggestions.length === 1 ? '' : 's'}.`;
+      }
+
+      addManualLink.addEventListener('click', async () => {
+        const from = state.cards.find(card => card.id === manualLinkFrom.value);
+        const to = state.cards.find(card => card.id === manualLinkTo.value);
+        if (!from || !to || from.id === to.id) {
+          mapStatus.textContent = 'Choose two different images.';
+          return;
+        }
+        ensureCardLinkFields(from);
+        ensureCardLinkFields(to);
+        if (!from.links.includes(to.id)) from.links.push(to.id);
+        if (!to.links.includes(from.id)) to.links.push(from.id);
+        await Promise.all([dbPut(from), dbPut(to)]);
+        await loadMap();
+      });
 
       addTextButton.addEventListener('click', addTextCard);
 
