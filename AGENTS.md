@@ -47,13 +47,16 @@ The app runs in a modern browser:
 ## Visual and Workflow Reference
 
 - Use `storyboard.jpg` for the six-step workflow.
-- Use `design.png` for visual style: pale surfaces, thin borders, muted green accents, serif titles, restrained sans-serif labels, a left progress rail, and simple step navigation.
+- Use `design.png` as the overall visual reference: pale surfaces, thin borders, serif titles, restrained sans-serif labels, a left progress rail, and simple step navigation.
+- Use the app palette: blue `#6C88C4` for primary actions and selection, raspberry `#C05780` for secondary accents and accepted links, and coral `#FF5768` for warnings and destructive actions.
 
 ## Projects and Research
 
 - The app opens on a homepage listing every saved project.
 - Project cards show the project name, project type, card count, and last-edited time, with Open and confirmed Delete actions plus a New project button.
+- The homepage sorts projects by the most recent edit and preserves existing projects that have no saved edited time.
 - Finishing at Export 06 / 06 returns the user to the homepage.
+- Image cards include browser-only polygon cut-outs and colour-based background removal. The original image remains stored, and cut-outs persist with the card.
 - Users can create, name, switch, edit, and retain multiple projects.
 - Each project keeps its own cards, sources, and connections.
 - Export data only from the selected project.
@@ -66,8 +69,9 @@ The app runs in a modern browser:
 
 ## Connections
 
-- Build colour suggestions first.
+- Colour suggestions are built in the browser and must stay local.
 - Images and image analysis stay in the browser and must not be sent to external services.
+- The connection map supports Fit, zoom, panning, draggable cards, saved card positions, clickable loose curves, strongest-suggestion limiting, and removed-link restoration.
 - Explain why each colour, and later visual characteristic, suggests a connection.
 - Users can accept or reject suggestions and add or remove connections manually.
 - Test texture, shape, and form separately before building each one.
@@ -75,10 +79,13 @@ The app runs in a modern browser:
 
 ## Export Stages
 
-Build and verify one stage at a time, in this order:
+Built export stages:
 
-1. Physical cards
-2. Mood board
+1. Physical cards — A4 print layout, selected-project data only, and on-screen preview
+2. Mood board — A4 collage layout, source numbering, extracted colour column, cut-outs, and on-screen preview
+
+Later export stages, in this order:
+
 3. Written report
 4. Mind map
 5. Audio
@@ -110,6 +117,9 @@ Export rules:
 
 ## What Done Means
 
-Core version 1 is complete only when the full storyboard flow works for multiple projects, cards and sources persist after reload, colour suggestions are explained and controllable, manual connections work, and physical card export works.
+Core version 1 status:
 
-The connection types that pass separate testing and the remaining required exports are later stages. They do not need to block the core definition, but none should be treated as complete until individually built and tested.
+- Built: homepage and project switching, project timestamps, text and image cards, required sources, local persistence, colour suggestions, manual and accepted connections, card cut-outs, the interactive connection map, physical-card export, mood-board export, and on-screen export previews.
+- Still to verify or build: written report, mind map, and audio, in that order.
+
+The connection types that pass separate testing and the remaining required exports are later stages. They do not need to block the existing built work, but none should be treated as complete until individually built and tested.

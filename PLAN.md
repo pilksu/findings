@@ -1,6 +1,6 @@
 # Core Prototype Plan
 
-1. Build the homepage and project workflow shell.
+Completed: homepage and project workflow shell.
    - Open first on a homepage that lists saved projects with name, type, card count, and last-edited time.
    - Provide Open, confirmed Delete, and New project actions while preserving project data.
    - Make Export Finish return to the homepage.
@@ -8,24 +8,32 @@
    - Create, name, switch, and reload multiple projects with isolated data.
    - Check project isolation and confirmation before project deletion.
 
-2. Build local card input and source capture.
+Completed: local card input and source capture.
    - Add pasted text and images with editable source links or titles.
    - Test Safari clipboard web-image metadata.
    - Check that a real address is suggested and editable, while missing addresses prompt for the page link.
 
-3. Build the colour connection map first.
-   - Analyse images locally and explain each colour suggestion.
-   - Check accept, reject, and manual add/remove controls.
+3. Completed the colour connection map; keep testing later connection types separately.
+   - Analyses run locally and explain shared colours.
+   - Suggest, accept, reject/remove, and manual links work, including saved removed links.
    - Small-test texture, shape, and form separately; add any that work well enough, or explain and ask before skipping one that does not.
 
-4. Build and check exports separately, in order.
-   - Cards, from the selected project only.
-   - Mood board.
-   - Written report, arranging existing notes and sources without generating text.
-   - Mind map.
-   - Before audio, test downloading one sentence in Safari; if it succeeds, build the local audio export, otherwise explain and ask what to do.
+4. Completed exports built separately, in order.
+   - Cards: built with A4 physical-card pages and an on-screen preview.
+   - Mood board: built with collage, source numbering, colour column, cut-outs, and an on-screen preview.
 
-5. Test the complete core and later stages.
+   Later exports remain to build:
+   - Written report: arrange existing notes and sources without generating text.
+   - Mind map: represent only selected cards and accepted or manual connections.
+   - Audio: first test one downloadable Safari sentence; if it succeeds, build the local audio export, otherwise explain the result and ask what to do.
+
+5. Built interaction improvements.
+   - Homepage, project timestamps, and project deletion.
+   - Browser-only polygon and magic-background cut-outs with original restoration.
+   - Interactive map layout, zoom, pan, card dragging, saved positions, clickable lines, and removed-link restoration.
+   - Shared blue, raspberry, and coral app palette.
+
+6. Test the remaining core and later stages.
    - Reload and switch multiple projects.
    - Verify sources, privacy, colour and enabled suggestions, manual links, and every export.
    - Stop and report when a stage fails or needs a new decision.
