@@ -517,6 +517,50 @@
     .suggestion-actions { display: flex; gap: 6px; }
     .suggestion-actions .button { min-height: 32px; padding: 0 10px; }
 
+    .collate-layout,
+    .export-layout {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .output-choice {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .output-option {
+      min-height: 78px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .output-option.active {
+      border-color: var(--green-line);
+      background: var(--green-soft);
+      box-shadow: 0 0 0 2px rgba(63, 120, 103, 0.05);
+    }
+
+    .output-option strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #414750;
+    }
+
+    .output-option span {
+      color: #7b838c;
+      font-size: 12px;
+    }
+
+    .print-sheet {
+      display: none;
+    }
+
     .empty-cards {
       grid-column: 1 / -1;
       min-height: 120px;
@@ -529,6 +573,43 @@
     }
 
     .hidden { display: none !important; }
+
+    @media print {
+      @page { margin: 12mm; }
+      body { background: white; }
+      .app-shell { display: none !important; }
+      .print-sheet {
+        display: grid !important;
+        grid-template-columns: repeat(2, 82mm);
+        gap: 8mm;
+        align-content: start;
+      }
+      .print-card {
+        break-inside: avoid;
+        min-height: 58mm;
+        border: 0.5mm solid #777;
+        border-radius: 3mm;
+        overflow: hidden;
+        background: white;
+        padding: 4mm;
+        font-size: 9pt;
+      }
+      .print-card img {
+        width: 100%;
+        height: 36mm;
+        object-fit: cover;
+        display: block;
+        border-radius: 2mm;
+        margin-bottom: 3mm;
+      }
+      .print-card-text {
+        min-height: 30mm;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .print-source { margin-top: 3mm; padding-top: 2mm; border-top: 0.3mm solid #bbb; }
+      .print-links { margin-top: 2mm; color: #455; }
+    }
 
     @media (max-width: 760px) {
       .app-shell {
@@ -557,6 +638,7 @@
       .map-toolbar { grid-template-columns: 1fr; }
       .manual-link-controls { grid-template-columns: 1fr 1fr auto; }
       .map-canvas { min-height: 290px; }
+      .output-choice { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -672,6 +754,33 @@
           </div>
         </div>
 
+        <div id="stepCollate" class="hidden">
+          <div class="step-count">05 / 06</div>
+          <h1>Choose how to collate</h1>
+          <p class="subtitle">For this stage, create physical cards from the selected project.</p>
+          <div class="collate-layout">
+            <div class="output-choice">
+              <button class="output-option active" type="button" data-output="cards">
+                <strong>Physical cards</strong>
+                <span>Printable cards with images, text, sources and links</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="stepExport" class="hidden">
+          <div class="step-count">06 / 06</div>
+          <h1>Ready to export?</h1>
+          <p class="subtitle">The printable page will contain only the selected project's research cards.</p>
+          <div class="export-layout">
+            <p class="process-note">
+              <strong>Physical cards</strong>
+              A print-ready page will show each image or text, its source, and its accepted or manual connection labels.
+            </p>
+            <button class="button primary" id="printCardsButton" type="button">Create printable cards</button>
+          </div>
+        </div>
+
         <div id="stepPlaceholder" class="hidden">
           <div class="step-count" id="placeholderCount">02 / 06</div>
           <h1 id="placeholderTitle">Choose connections</h1>
@@ -690,6 +799,8 @@
     </main>
   </div>
 
+  <section class="print-sheet" id="printSheet" aria-label="Printable physical cards"></section>
+
   <script>
     (() => {
       const STORAGE_KEY = 'findings.projects.v1';
@@ -704,6 +815,8 @@
       const stepProject = document.querySelector('#stepProject');
       const stepResearch = document.querySelector('#stepResearch');
       const stepMap = document.querySelector('#stepMap');
+      const stepCollate = document.querySelector('#stepCollate');
+      const stepExport = document.querySelector('#stepExport');
       const stepPlaceholder = document.querySelector('#stepPlaceholder');
       const progressItems = [...document.querySelectorAll('.progress-item')];
       const backButton = document.querySelector('#backButton');
@@ -723,6 +836,8 @@
       const manualLinkFrom = document.querySelector('#manualLinkFrom');
       const manualLinkTo = document.querySelector('#manualLinkTo');
       const addManualLink = document.querySelector('#addManualLink');
+      const printCardsButton = document.querySelector('#printCardsButton');
+      const printSheet = document.querySelector('#printSheet');
       let cardDb = null;
       const imageUrls = new Map();
 
@@ -935,12 +1050,16 @@
         const isProjectStep = state.step === 0;
         const isResearchStep = state.step === 2;
         const isMapStep = state.step === 3;
+        const isCollateStep = state.step === 4;
+        const isExportStep = state.step === 5;
         stepProject.classList.toggle('hidden', !isProjectStep);
         stepResearch.classList.toggle('hidden', !isResearchStep);
         stepMap.classList.toggle('hidden', !isMapStep);
-        stepPlaceholder.classList.toggle('hidden', isProjectStep || isResearchStep || isMapStep);
+        stepCollate.classList.toggle('hidden', !isCollateStep);
+        stepExport.classList.toggle('hidden', !isExportStep);
+        stepPlaceholder.classList.toggle('hidden', isProjectStep || isResearchStep || isMapStep || isCollateStep || isExportStep);
 
-        if (!isProjectStep && !isResearchStep && !isMapStep) {
+        if (!isProjectStep && !isResearchStep && !isMapStep && !isCollateStep && !isExportStep) {
           document.querySelector('#placeholderCount').textContent = `${String(state.step + 1).padStart(2, '0')} / 06`;
           document.querySelector('#placeholderTitle').textContent = stepTitles[state.step];
           document.querySelector('#placeholderSubtitle').textContent = stepDescriptions[state.step];
@@ -957,6 +1076,7 @@
 
         if (isResearchStep) loadCards();
         if (isMapStep) loadCards().then(loadMap);
+        if (isExportStep) loadCards();
       }
 
       function createProject() {
@@ -1520,6 +1640,86 @@
 
         mapStatus.textContent = `${images.length} image${images.length === 1 ? '' : 's'} analysed locally. ${suggestions.length} colour suggestion${suggestions.length === 1 ? '' : 's'}.`;
       }
+
+      function connectionLabels(card) {
+        ensureCardLinkFields(card);
+        const labels = [];
+        const seen = new Set();
+
+        (card.links || []).forEach(neighbourId => {
+          const neighbour = state.cards.find(item => item.id === neighbourId);
+          if (!neighbour) return;
+          const key = pairKey(card.id, neighbour.id);
+          const accepted = card.suggestionDecisions[key] === 'accepted';
+          const label = `${accepted ? 'Accepted colour connection' : 'Manual connection'}: ${cardName(neighbour)}`;
+          if (!seen.has(label)) {
+            seen.add(label);
+            labels.push(label);
+          }
+        });
+
+        return labels;
+      }
+
+      async function createPrintableCards() {
+        await loadCards();
+        printSheet.replaceChildren();
+
+        if (!state.cards.length) {
+          const empty = document.createElement('article');
+          empty.className = 'print-card';
+          empty.textContent = 'No cards in the selected project.';
+          printSheet.append(empty);
+          window.print();
+          return;
+        }
+
+        state.cards.forEach(card => {
+          const printable = document.createElement('article');
+          printable.className = 'print-card';
+
+          if (card.type === 'image') {
+            const storedDataUrl = card.imageDataUrl
+              || (typeof card.content === 'string' && card.content.startsWith('data:image/') ? card.content : '');
+            if (storedDataUrl) {
+              const image = document.createElement('img');
+              image.src = storedDataUrl;
+              image.alt = '';
+              printable.append(image);
+            } else if (card.content && typeof Blob !== 'undefined' && card.content instanceof Blob) {
+              const image = document.createElement('img');
+              image.src = URL.createObjectURL(card.content);
+              image.alt = '';
+              printable.append(image);
+            }
+          } else {
+            const text = document.createElement('div');
+            text.className = 'print-card-text';
+            text.textContent = card.content;
+            printable.append(text);
+          }
+
+          const source = document.createElement('div');
+          source.className = 'print-source';
+          source.innerHTML = '<strong>Source:</strong> ';
+          source.append(document.createTextNode(card.source || 'Not recorded'));
+          printable.append(source);
+
+          const labels = connectionLabels(card);
+          if (labels.length) {
+            const links = document.createElement('div');
+            links.className = 'print-links';
+            links.textContent = labels.join(' · ');
+            printable.append(links);
+          }
+
+          printSheet.append(printable);
+        });
+
+        window.print();
+      }
+
+      printCardsButton.addEventListener('click', createPrintableCards);
 
       addManualLink.addEventListener('click', async () => {
         const from = state.cards.find(card => card.id === manualLinkFrom.value);
