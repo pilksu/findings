@@ -83,10 +83,10 @@ Built export stages:
 
 1. Physical cards — A4 print layout, selected-project data only, and on-screen preview
 2. Mood board — A4 collage layout, source numbering, extracted colour column, cut-outs, and on-screen preview
+3. Written report — A4 report with project details, connection groups, card sources, shared colours, and a numbered source list
 
 Later export stages, in this order:
 
-3. Written report
 4. Mind map
 5. Audio
 
@@ -120,6 +120,6 @@ Export rules:
 Core version 1 status:
 
 - Built: homepage and project switching, project timestamps, text and image cards, required sources, local persistence, colour suggestions, manual and accepted connections, card cut-outs, the interactive connection map, physical-card export, mood-board export, and on-screen export previews.
-- Still to verify or build: written report, mind map, and audio, in that order.
+- Still to verify or build: mind map and audio, in that order.
 
 The connection types that pass separate testing and the remaining required exports are later stages. They do not need to block the existing built work, but none should be treated as complete until individually built and tested.

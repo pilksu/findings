@@ -21,9 +21,9 @@ Completed: local card input and source capture.
 4. Completed exports built separately, in order.
    - Cards: built with A4 physical-card pages and an on-screen preview.
    - Mood board: built with collage, source numbering, colour column, cut-outs, and an on-screen preview.
+   - Written report: built with project details, connection groups, card sources, shared colours, and a numbered source list.
 
    Later exports remain to build:
-   - Written report: arrange existing notes and sources without generating text.
    - Mind map: represent only selected cards and accepted or manual connections.
    - Audio: first test one downloadable Safari sentence; if it succeeds, build the local audio export, otherwise explain the result and ask what to do.
 
