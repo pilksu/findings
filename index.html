@@ -968,6 +968,142 @@
       border-color: var(--blue);
     }
 
+    .export-preview-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 20px 0 10px;
+    }
+
+    .preview-zoom-controls { display: flex; align-items: center; gap: 6px; }
+    .preview-zoom-controls .button { min-width: 38px; min-height: 34px; padding: 0 10px; }
+    .preview-zoom-readout { min-width: 52px; text-align: center; color: #737b82; font-size: 12px; }
+    .export-preview-status { color: #737b82; font-size: 12px; }
+
+    .export-preview {
+      min-height: 220px;
+      max-height: 760px;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #eef0f2;
+      padding: 24px;
+    }
+
+    .preview-empty {
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #737b82;
+    }
+
+    .preview-sheet {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+    }
+
+    .preview-page.print-card-page {
+      width: 186mm;
+      height: 265mm;
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: repeat(2, 90.5mm);
+      grid-template-rows: repeat(3, 84.5mm);
+      column-gap: 3mm;
+      row-gap: 3mm;
+      align-content: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .preview-page .print-card {
+      box-sizing: border-box;
+      width: 90.5mm;
+      height: 84.5mm;
+      border: 0.5mm solid #222;
+      background: white;
+      padding: 2.5mm;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      font-size: 8.5pt;
+    }
+
+    .preview-page .print-card img,
+    .preview-page .print-image-fallback {
+      width: 100%;
+      height: 48.5mm;
+      max-height: 48.5mm;
+      object-fit: contain;
+      display: block;
+      background: #f7f8f7;
+    }
+
+    .preview-page .print-card-text { height: 48.5mm; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .preview-page .print-source,
+    .preview-page .print-links {
+      font-size: 5.5pt;
+      line-height: 1.05;
+      max-height: 3.2mm;
+      overflow: hidden;
+    }
+
+    .preview-page.mood-board-page {
+      position: relative;
+      width: 186mm;
+      height: 273mm;
+      box-sizing: border-box;
+      overflow: hidden;
+      background: white;
+      border-left: 0.5mm solid #555;
+      border-bottom: 0.5mm solid #555;
+    }
+
+    .preview-page .mood-board-title {
+      position: absolute;
+      left: 8mm;
+      top: 6mm;
+      right: 46mm;
+      font-family: var(--app-font);
+      font-size: 18pt;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-page .mood-board-collage { position:absolute; left:5mm; top:24mm; width:128mm; height:204mm; overflow:hidden; }
+    .preview-page .mood-board-colour-column { position:absolute; right:4mm; top:24mm; width:38mm; height:204mm; display:flex; flex-direction:column; justify-content:space-around; align-items:center; }
+    .preview-page .mood-board-colour-dot { width:19mm; height:19mm; border-radius:50%; border:0.25mm solid #aaa; }
+    .preview-page .mood-board-item { position:absolute; overflow:hidden; background:#f7f8f7; border:0.25mm solid #ddd; }
+    .preview-page .mood-board-item img { width:100%; height:100%; object-fit:cover; }
+    .preview-page .mood-board-number { position:absolute; left:2mm; top:2mm; width:6mm; height:6mm; border-radius:50%; display:grid; place-items:center; background:white; border:0.25mm solid #777; font-size:7pt; z-index:2; }
+    .preview-page .mood-board-note { width:100%; height:100%; box-sizing:border-box; display:grid; place-items:center; padding:3mm; font-size:11pt; }
+    .preview-page .mood-board-sources { position:absolute; left:5mm; right:5mm; bottom:5mm; height:21mm; padding-top:2mm; border-top:0.25mm solid #bbb; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-flow:column; grid-template-rows:repeat(4,1fr); gap:.5mm 3mm; font-size:5.5pt; overflow:hidden; }
+
+    .preview-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 186mm;
+      flex: 0 0 auto;
+      transform-origin: top center;
+      box-shadow: 0 8px 24px rgba(32, 36, 42, 0.18);
+      background: white;
+    }
+
+    .preview-page-label {
+      width: 186mm;
+      padding: 0 0 7px;
+      color: #737b82;
+      font-size: 11px;
+      text-align: center;
+    }
+
     #printCardsButton.export-print-button:active {
       transform: translateY(0);
       box-shadow: none;
@@ -1557,7 +1693,18 @@
               <strong>Physical cards</strong>
               A print-ready page will show each image or text, its source, and its accepted or manual connection labels.
             </p>
-            <button class="button primary export-print-button" id="printCardsButton" type="button">Create printable cards</button>
+            <div class="export-preview-controls">
+              <span class="export-preview-status" id="exportPreviewStatus" role="status">Preparing preview…</span>
+              <div class="preview-zoom-controls" aria-label="Preview zoom">
+                <button class="button" id="previewZoomOut" type="button" aria-label="Zoom out">−</button>
+                <span class="preview-zoom-readout" id="previewZoomReadout">Fit</span>
+                <button class="button" id="previewZoomIn" type="button" aria-label="Zoom in">+</button>
+              </div>
+            </div>
+            <div class="export-preview" id="exportPreview">
+              <div class="preview-sheet" id="previewSheet"></div>
+            </div>
+            <button class="button primary export-print-button" id="printCardsButton" type="button">Print or save as PDF</button>
           </div>
         </div>
 
@@ -1668,6 +1815,12 @@
       const printBoard = document.querySelector('#printBoard');
       const printBoardHeading = document.querySelector('#printBoardHeading');
       const exportDescription = document.querySelector('#exportDescription');
+      const exportPreview = document.querySelector('#exportPreview');
+      const previewSheet = document.querySelector('#previewSheet');
+      const exportPreviewStatus = document.querySelector('#exportPreviewStatus');
+      const previewZoomOut = document.querySelector('#previewZoomOut');
+      const previewZoomIn = document.querySelector('#previewZoomIn');
+      const previewZoomReadout = document.querySelector('#previewZoomReadout');
       const cutoutModal = document.querySelector('#cutoutModal');
       const cutoutEditor = document.querySelector('#cutoutEditor');
       const cutoutPreview = document.querySelector('#cutoutPreview');
@@ -1677,6 +1830,9 @@
       let selectedOutput = 'cards';
       let cardDb = null;
       let cardsPrintFingerprint = '';
+      let previewZoom = 0.85;
+      let previewBuilding = false;
+      let previewFingerprint = '';
       let mapZoom = 1;
       let mapBaseWidth = 820;
       let mapBaseHeight = 520;
@@ -2102,7 +2258,7 @@
         if (isMapStep) loadCards().then(loadMap);
         if (isExportStep) {
           continueButton.textContent = 'Finish';
-          loadCards();
+          loadCards().then(updateExportPreview);
         } else {
           continueButton.textContent = 'Continue →';
         }
@@ -2373,6 +2529,7 @@
           article.append(body);
           cardsGrid.append(article);
         });
+
       }
 
       async function addTextCard() {
@@ -3484,15 +3641,87 @@
           : text;
       }
 
-      async function createPrintableCards() {
-        const originalText = printCardsButton.textContent;
-        printCardsButton.disabled = true;
-        printCardsButton.textContent = 'Preparing…';
-        exportDescription.innerHTML = '<strong>Preparing physical cards</strong> Preparing print images…';
+      function setPreviewScale(scale) {
+        previewZoom = Math.max(0.55, Math.min(1.5, scale));
+        previewZoomReadout.textContent = `${Math.round(previewZoom * 100)}%`;
+        previewSheet.querySelectorAll('.preview-page-wrap').forEach(wrap => {
+          wrap.style.width = `${186 * previewZoom}mm`;
+          wrap.style.height = `${273 * previewZoom}mm`;
+          const page = wrap.querySelector('.preview-page');
+          if (page) page.style.transform = `scale(${previewZoom})`;
+        });
+      }
 
+      async function updateExportPreview() {
+        if (state.step !== 5 || previewBuilding) return;
+        await loadCards();
+        await Promise.all(state.cards.filter(card => card.type === 'image').map(card => ensurePrintImage(card)));
+        const fingerprint = `${selectedOutput}|${activeProject()?.id || ''}|${printFingerprint(state.cards)}`;
+        if (fingerprint === previewFingerprint) return;
+
+        previewBuilding = true;
+        exportPreviewStatus.textContent = 'Preparing preview…';
         try {
           await loadCards();
           await Promise.all(state.cards.filter(card => card.type === 'image').map(card => ensurePrintImage(card)));
+          if (!state.cards.length) {
+            const empty = document.createElement('div');
+            empty.className = 'preview-empty';
+            empty.textContent = 'No cards in this project yet. Add images or text notes to see a preview.';
+            previewSheet.replaceChildren();
+            previewSheet.append(empty);
+            previewFingerprint = fingerprint;
+            exportPreviewStatus.textContent = 'No cards to preview.';
+            previewBuilding = false;
+            return;
+          }
+
+          if (selectedOutput === 'board') await createMoodBoard(false);
+          else await createPrintableCards(false);
+
+          const sourcePages = selectedOutput === 'board'
+            ? [...printBoard.querySelectorAll('.mood-board-page')]
+            : [...printSheet.querySelectorAll('.print-card-page')];
+          previewSheet.replaceChildren();
+          sourcePages.forEach((sourcePage, index) => {
+            const wrap = document.createElement('div');
+            wrap.className = 'preview-page-wrap';
+            wrap.style.width = `${186 * previewZoom}mm`;
+            wrap.style.height = `${273 * previewZoom}mm`;
+            const page = sourcePage.cloneNode(true);
+            page.className = selectedOutput === 'board'
+              ? 'preview-page mood-board-page'
+              : 'preview-page print-card-page';
+            page.style.transform = `scale(${previewZoom})`;
+            wrap.append(page);
+            const label = document.createElement('div');
+            label.className = 'preview-page-label';
+            label.textContent = `Page ${index + 1} of ${sourcePages.length}`;
+            wrap.append(label);
+            previewSheet.append(wrap);
+          });
+          previewFingerprint = fingerprint;
+          exportPreviewStatus.textContent = 'Preview ready.';
+        } catch (_) {
+          exportPreviewStatus.textContent = 'The preview could not be prepared.';
+        } finally {
+          previewBuilding = false;
+        }
+      }
+
+      async function createPrintableCards(openPrint = true) {
+        const originalText = printCardsButton.textContent;
+        if (openPrint) {
+          printCardsButton.disabled = true;
+          printCardsButton.textContent = 'Preparing…';
+          exportDescription.innerHTML = '<strong>Preparing physical cards</strong> Preparing print images…';
+        }
+
+        try {
+          if (openPrint) {
+            await loadCards();
+            await Promise.all(state.cards.filter(card => card.type === 'image').map(card => ensurePrintImage(card)));
+          }
           document.body.dataset.printMode = 'cards';
           printHeading.textContent = '';
 
@@ -3564,22 +3793,26 @@
           }
 
           const prepared = await preparePrintImages(printSheet, 'print-image-fallback', (ready, total, failures) => {
-            exportDescription.innerHTML = `<strong>Preparing physical cards</strong> Preparing your cards, ${ready} of ${total} images ready${failures ? ` · ${failures} couldn't load` : ''}.`;
+            if (openPrint) exportDescription.innerHTML = `<strong>Preparing physical cards</strong> Preparing your cards, ${ready} of ${total} images ready${failures ? ` · ${failures} couldn't load` : ''}.`;
           });
 
           document.body.dataset.printMode = 'cards';
           requestAnimationFrame(() => {
-            exportDescription.innerHTML = prepared.failures
-              ? `<strong>Physical cards ready</strong> ${prepared.failures} image${prepared.failures === 1 ? '' : 's'} couldn't load; the print window is open.`
-              : '<strong>Physical cards ready</strong> The print window is open.';
-            printCardsButton.disabled = false;
-            printCardsButton.textContent = originalText;
-            window.print();
+            if (openPrint) {
+              exportDescription.innerHTML = prepared.failures
+                ? `<strong>Physical cards ready</strong> ${prepared.failures} image${prepared.failures === 1 ? '' : 's'} couldn't load; the print window is open.`
+                : '<strong>Physical cards ready</strong> The print window is open.';
+              printCardsButton.disabled = false;
+              printCardsButton.textContent = 'Print or save as PDF';
+              window.print();
+            }
           });
         } catch (_) {
-          exportDescription.innerHTML = '<strong>Could not prepare physical cards</strong> Please try again.';
-          printCardsButton.disabled = false;
-          printCardsButton.textContent = originalText;
+          if (openPrint) {
+            exportDescription.innerHTML = '<strong>Could not prepare physical cards</strong> Please try again.';
+            printCardsButton.disabled = false;
+            printCardsButton.textContent = 'Print or save as PDF';
+          }
         }
       }
 
@@ -3640,15 +3873,19 @@
         return slots.slice(0, Math.min(12, count));
       }
 
-      async function createMoodBoard() {
+      async function createMoodBoard(openPrint = true) {
         const originalText = printCardsButton.textContent;
-        printCardsButton.disabled = true;
-        printCardsButton.textContent = 'Preparing…';
-        exportDescription.innerHTML = '<strong>Preparing mood board</strong> Preparing print images…';
+        if (openPrint) {
+          printCardsButton.disabled = true;
+          printCardsButton.textContent = 'Preparing…';
+          exportDescription.innerHTML = '<strong>Preparing mood board</strong> Preparing print images…';
+        }
 
         try {
-          await loadCards();
-          await Promise.all(state.cards.filter(card => card.type === 'image').map(card => ensurePrintImage(card)));
+          if (openPrint) {
+            await loadCards();
+            await Promise.all(state.cards.filter(card => card.type === 'image').map(card => ensurePrintImage(card)));
+          }
           document.body.dataset.printMode = 'board';
           printSheet.replaceChildren();
           const project = activeProject();
@@ -3768,22 +4005,26 @@
           }
 
           const prepared = await preparePrintImages(printBoard, 'mood-board-image-fallback', (ready, total, failures) => {
-            exportDescription.innerHTML = `<strong>Preparing mood board</strong> Preparing your board, ${ready} of ${total} images ready${failures ? ` · ${failures} couldn't load` : ''}.`;
+            if (openPrint) exportDescription.innerHTML = `<strong>Preparing mood board</strong> Preparing your board, ${ready} of ${total} images ready${failures ? ` · ${failures} couldn't load` : ''}.`;
           });
 
           document.body.dataset.printMode = 'board';
           requestAnimationFrame(() => {
-            exportDescription.innerHTML = prepared.failures
-              ? `<strong>Mood board ready</strong> ${prepared.failures} image${prepared.failures === 1 ? '' : 's'} couldn't load; the print window is open.`
-              : '<strong>Mood board ready</strong> The print window is open.';
-            printCardsButton.disabled = false;
-            printCardsButton.textContent = originalText;
-            window.print();
+            if (openPrint) {
+              exportDescription.innerHTML = prepared.failures
+                ? `<strong>Mood board ready</strong> ${prepared.failures} image${prepared.failures === 1 ? '' : 's'} couldn't load; the print window is open.`
+                : '<strong>Mood board ready</strong> The print window is open.';
+              printCardsButton.disabled = false;
+              printCardsButton.textContent = 'Print or save as PDF';
+              window.print();
+            }
           });
         } catch (_) {
-          exportDescription.innerHTML = '<strong>Could not prepare mood board</strong> Please try again.';
-          printCardsButton.disabled = false;
-          printCardsButton.textContent = originalText;
+          if (openPrint) {
+            exportDescription.innerHTML = '<strong>Could not prepare mood board</strong> Please try again.';
+            printCardsButton.disabled = false;
+            printCardsButton.textContent = 'Print or save as PDF';
+          }
         }
       }
 
@@ -3796,10 +4037,12 @@
 
           if (selectedOutput === 'board') {
             exportDescription.innerHTML = '<strong>Mood board</strong> A print-ready board will arrange the selected project\'s images and notes with their sources.';
-            printCardsButton.textContent = 'Create printable mood board';
+            printCardsButton.textContent = 'Print or save as PDF';
+            updateExportPreview();
           } else {
             exportDescription.innerHTML = '<strong>Physical cards</strong> A print-ready page will show each image or text, its source, and its accepted or manual connection labels.';
-            printCardsButton.textContent = 'Create printable cards';
+            printCardsButton.textContent = 'Print or save as PDF';
+            updateExportPreview();
           }
         });
       });
@@ -3989,6 +4232,9 @@
       document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && !cutoutModal.classList.contains('hidden')) cutoutModal.classList.add('hidden');
       });
+
+      previewZoomOut.addEventListener('click', () => setPreviewScale(previewZoom - 0.1));
+      previewZoomIn.addEventListener('click', () => setPreviewScale(previewZoom + 0.1));
 
       printCardsButton.addEventListener('click', () => {
         if (selectedOutput === 'board') createMoodBoard();
