@@ -1096,6 +1096,42 @@
       background: white;
     }
 
+    .written-report-page {
+      width: 186mm;
+      min-height: 265mm;
+      box-sizing: border-box;
+      padding: 10mm 12mm;
+      overflow: hidden;
+      background: white;
+      border: 0.25mm solid #ddd;
+    }
+    .written-report-page h1 { margin: 0 0 3mm; font-family: var(--app-font); color: var(--raspberry); font-size: 20pt; }
+    .written-report-meta { font-size: 9pt; color: #667; margin-bottom: 7mm; }
+    .written-report-section { margin-bottom: 6mm; }
+    .written-report-section h2 { margin: 0 0 2mm; font-family: var(--app-font); color: var(--blue); font-size: 12pt; }
+    .written-report-card { margin-bottom: 4mm; padding-bottom: 3mm; border-bottom: 0.25mm solid #ddd; }
+    .written-report-card img { max-width:70mm; max-height:48mm; object-fit:contain; display:block; margin:2mm 0; }
+    .written-report-text { font-size:9.5pt; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .written-report-source, .written-report-colours, .written-report-reason { font-size:8pt; color:#4f5761; margin-top:1.5mm; }
+    .written-report-colours { display:flex; flex-wrap:wrap; gap:2mm; }
+    .written-report-colour { display:inline-flex; align-items:center; gap:1mm; }
+    .written-report-colour-dot { width:5mm; height:5mm; border-radius:50%; border:0.2mm solid #aaa; }
+    .written-report-sources { margin-top:4mm; }
+    .written-report-sources ol { margin:2mm 0 0; padding-left:6mm; }
+    .written-report-sources li { font-size:8pt; line-height:1.35; margin-bottom:1.5mm; overflow-wrap:anywhere; }
+    .preview-page.written-report-page { transform-origin: top left; box-shadow: 0 8px 24px rgba(32,36,42,.18); }
+    .preview-page.mindmap-page { width:186mm; height:265mm; position:relative; overflow:hidden; background:white; border:.25mm solid #ddd; }
+    .preview-page.mindmap-page .mindmap-lines { position:absolute; inset:0; width:186mm; height:265mm; }
+    .preview-page.mindmap-page .mindmap-center { position:absolute; left:73mm; top:111mm; width:40mm; height:40mm; border-radius:50%; border:.5mm solid var(--raspberry); background:rgba(192,87,128,.10); display:grid; place-items:center; text-align:center; padding:4mm; font-size:10pt; font-weight:700; z-index:2; }
+    .preview-page.mindmap-page .mindmap-node { position:absolute; width:34mm; min-height:24mm; border:.25mm solid #888; border-radius:3mm; background:white; overflow:hidden; z-index:2; box-sizing:border-box; }
+    .preview-page.mindmap-page .mindmap-node img { width:100%; height:20mm; object-fit:contain; display:block; background:#f7f8f7; }
+    .preview-page.mindmap-page .mindmap-node-note { min-height:20mm; padding:3mm; font-size:7.5pt; line-height:1.25; white-space:pre-wrap; overflow-wrap:anywhere; display:grid; place-items:center; text-align:center; }
+    .preview-page.mindmap-page .mindmap-node-label,
+    .preview-page.mindmap-page .mindmap-node-source { display:block; padding:1.2mm 1.5mm; font-size:5.8pt; line-height:1.1; color:#4f5761; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .preview-page.mindmap-page .mindmap-node-source { border-top:.2mm solid #ddd; }
+    .preview-page.mindmap-page .mindmap-colours { display:flex; flex-wrap:wrap; gap:.8mm; padding:1mm 1.5mm; }
+    .preview-page.mindmap-page .mindmap-colour { width:3.5mm; height:3.5mm; border-radius:50%; border:.15mm solid #aaa; }
+
     .preview-page-label {
       width: 186mm;
       padding: 0 0 7px;
@@ -1149,7 +1185,9 @@
     }
 
     .print-sheet,
-    .print-board {
+    .print-board,
+    .print-report,
+    .print-mindmap {
       display: none;
     }
 
@@ -1176,7 +1214,9 @@
       .app-shell { display: none !important; }
       body[data-print-mode="cards"] .print-heading,
       body[data-print-mode="cards"] .print-board-heading,
-      body[data-print-mode="cards"] .print-board {
+      body[data-print-mode="cards"] .print-board,
+      body[data-print-mode="cards"] .print-report,
+      body[data-print-mode="cards"] .print-mindmap {
         display: none !important;
         height: 0 !important;
         margin: 0 !important;
@@ -1282,6 +1322,15 @@
       .print-source,
       .print-links {
         flex: none;
+      }
+      body[data-print-mode="board"] .print-sheet,
+      body[data-print-mode="board"] .print-report,
+      body[data-print-mode="board"] .print-mindmap,
+      body[data-print-mode="board"] .print-heading {
+        display: none !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
       body[data-print-mode="board"] .print-board-heading {
         display: none !important;
@@ -1443,6 +1492,141 @@
         color: #556;
         font-size: 8pt;
         overflow-wrap: anywhere;
+      }
+      body[data-print-mode="report"] .print-sheet,
+      body[data-print-mode="report"] .print-board,
+      body[data-print-mode="report"] .print-mindmap,
+      body[data-print-mode="report"] .print-heading,
+      body[data-print-mode="report"] .print-board-heading {
+        display: none !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body[data-print-mode="report"] .print-report {
+        display: block !important;
+        width: 186mm;
+        margin: 0 auto;
+      }
+      body[data-print-mode="report"] .written-report-page {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      body[data-print-mode="mindmap"] .print-sheet,
+      body[data-print-mode="mindmap"] .print-board,
+      body[data-print-mode="mindmap"] .print-report,
+      body[data-print-mode="mindmap"] .print-heading,
+      body[data-print-mode="mindmap"] .print-board-heading {
+        display: none !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body[data-print-mode="mindmap"] .print-mindmap {
+        display: block !important;
+        width: 186mm;
+        margin: 0 auto;
+      }
+      .mindmap-page {
+        position: relative;
+        width: 186mm;
+        height: 265mm;
+        box-sizing: border-box;
+        overflow: hidden;
+        background: white;
+        border: 0.25mm solid #ddd;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .mindmap-page + .mindmap-page {
+        break-before: page;
+        page-break-before: always;
+      }
+      .mindmap-lines {
+        position: absolute;
+        inset: 0;
+        width: 186mm;
+        height: 265mm;
+        pointer-events: none;
+      }
+      .mindmap-center {
+        position: absolute;
+        left: 73mm;
+        top: 111mm;
+        width: 40mm;
+        height: 40mm;
+        border-radius: 50%;
+        border: 0.5mm solid var(--raspberry);
+        background: rgba(192, 87, 128, 0.10);
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 4mm;
+        font-family: var(--app-font);
+        font-size: 10pt;
+        font-weight: 700;
+        color: #20242a;
+        z-index: 2;
+      }
+      .mindmap-node {
+        position: absolute;
+        width: 34mm;
+        min-height: 24mm;
+        border: 0.25mm solid #888;
+        border-radius: 3mm;
+        background: white;
+        overflow: hidden;
+        z-index: 2;
+        font-family: var(--app-font);
+        box-sizing: border-box;
+      }
+      .mindmap-node img {
+        width: 100%;
+        height: 20mm;
+        object-fit: contain;
+        display: block;
+        background: #f7f8f7;
+      }
+      .mindmap-node-note {
+        min-height: 20mm;
+        padding: 3mm;
+        font-size: 7.5pt;
+        line-height: 1.25;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        display: grid;
+        place-items: center;
+        text-align: center;
+      }
+      .mindmap-node-label,
+      .mindmap-node-source {
+        display: block;
+        padding: 1.2mm 1.5mm;
+        font-size: 5.8pt;
+        line-height: 1.1;
+        color: #4f5761;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mindmap-node-source { border-top: 0.2mm solid #ddd; }
+      .mindmap-colours {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8mm;
+        padding: 1mm 1.5mm;
+        border-top: 0.2mm solid #ddd;
+      }
+      .mindmap-colour {
+        width: 3.5mm;
+        height: 3.5mm;
+        border-radius: 50%;
+        border: 0.15mm solid #aaa;
+      }
+
+      body[data-print-mode="report"] .written-report-page + .written-report-page {
+        break-before: page;
+        page-break-before: always;
       }
       .print-source {
         margin-top: 0.5mm;
@@ -1680,6 +1864,14 @@
                 <strong>Mood board</strong>
                 <span>Arrange project images and notes on a printable board</span>
               </button>
+              <button class="output-option" type="button" data-output="report">
+                <strong>Written report</strong>
+                <span>Arrange project cards and sources into a readable report</span>
+              </button>
+              <button class="output-option" type="button" data-output="mindmap">
+                <strong>Mind map</strong>
+                <span>Link project cards around the project name</span>
+              </button>
             </div>
           </div>
         </div>
@@ -1759,6 +1951,8 @@
   <section class="print-sheet" id="printSheet" aria-label="Printable physical cards"></section>
   <h1 class="print-board-heading" id="printBoardHeading">Mood board</h1>
   <section class="print-board" id="printBoard" aria-label="Printable mood board"></section>
+  <section class="print-report" id="printReport" aria-label="Written report"></section>
+  <section class="print-mindmap" id="printMindMap" aria-label="Mind map"></section>
 
   <script>
     (() => {
@@ -1814,6 +2008,8 @@
       const printHeading = document.querySelector('#printHeading');
       const printBoard = document.querySelector('#printBoard');
       const printBoardHeading = document.querySelector('#printBoardHeading');
+      const printReport = document.querySelector('#printReport');
+      const printMindMap = document.querySelector('#printMindMap');
       const exportDescription = document.querySelector('#exportDescription');
       const exportPreview = document.querySelector('#exportPreview');
       const previewSheet = document.querySelector('#previewSheet');
@@ -1832,6 +2028,8 @@
       let cardsPrintFingerprint = '';
       let previewZoom = 0.85;
       let previewBuilding = false;
+      let reportPrintFingerprint = '';
+      let mindMapPrintFingerprint = '';
       let previewFingerprint = '';
       let mapZoom = 1;
       let mapBaseWidth = 820;
@@ -3634,6 +3832,61 @@
         return { ready, failures, total: images.length };
       }
 
+      function writtenReportCardEntry(card, sourceNumber) {
+        const entry = document.createElement('article');
+        entry.className = 'written-report-card';
+
+        if (card.type === 'image') {
+          const imageUrl = card.imageDataUrl
+            || (typeof card.content === 'string' && card.content.startsWith('data:image/') ? card.content : '');
+          if (imageUrl) {
+            const image = document.createElement('img');
+            image.src = imageUrl;
+            image.alt = cardName(card);
+            entry.append(image);
+          }
+        } else {
+          const text = document.createElement('div');
+          text.className = 'written-report-text';
+          text.textContent = card.content;
+          entry.append(text);
+        }
+
+        const source = document.createElement('div');
+        source.className = 'written-report-source';
+        source.textContent = `Source ${sourceNumber}: ${card.source || 'Not recorded'}`;
+        entry.append(source);
+        return entry;
+      }
+
+      function getWrittenReportConnectedComponents(cards) {
+        const parent = new Map(cards.map(card => [card.id, card.id]));
+        function find(id) {
+          if (parent.get(id) !== id) parent.set(id, find(parent.get(id)));
+          return parent.get(id);
+        }
+        function union(a, b) {
+          const rootA = find(a);
+          const rootB = find(b);
+          if (rootA !== rootB) parent.set(rootB, rootA);
+        }
+
+        cards.forEach(cardA => {
+          ensureCardLinkFields(cardA);
+          (cardA.links || []).forEach(id => {
+            if (cards.some(card => card.id === id)) union(cardA.id, id);
+          });
+        });
+
+        const components = new Map();
+        cards.forEach(card => {
+          const root = find(card.id);
+          if (!components.has(root)) components.set(root, []);
+          components.get(root).push(card);
+        });
+        return [...components.values()];
+      }
+
       function truncatePrintText(value, maximumLength) {
         const text = String(value || '').trim();
         return text.length > maximumLength
@@ -3677,11 +3930,20 @@
           }
 
           if (selectedOutput === 'board') await createMoodBoard(false);
+          else if (selectedOutput === 'report') await createWrittenReport(false);
+          else if (selectedOutput === 'mindmap') await createMindMap(false);
           else await createPrintableCards(false);
 
-          const sourcePages = selectedOutput === 'board'
-            ? [...printBoard.querySelectorAll('.mood-board-page')]
-            : [...printSheet.querySelectorAll('.print-card-page')];
+          let sourcePages;
+          if (selectedOutput === 'board') {
+            sourcePages = [...printBoard.querySelectorAll('.mood-board-page')];
+          } else if (selectedOutput === 'report') {
+            sourcePages = [...printReport.querySelectorAll('.written-report-page')];
+          } else if (selectedOutput === 'mindmap') {
+            sourcePages = [...printMindMap.querySelectorAll('.mindmap-page')];
+          } else {
+            sourcePages = [...printSheet.querySelectorAll('.print-card-page')];
+          }
           previewSheet.replaceChildren();
           sourcePages.forEach((sourcePage, index) => {
             const wrap = document.createElement('div');
@@ -3691,7 +3953,11 @@
             const page = sourcePage.cloneNode(true);
             page.className = selectedOutput === 'board'
               ? 'preview-page mood-board-page'
-              : 'preview-page print-card-page';
+              : (selectedOutput === 'report'
+                ? 'preview-page written-report-page'
+                : (selectedOutput === 'mindmap'
+                  ? 'preview-page mindmap-page'
+                  : 'preview-page print-card-page'));
             page.style.transform = `scale(${previewZoom})`;
             wrap.append(page);
             const label = document.createElement('div');
@@ -3706,6 +3972,347 @@
           exportPreviewStatus.textContent = 'The preview could not be prepared.';
         } finally {
           previewBuilding = false;
+        }
+      }
+
+      async function createWrittenReport(openPrint = true) {
+        const originalText = printCardsButton.textContent;
+        if (openPrint) {
+          printCardsButton.disabled = true;
+          printCardsButton.textContent = 'Preparing…';
+          exportDescription.innerHTML = '<strong>Preparing written report</strong> Arranging project material…';
+        }
+
+        try {
+          await loadCards();
+          await Promise.all(state.cards.filter(card => card.type === 'image').map(card => ensurePrintImage(card)));
+          document.body.dataset.printMode = 'report';
+          printReport.replaceChildren();
+
+          const project = activeProject();
+          const fingerprint = `report|${project?.id || ''}|${printFingerprint(state.cards)}`;
+          if (fingerprint !== reportPrintFingerprint) {
+            const sourceNumbers = new Map();
+            let nextSourceNumber = 1;
+            state.cards.forEach(card => {
+              const source = (card.source || '').trim() || 'Not recorded';
+              if (!sourceNumbers.has(source)) sourceNumbers.set(source, nextSourceNumber++);
+            });
+
+            const makePage = (continued = false) => {
+              const page = document.createElement('article');
+              page.className = 'written-report-page';
+              const title = document.createElement('h1');
+              title.textContent = project ? project.name || 'Untitled project' : 'Written report';
+              if (continued) title.textContent += ' — continued';
+              page.append(title);
+              if (!continued) {
+                const meta = document.createElement('div');
+                meta.className = 'written-report-meta';
+                const date = new Intl.DateTimeFormat(undefined, { dateStyle: 'long' }).format(new Date());
+                meta.textContent = `Project type: ${projectTypeLabel(project?.type)} · Date: ${date}`;
+                page.append(meta);
+              }
+              printReport.append(page);
+              return page;
+            };
+
+            let page = makePage(false);
+            let cardsOnPage = 0;
+            const components = getWrittenReportConnectedComponents(state.cards);
+            const grouped = components.filter(group => group.length > 1);
+            const individuals = components.filter(group => group.length === 1).map(group => group[0]);
+
+            grouped.forEach((group, groupIndex) => {
+              for (let start = 0; start < group.length; start += 3) {
+                if (cardsOnPage >= 3) {
+                  page = makePage(true);
+                  cardsOnPage = 0;
+                }
+                const section = document.createElement('section');
+                section.className = 'written-report-section';
+                const heading = document.createElement('h2');
+                heading.textContent = `Connection group ${groupIndex + 1}${start > 0 ? ` (continued)` : ''}`;
+                section.append(heading);
+
+                const chunk = group.slice(start, start + 3);
+                const reasons = [];
+                for (let i = 0; i < chunk.length; i += 1) {
+                  for (let j = i + 1; j < chunk.length; j += 1) {
+                    const cardA = chunk[i];
+                    const cardB = chunk[j];
+                    ensureCardLinkFields(cardA);
+                    ensureCardLinkFields(cardB);
+                    if (!cardA.links.includes(cardB.id)) continue;
+                    const shared = findSharedColours(cardA, cardB);
+                    if (shared.length) {
+                      const key = pairKey(cardA.id, cardB.id);
+                      const status = cardA.suggestionDecisions[key] === 'accepted' ? 'Accepted colour connection' : 'Manual connection';
+                      reasons.push({ status, shared, cards: [cardA, cardB] });
+                    }
+                  }
+                }
+
+                if (reasons.length) {
+                  reasons.forEach(reasonInfo => {
+                    const reason = document.createElement('div');
+                    reason.className = 'written-report-reason';
+                    reason.textContent = `${reasonInfo.status}: ${cardName(reasonInfo.cards[0])} and ${cardName(reasonInfo.cards[1])} share similar analysed colours.`;
+                    section.append(reason);
+                    const colours = document.createElement('div');
+                    colours.className = 'written-report-colours';
+                    reasonInfo.shared.forEach(colour => {
+                      const item = document.createElement('span');
+                      item.className = 'written-report-colour';
+                      const dot = document.createElement('span');
+                      dot.className = 'written-report-colour-dot';
+                      dot.style.background = rgbHex(colour);
+                      item.append(dot, document.createTextNode(rgbHex(colour)));
+                      colours.append(item);
+                    });
+                    section.append(colours);
+                  });
+                }
+
+                chunk.forEach(card => {
+                  const sourceNumber = sourceNumbers.get((card.source || '').trim() || 'Not recorded');
+                  section.append(writtenReportCardEntry(card, sourceNumber));
+                  cardsOnPage += 1;
+                });
+                page.append(section);
+              }
+            });
+
+            if (individuals.length) {
+              for (let start = 0; start < individuals.length; start += 3) {
+                if (cardsOnPage >= 3) {
+                  page = makePage(true);
+                  cardsOnPage = 0;
+                }
+                const section = document.createElement('section');
+                section.className = 'written-report-section';
+                const heading = document.createElement('h2');
+                heading.textContent = 'Individual cards';
+                section.append(heading);
+                individuals.slice(start, start + 3).forEach(card => {
+                  const sourceNumber = sourceNumbers.get((card.source || '').trim() || 'Not recorded');
+                  section.append(writtenReportCardEntry(card, sourceNumber));
+                  cardsOnPage += 1;
+                });
+                page.append(section);
+              }
+            }
+
+            page = makePage(true);
+            const sourceSection = document.createElement('section');
+            sourceSection.className = 'written-report-sources';
+            const sourceHeading = document.createElement('h2');
+            sourceHeading.textContent = 'Sources';
+            sourceSection.append(sourceHeading);
+            const list = document.createElement('ol');
+            [...sourceNumbers.entries()].sort((a, b) => a[1] - b[1]).forEach(([source, number]) => {
+              const item = document.createElement('li');
+              item.textContent = `${number}. ${source}`;
+              list.append(item);
+            });
+            sourceSection.append(list);
+            page.append(sourceSection);
+
+            reportPrintFingerprint = fingerprint;
+          }
+
+          if (openPrint) {
+            document.body.dataset.printMode = 'report';
+            printCardsButton.disabled = true;
+            printCardsButton.textContent = 'Preparing…';
+            exportDescription.innerHTML = '<strong>Preparing written report</strong> Preparing report pages…';
+            await preparePrintImages(printReport, 'print-image-fallback');
+            requestAnimationFrame(() => {
+              printCardsButton.disabled = false;
+              printCardsButton.textContent = 'Print or save as PDF';
+              exportDescription.innerHTML = '<strong>Written report ready</strong> The print window is open.';
+              window.print();
+            });
+          } else {
+            document.body.dataset.printMode = 'report';
+          }
+        } catch (_) {
+          if (openPrint) {
+            printCardsButton.disabled = false;
+            printCardsButton.textContent = 'Print or save as PDF';
+            exportDescription.innerHTML = '<strong>Could not prepare written report</strong> Please try again.';
+          }
+        }
+      }
+
+      async function createMindMap(openPrint = true) {
+        if (openPrint) {
+          printCardsButton.disabled = true;
+          printCardsButton.textContent = 'Preparing…';
+          exportDescription.innerHTML = '<strong>Preparing mind map</strong> Arranging project cards…';
+        }
+
+        try {
+          await loadCards();
+          await Promise.all(state.cards.filter(card => card.type === 'image').map(card => ensurePrintImage(card)));
+          document.body.dataset.printMode = 'mindmap';
+          printMindMap.replaceChildren();
+
+          const project = activeProject();
+          const fingerprint = `mindmap|${project?.id || ''}|${printFingerprint(state.cards)}`;
+          if (fingerprint !== mindMapPrintFingerprint) {
+            const cards = [...state.cards];
+            const perPage = 12;
+            const cardPages = cards.length ? [] : [[]];
+            for (let start = 0; start < cards.length; start += perPage) cardPages.push(cards.slice(start, start + perPage));
+
+            cardPages.forEach((pageCards, pageIndex) => {
+              const page = document.createElement('section');
+              page.className = 'mindmap-page';
+              if (pageIndex > 0) page.style.breakBefore = 'page';
+
+              const lines = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+              lines.setAttribute('class', 'mindmap-lines');
+              lines.setAttribute('viewBox', '0 0 186 265');
+
+              const center = document.createElement('div');
+              center.className = 'mindmap-center';
+              center.textContent = project ? project.name || 'Untitled project' : 'Project';
+              page.append(lines, center);
+
+              const positions = [];
+              const radiusX = 68;
+              const radiusY = 82;
+              const centerX = 93;
+              const centerY = 131;
+              pageCards.forEach((card, index) => {
+                const angle = pageCards.length === 1 ? -Math.PI / 2 : (-Math.PI / 2 + (Math.PI * 2 * index) / pageCards.length);
+                const left = centerX + Math.cos(angle) * radiusX - 17;
+                const top = centerY + Math.sin(angle) * radiusY - 12;
+                positions.push({ card, left, top });
+
+                const node = document.createElement('article');
+                node.className = 'mindmap-node';
+                node.dataset.cardId = card.id;
+                node.style.left = `${left}mm`;
+                node.style.top = `${top}mm`;
+
+                if (card.type === 'image') {
+                  const imageUrl = card.cutoutDataUrl
+                    || card.imageDataUrl
+                    || (typeof card.content === 'string' && card.content.startsWith('data:image/') ? card.content : '');
+                  if (imageUrl) {
+                    const image = document.createElement('img');
+                    image.src = imageUrl;
+                    image.alt = cardName(card);
+                    node.append(image);
+                  }
+                } else {
+                  const note = document.createElement('div');
+                  note.className = 'mindmap-node-note';
+                  note.textContent = truncatePrintText(card.content, 60);
+                  node.append(note);
+                }
+
+                const label = document.createElement('span');
+                label.className = 'mindmap-node-label';
+                label.textContent = cardName(card);
+                node.append(label);
+
+                const source = document.createElement('span');
+                source.className = 'mindmap-node-source';
+                source.textContent = card.source || 'Source not recorded';
+                node.append(source);
+                page.append(node);
+              });
+
+              const seen = new Set();
+              pageCards.forEach(cardA => {
+                ensureCardLinkFields(cardA);
+                (cardA.links || []).forEach(id => {
+                  const cardB = pageCards.find(card => card.id === id);
+                  if (!cardB) return;
+                  const key = pairKey(cardA.id, cardB.id);
+                  if (seen.has(key)) return;
+                  seen.add(key);
+
+                  const posA = positions.find(position => position.card.id === cardA.id);
+                  const posB = positions.find(position => position.card.id === cardB.id);
+                  if (!posA || !posB) return;
+                  const ax = posA.left + 17;
+                  const ay = posA.top + 12;
+                  const bx = posB.left + 17;
+                  const by = posB.top + 12;
+                  const dx = bx - ax;
+                  const dy = by - ay;
+                  const length = Math.sqrt(dx * dx + dy * dy) || 1;
+                  const normalX = -dy / length;
+                  const normalY = dx / length;
+                  const seed = Array.from(key).reduce((sum, char) => sum + char.charCodeAt(0), 0);
+                  const sag = ((seed % 9) - 4) * 1.2;
+                  const mx = (ax + bx) / 2 + normalX * sag;
+                  const my = (ay + by) / 2 + normalY * sag;
+
+                  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                  path.setAttribute('d', `M ${ax} ${ay} Q ${mx} ${my} ${bx} ${by}`);
+                  path.setAttribute('fill', 'none');
+                  path.setAttribute('stroke-linecap', 'round');
+                  const accepted = cardA.suggestionDecisions[key] === 'accepted';
+                  path.setAttribute('stroke', accepted
+                    ? getComputedStyle(document.documentElement).getPropertyValue('--raspberry').trim()
+                    : getComputedStyle(document.documentElement).getPropertyValue('--blue').trim());
+                  path.setAttribute('stroke-width', '0.6');
+                  lines.append(path);
+
+                  const shared = findSharedColours(cardA, cardB);
+                  shared.slice(0, 3).forEach((colour, colourIndex) => {
+                    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    dot.setAttribute('cx', String(mx + (colourIndex - (shared.length - 1) / 2) * 4));
+                    dot.setAttribute('cy', String(my));
+                    dot.setAttribute('r', '1.8');
+                    dot.setAttribute('fill', rgbHex(colour));
+                    dot.setAttribute('stroke', '#777');
+                    dot.setAttribute('stroke-width', '0.2');
+                    lines.append(dot);
+                  });
+                  if (shared.length) {
+                    const hexLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    hexLabel.setAttribute('x', String(mx));
+                    hexLabel.setAttribute('y', String(my + 5));
+                    hexLabel.setAttribute('text-anchor', 'middle');
+                    hexLabel.setAttribute('font-size', '3');
+                    hexLabel.setAttribute('fill', '#4f5761');
+                    hexLabel.textContent = shared.slice(0, 3).map(rgbHex).join('  ');
+                    lines.append(hexLabel);
+                  }
+                });
+              });
+
+              printMindMap.append(page);
+            });
+            mindMapPrintFingerprint = fingerprint;
+          }
+
+          if (openPrint) {
+            document.body.dataset.printMode = 'mindmap';
+            printCardsButton.disabled = true;
+            printCardsButton.textContent = 'Preparing…';
+            await preparePrintImages(printMindMap, 'print-image-fallback');
+            requestAnimationFrame(() => {
+              printCardsButton.disabled = false;
+              printCardsButton.textContent = 'Print or save as PDF';
+              exportDescription.innerHTML = '<strong>Mind map ready</strong> The print window is open.';
+              window.print();
+            });
+          } else {
+            document.body.dataset.printMode = 'mindmap';
+          }
+        } catch (_) {
+          if (openPrint) {
+            printCardsButton.disabled = false;
+            printCardsButton.textContent = 'Print or save as PDF';
+            exportDescription.innerHTML = '<strong>Could not prepare mind map</strong> Please try again.';
+          }
         }
       }
 
@@ -4039,6 +4646,14 @@
             exportDescription.innerHTML = '<strong>Mood board</strong> A print-ready board will arrange the selected project\'s images and notes with their sources.';
             printCardsButton.textContent = 'Print or save as PDF';
             updateExportPreview();
+          } else if (selectedOutput === 'report') {
+            exportDescription.innerHTML = '<strong>Written report</strong> A readable arrangement of the selected project\'s cards, connections and sources without added text.';
+            printCardsButton.textContent = 'Print or save as PDF';
+            updateExportPreview();
+          } else if (selectedOutput === 'mindmap') {
+            exportDescription.innerHTML = '<strong>Mind map</strong> A project name at the centre, with linked cards and shared colours around it.';
+            printCardsButton.textContent = 'Print or save as PDF';
+            updateExportPreview();
           } else {
             exportDescription.innerHTML = '<strong>Physical cards</strong> A print-ready page will show each image or text, its source, and its accepted or manual connection labels.';
             printCardsButton.textContent = 'Print or save as PDF';
@@ -4238,6 +4853,8 @@
 
       printCardsButton.addEventListener('click', () => {
         if (selectedOutput === 'board') createMoodBoard();
+        else if (selectedOutput === 'report') createWrittenReport();
+        else if (selectedOutput === 'mindmap') createMindMap();
         else createPrintableCards();
       });
 
