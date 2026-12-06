@@ -11,25 +11,110 @@
       --line: #dfe3e8;
       --text: #20242a;
       --muted: #747c86;
-      --green: #3f7867;
-      --green-soft: #edf3f1;
-      --green-line: #c8d9d3;
-      --danger: #9b5148;
+      --blue: #6C88C4;
+      --coral: #FF5768;
+      --raspberry: #C05780;
+      --app-font: "Eurostile", "Eurostile LT Std", "Microgramma", "Michroma", "Helvetica Neue", Arial, sans-serif;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; font-family: var(--app-font); }
 
     body {
       margin: 0;
       min-height: 100vh;
       background: var(--canvas);
       color: var(--text);
-      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--app-font);
       font-size: 14px;
     }
 
     button, input, select { font: inherit; }
     button, select, input { color: var(--text); }
+
+    .homepage {
+      width: min(1180px, calc(100% - 40px));
+      min-height: calc(100vh - 40px);
+      margin: 20px auto;
+      padding: 28px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 1px 2px rgba(24, 34, 44, 0.02);
+    }
+
+    .homepage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .homepage-header h1 {
+      margin: 0;
+      font-family: var(--app-font);
+      font-size: 30px;
+      color: #414750;
+    }
+
+    .project-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .home-project-card {
+      min-height: 160px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .home-project-card h2 {
+      margin: 0 0 8px;
+      font-family: var(--app-font);
+      font-size: 19px;
+      color: var(--raspberry);
+      overflow-wrap: anywhere;
+    }
+
+    .home-project-meta {
+      color: #737b82;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .home-project-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 14px;
+    }
+
+    .home-project-actions .button { flex: 1; min-width: 0; }
+
+    .homepage-empty {
+      min-height: 360px;
+      border: 1px solid #edf0f2;
+      border-radius: 8px;
+      background: #fbfcfc;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #737b82;
+      padding: 24px;
+    }
+
+    .homepage-empty strong {
+      display: block;
+      margin-bottom: 6px;
+      font-family: var(--app-font);
+      color: var(--raspberry);
+      font-size: 20px;
+    }
 
     .app-shell {
       width: min(1180px, calc(100% - 40px));
@@ -61,28 +146,6 @@
       white-space: nowrap;
     }
 
-    .brand-mark {
-      width: 20px;
-      height: 20px;
-      border: 1.5px solid #bfc7cf;
-      border-radius: 5px;
-      position: relative;
-    }
-
-    .brand-mark::before,
-    .brand-mark::after {
-      content: "";
-      position: absolute;
-      width: 5px;
-      height: 5px;
-      border: 1.5px solid #9da7b1;
-      border-radius: 50%;
-      background: white;
-    }
-
-    .brand-mark::before { top: 3px; left: 3px; }
-    .brand-mark::after { right: 3px; bottom: 3px; }
-
     .project-switcher { position: relative; margin-bottom: 20px; }
 
     .project-switcher label,
@@ -107,8 +170,8 @@
     }
 
     select:focus, input:focus {
-      border-color: var(--green-line);
-      box-shadow: 0 0 0 3px var(--green-soft);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(108, 136, 196, 0.18);
     }
 
     .project-select-row select { min-width: 0; }
@@ -125,7 +188,7 @@
       line-height: 1;
     }
 
-    .icon-button:hover { border-color: var(--green-line); }
+    .icon-button:hover { border-color: var(--blue); }
 
     .progress {
       list-style: none;
@@ -173,9 +236,9 @@
     .progress-item.active { color: var(--text); cursor: pointer; }
     .progress-item.active .step-dot,
     .progress-item.completed .step-dot {
-      border-color: var(--green);
-      background: var(--green);
-      color: white;
+      border-color: var(--blue);
+      background: var(--blue);
+      color: var(--text);
     }
 
     .step-name { padding-top: 5px; font-size: 12px; }
@@ -209,8 +272,9 @@
     }
 
     h1 {
+      color: var(--raspberry);
       margin: 0 0 10px;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: var(--app-font);
       font-size: clamp(34px, 5vw, 46px);
       line-height: 1.08;
       font-weight: 500;
@@ -266,6 +330,9 @@
 
     .button {
       min-height: 38px;
+      line-height: 1.2;
+      white-space: normal;
+      overflow-wrap: anywhere;
       border: 1px solid var(--line);
       border-radius: 7px;
       background: white;
@@ -274,12 +341,18 @@
     }
 
     .button.primary {
-      border-color: #dcebe6;
-      background: #f5faf8;
-      color: var(--green);
+      border-color: var(--blue);
+      background: var(--blue);
+      color: var(--text);
     }
 
-    .button.danger { color: var(--danger); }
+    .button.primary:hover { border-color: var(--raspberry); background: var(--raspberry); color: white; }
+    .button.danger {
+      color: var(--text);
+      border-color: var(--coral);
+      background: var(--coral);
+    }
+    .button.danger:hover { background: var(--raspberry); border-color: var(--raspberry); color: white; }
     .button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .placeholder-step {
@@ -300,12 +373,27 @@
       text-align: left;
     }
 
-    .research-input {
+    .research-add-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 220px;
-      gap: 10px;
-      align-items: end;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
       margin-bottom: 18px;
+    }
+
+    .research-add-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 14px;
+      min-width: 0;
+    }
+
+    .research-add-box h2 {
+      margin: 0 0 12px;
+      font-family: var(--app-font);
+      font-size: 18px;
+      color: var(--raspberry);
     }
 
     .research-text {
@@ -318,11 +406,11 @@
       outline: none;
     }
 
-    .research-text:focus { border-color: var(--green-line); box-shadow: 0 0 0 3px var(--green-soft); }
+    .research-text:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(108, 136, 196, 0.18); }
 
     .drop-zone {
       min-height: 76px;
-      border: 1px dashed var(--green-line);
+      border: 1px dashed var(--blue);
       border-radius: 8px;
       background: #fbfdfc;
       display: grid;
@@ -333,16 +421,51 @@
       padding: 8px;
     }
 
-    .drop-zone.dragging { background: var(--green-soft); border-color: var(--green); }
+    .drop-zone.dragging { background: rgba(108, 136, 196, 0.12); border-color: var(--blue); }
 
-    .card-tools {
+    .text-note-form { display: grid; gap: 10px; }
+
+    .text-step {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(170px, 220px) auto;
+      grid-template-columns: 26px minmax(0, 1fr);
       gap: 8px;
-      align-items: end;
+      align-items: start;
     }
 
-    .card-tools .field-label { margin-bottom: 5px; }
+    .text-step-number {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(108, 136, 196, 0.12);
+      border: 1px solid var(--blue);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .text-step-content { min-width: 0; }
+
+    .text-step-content .field-label { display: block; margin-bottom: 5px; }
+
+    .text-note-form .research-text { min-height: 96px; }
+
+    .text-note-form input,
+    .source-field input { height: 38px; }
+
+    .text-note-form .button { justify-self: start; }
+
+    .source-field {
+      min-width: 0;
+    }
+
+    .source-field label {
+      display: block;
+      margin-bottom: 4px;
+      color: #737b82;
+      font-size: 10px;
+    }
 
     .research-status {
       min-height: 18px;
@@ -390,14 +513,86 @@
       font-size: 12px;
     }
 
-    .source-row { display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: 5px; }
+    .cutout-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(32, 36, 42, 0.48);
+    }
+    .cutout-modal.hidden { display: none !important; }
+    .cutout-dialog {
+      width: min(980px, calc(100vw - 40px));
+      max-height: calc(100vh - 40px);
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      padding: 16px;
+    }
+    .cutout-header,
+    .cutout-actions,
+    .cutout-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cutout-header { justify-content: space-between; margin-bottom: 10px; }
+    .cutout-header h2 { margin: 0; font-family: var(--app-font); color: var(--raspberry); }
+    .cutout-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 12px;
+    }
+    .cutout-editor-wrap {
+      min-height: 420px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f7f8fa;
+      display: grid;
+      place-items: center;
+      overflow: auto;
+    }
+    .cutout-editor { max-width: 100%; max-height: 70vh; cursor: crosshair; touch-action: none; }
+    .cutout-preview {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-height: 260px;
+      background-color: white;
+      background-image:
+        linear-gradient(45deg, #ddd 25%, transparent 25%),
+        linear-gradient(-45deg, #ddd 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ddd 75%),
+        linear-gradient(-45deg, transparent 75%, #ddd 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .cutout-preview img { max-width: 100%; max-height: 260px; }
+    .cutout-tools { flex-wrap: wrap; margin: 10px 0; }
+    .cutout-tolerance { width: 140px; }
+    .cutout-status { min-height: 18px; color: #737b82; font-size: 12px; }
+    .cutout-actions { justify-content: flex-end; }
+
+    .cutout-card-button {
+      width: 100%;
+      margin-top: 8px;
+      min-height: 34px;
+      color: var(--text);
+    }
+
+    .source-row { display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: 5px; align-items: end; }
 
     .source-row input {
       height: 34px;
       font-size: 11px;
     }
 
-    .source-row input.needs-source { border-color: #c7a49e; background: #fffaf9; }
+    .source-row input.needs-source { border-color: var(--coral); background: rgba(255, 87, 104, 0.08); }
 
     .card-delete {
       width: 28px;
@@ -405,7 +600,7 @@
       border: 1px solid var(--line);
       border-radius: 7px;
       background: white;
-      color: #9b5148;
+      color: var(--coral);
       cursor: pointer;
     }
 
@@ -429,13 +624,68 @@
       gap: 8px;
     }
 
+    .map-zoom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .map-zoom-bar .button {
+      min-width: 38px;
+      min-height: 34px;
+      padding: 0 10px;
+    }
+
+    .map-zoom-readout {
+      min-width: 52px;
+      text-align: center;
+      color: #737b82;
+      font-size: 12px;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin: 8px 0;
+      color: #737b82;
+      font-size: 11px;
+    }
+
+    .map-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+
+    .map-legend-line {
+      width: 28px;
+      height: 0;
+      border-top: 2px solid var(--raspberry);
+    }
+
+    .map-legend-line.accepted { border-top: 3px solid var(--raspberry); }
+    .map-legend-line.manual { border-top: 2.5px solid var(--blue); }
+    .map-legend-line.suggestion { border-top: 1.5px solid #a8aaa7; border-top-style: dashed; }
+
     .map-canvas {
       position: relative;
-      min-height: 330px;
+      min-height: 520px;
+      width: 100%;
       border: 1px solid #edf0f2;
       border-radius: 8px;
       background: #fbfcfc;
       overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .map-canvas.dragging { cursor: grabbing; }
+
+    .map-surface {
+      position: relative;
+      width: 820px;
+      height: 520px;
+      transform-origin: 0 0;
     }
 
     .map-lines {
@@ -443,11 +693,147 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none;
+      pointer-events: visiblePainted;
+      z-index: 0;
+    }
+
+    .map-link-visible { transition: stroke-width 120ms ease, filter 120ms ease; }
+    .map-link-hit {
+      fill: none;
+      stroke: transparent;
+      stroke-width: 14;
+      stroke-linecap: round;
+      pointer-events: stroke;
+      cursor: pointer;
+    }
+    .map-link-hit:hover + .map-link-visible,
+    .map-link-hit:focus + .map-link-visible,
+    .map-link-group:hover .map-link-visible,
+    .map-link-group:focus .map-link-visible {
+      stroke-width: 4;
+      filter: drop-shadow(0 1px 2px rgba(32, 36, 42, 0.18));
+    }
+
+    .map-link-popover {
+      position: absolute;
+      z-index: 30;
+      width: 300px;
+      max-width: calc(100% - 20px);
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: white;
+      box-shadow: 0 10px 28px rgba(44, 55, 65, 0.16);
+    }
+
+    .map-link-popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .map-link-popover-status {
+      color: var(--raspberry);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .map-link-close {
+      width: 28px;
+      min-height: 28px;
+      padding: 0;
+    }
+
+    .map-link-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .map-link-card {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fbfcfc;
+    }
+
+    .map-link-card img {
+      width: 100%;
+      height: 54px;
+      object-fit: contain;
+      display: block;
+      background: white;
+    }
+
+    .map-link-card-text {
+      min-height: 54px;
+      padding: 7px;
+      font-family: Georgia, serif;
+      font-size: 10px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .map-link-card-label {
+      display: block;
+      padding: 5px 6px;
+      color: #4f5761;
+      font-size: 9px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .map-link-colours {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 6px 0;
+    }
+
+    .map-link-colour {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9px;
+      color: #4f5761;
+    }
+
+    .map-link-colour span {
+      width: 14px;
+      height: 14px;
+      border: 1px solid #ccd1d6;
+      border-radius: 50%;
+    }
+
+    .map-link-reason {
+      margin: 6px 0 8px;
+      color: #4f5761;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .map-link-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .map-link-actions .button {
+      flex: 1;
+      min-height: 34px;
+      padding: 0 8px;
+      font-size: 11px;
     }
 
     .map-node {
       position: absolute;
+      cursor: move;
+      z-index: 1;
       width: 132px;
       border: 1px solid var(--line);
       border-radius: 8px;
@@ -455,13 +841,39 @@
       overflow: hidden;
       box-shadow: 0 2px 8px rgba(44, 55, 65, 0.05);
       text-align: left;
+      transition: box-shadow 120ms ease, transform 120ms ease;
+    }
+
+    .map-node.dragging {
+      z-index: 10;
+      box-shadow: 0 12px 24px rgba(44, 55, 65, 0.18);
+      transform: translateY(-4px);
+      cursor: grabbing;
     }
 
     .map-node img {
       width: 100%;
       height: 92px;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
+    }
+
+    .map-node-text {
+      width: 100%;
+      min-height: 92px;
+      box-sizing: border-box;
+      padding: 10px;
+      background: rgba(108, 136, 196, 0.12);
+      color: #4f5761;
+      font-family: var(--app-font);
+      font-size: 12px;
+      line-height: 1.35;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .map-node-body {
@@ -524,6 +936,43 @@
       text-align: left;
     }
 
+    #printCardsButton.export-print-button {
+      display: block;
+      width: 320px;
+      min-height: 58px;
+      margin: 24px auto 0;
+      padding: 14px 24px;
+      border: 1px solid var(--blue);
+      border-radius: 8px;
+      background: var(--blue);
+      color: var(--text);
+      font-family: var(--app-font);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.25;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    }
+
+    #printCardsButton.export-print-button:hover {
+      background: var(--raspberry);
+      border-color: var(--raspberry);
+      box-shadow: 0 4px 12px rgba(108, 136, 196, 0.20);
+      transform: translateY(-1px);
+    }
+
+    #printCardsButton.export-print-button:focus-visible {
+      outline: 3px solid rgba(108, 136, 196, 0.35);
+      outline-offset: 3px;
+      border-color: var(--blue);
+    }
+
+    #printCardsButton.export-print-button:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
     .output-choice {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -541,9 +990,9 @@
     }
 
     .output-option.active {
-      border-color: var(--green-line);
-      background: var(--green-soft);
-      box-shadow: 0 0 0 2px rgba(63, 120, 103, 0.05);
+      border-color: var(--blue);
+      background: rgba(108, 136, 196, 0.12);
+      box-shadow: 0 0 0 2px rgba(108, 136, 196, 0.12);
     }
 
     .output-option strong {
@@ -553,6 +1002,8 @@
     }
 
     .output-option span {
+      line-height: 1.25;
+      overflow-wrap: anywhere;
       color: #7b838c;
       font-size: 12px;
     }
@@ -561,7 +1012,12 @@
       display: none;
     }
 
-    .print-sheet {
+    .print-sheet,
+    .print-board {
+      display: none;
+    }
+
+    .print-board-heading {
       display: none;
     }
 
@@ -579,41 +1035,89 @@
     .hidden { display: none !important; }
 
     @media print {
-      @page { margin: 12mm; }
+      @page { size: A4; margin: 12mm; }
       body { background: white; }
       .app-shell { display: none !important; }
-      .print-heading {
-        display: block !important;
-        margin-bottom: 6mm;
-        font-family: Georgia, serif;
-        font-size: 18pt;
+      body[data-print-mode="cards"] .print-heading,
+      body[data-print-mode="cards"] .print-board-heading,
+      body[data-print-mode="cards"] .print-board {
+        display: none !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
-      .print-sheet {
-        display: grid !important;
-        grid-template-columns: repeat(2, 82mm);
-        gap: 8mm;
-        align-content: start;
+      body[data-print-mode="cards"] .print-sheet {
+        display: block !important;
+        width: 186mm;
+        height: auto;
+        margin: 0 auto;
+        padding: 0;
+      }
+      .print-card-page {
+        width: 186mm;
+        height: 265mm;
+        min-height: 0;
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: repeat(2, 90.5mm);
+        grid-template-rows: repeat(3, 84.5mm);
+        column-gap: 3mm;
+        row-gap: 3mm;
+        align-content: center;
+        justify-content: center;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        break-after: auto;
+        page-break-after: auto;
+      }
+      .print-card-page + .print-card-page {
+        break-before: page;
+        page-break-before: always;
       }
       .print-card {
+        font-family: var(--app-font);
+        box-sizing: border-box;
+        width: 90.5mm;
+        height: 84.5mm;
         break-inside: avoid;
-        min-height: 58mm;
-        border: 0.5mm solid #777;
-        border-radius: 3mm;
+        page-break-inside: avoid;
+        border: 0.5mm solid #222;
+        border-radius: 0;
         overflow: hidden;
-        background: white;
-        padding: 4mm;
-        font-size: 9pt;
+        padding: 2.5mm;
+        background: #fff;
+        font-size: 8.5pt;
+        display: flex;
+        flex-direction: column;
       }
       .print-card img {
         width: 100%;
-        height: 36mm;
-        object-fit: cover;
+        height: 48.5mm;
+        max-height: 48.5mm;
+        object-fit: contain;
         display: block;
         border-radius: 2mm;
         margin-bottom: 3mm;
+        background: #f7f8f7;
+      }
+      .print-image-fallback {
+        height: 48.5mm;
+        min-height: 48.5mm;
+        display: grid;
+        place-items: center;
+        padding: 4mm;
+        border-bottom: 0.3mm solid #bbb;
+        background: #f7f8f7;
+        color: #737b82;
+        font-size: 8pt;
+        text-align: center;
       }
       .print-card-header {
-        display: flex;
+        flex: none;
+        display: none;
         justify-content: space-between;
         align-items: baseline;
         margin-bottom: 2mm;
@@ -627,15 +1131,219 @@
         letter-spacing: 0.08em;
       }
       .print-card-text {
-        min-height: 30mm;
+        height: 48.5mm;
+        overflow: hidden;
         white-space: pre-wrap;
         overflow-wrap: anywhere;
+        line-height: 1.2;
       }
-      .print-source { margin-top: 3mm; padding-top: 2mm; border-top: 0.3mm solid #bbb; }
-      .print-links { margin-top: 2mm; color: #455; }
+      .print-card-overlong {
+        flex: none;
+        margin-top: 1mm;
+        color: #8a5a32;
+        font-size: 6.5pt;
+      }
+      .print-source,
+      .print-links {
+        flex: none;
+      }
+      body[data-print-mode="board"] .print-board-heading {
+        display: none !important;
+      }
+      body[data-print-mode="board"] .print-board {
+        display: block !important;
+        width: 186mm;
+        height: 273mm;
+        min-height: 0;
+        margin: 0 auto;
+        padding: 0;
+        overflow: hidden;
+        box-sizing: border-box;
+      }
+      .mood-board-page {
+        position: relative;
+        width: 186mm;
+        height: 273mm;
+        box-sizing: border-box;
+        overflow: hidden;
+        background: white;
+        border-left: 0.5mm solid #555;
+        border-bottom: 0.5mm solid #555;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .mood-board-title {
+        position: absolute;
+        left: 8mm;
+        top: 6mm;
+        right: 46mm;
+        font-family: var(--app-font);
+        font-size: 18pt;
+        line-height: 1;
+        color: #20242a;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mood-board-collage {
+        position: absolute;
+        left: 5mm;
+        top: 24mm;
+        width: 128mm;
+        height: 204mm;
+        overflow: hidden;
+      }
+      .mood-board-colour-column {
+        position: absolute;
+        right: 4mm;
+        top: 24mm;
+        width: 38mm;
+        height: 204mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: center;
+      }
+      .mood-board-colour {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1mm;
+        font-size: 5.5pt;
+        line-height: 1;
+        color: #555;
+      }
+      .mood-board-colour-dot {
+        width: 19mm;
+        height: 19mm;
+        border-radius: 50%;
+        border: 0.25mm solid #aaa;
+      }
+      .mood-board-item {
+        position: absolute;
+        font-family: var(--app-font);
+        overflow: hidden;
+        background: #f7f8f7;
+        border: 0.25mm solid #ddd;
+        box-shadow: 0 1mm 2mm rgba(32, 36, 42, 0.10);
+      }
+      .mood-board-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+        background: #f7f8f7;
+      }
+      .mood-board-image-fallback {
+        min-height: 42mm;
+        display: grid;
+        place-items: center;
+        padding: 4mm;
+        border-bottom: 0.3mm solid #bbb;
+        background: #f7f8f7;
+        color: #737b82;
+        font-size: 8pt;
+        text-align: center;
+      }
+      .mood-board-number {
+        position: absolute;
+        left: 2mm;
+        top: 2mm;
+        width: 6mm;
+        height: 6mm;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: white;
+        border: 0.25mm solid #777;
+        color: #333;
+        font-size: 7pt;
+        z-index: 2;
+      }
+      .mood-board-note {
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        display: grid;
+        place-items: center;
+        padding: 3mm;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-family: var(--app-font);
+        font-size: 11pt;
+      }
+      .mood-board-sources {
+        position: absolute;
+        left: 5mm;
+        right: 5mm;
+        bottom: 5mm;
+        height: 21mm;
+        padding-top: 2mm;
+        border-top: 0.25mm solid #bbb;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-flow: column;
+        grid-template-rows: repeat(4, 1fr);
+        gap: 0.5mm 3mm;
+        align-content: start;
+        color: #555;
+        font-size: 5.5pt;
+        line-height: 1.1;
+        overflow: hidden;
+      }
+      .mood-board-sources span {
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mood-board-page + .mood-board-page {
+        break-before: page;
+        page-break-before: always;
+      }
+      .mood-board-source {
+        padding: 2mm 4mm 3mm;
+        border-top: 0.3mm solid #bbb;
+        color: #556;
+        font-size: 8pt;
+        overflow-wrap: anywhere;
+      }
+      .print-source {
+        margin-top: 0.5mm;
+        padding-top: 0.5mm;
+        border-top: 0.3mm solid #bbb;
+        font-size: 5.5pt;
+        line-height: 1.05;
+        max-height: 3.2mm;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow-wrap: anywhere;
+      }
+      .print-links {
+        margin-top: 0.35mm;
+        color: #455;
+        font-size: 5.5pt;
+        line-height: 1.05;
+        max-height: 3.2mm;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow-wrap: anywhere;
+      }
     }
 
     @media (max-width: 760px) {
+      .homepage {
+        width: calc(100% - 20px);
+        min-height: calc(100vh - 20px);
+        margin: 10px auto;
+        padding: 20px;
+      }
+      .homepage-header { align-items: flex-start; }
+      .project-card-grid { grid-template-columns: 1fr; }
       .app-shell {
         width: 100%;
         min-height: 100vh;
@@ -656,21 +1364,28 @@
       .sidebar-footer { display: none; }
       .workspace { padding: 42px 20px 30px; }
       .footer { padding: 8px 12px; }
-      .research-input { grid-template-columns: 1fr; }
-      .card-tools { grid-template-columns: 1fr; }
+      .research-add-grid { grid-template-columns: 1fr; }
       .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .map-toolbar { grid-template-columns: 1fr; }
       .manual-link-controls { grid-template-columns: 1fr 1fr auto; }
       .map-canvas { min-height: 290px; }
       .output-choice { grid-template-columns: 1fr; }
+      #printCardsButton.export-print-button { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <main class="homepage hidden" id="homepage">
+    <header class="homepage-header">
+      <h1>Your projects</h1>
+      <button class="button primary" id="homeNewProjectButton" type="button">+ New project</button>
+    </header>
+    <section id="homepageProjects" aria-label="Saved projects"></section>
+  </main>
+
+  <div class="app-shell hidden" id="appShell">
     <aside class="sidebar">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
         <span>Image Research</span>
       </div>
 
@@ -734,20 +1449,40 @@
           <p class="subtitle">Add text and images, then keep the source with each card.</p>
 
           <div class="research-layout">
-            <div class="research-input">
-              <textarea class="research-text" id="researchText" placeholder="Paste or type a note…"></textarea>
-              <div class="drop-zone" id="dropZone" role="button" tabindex="0">
-                <span>Drop or choose images<br><small>PNG, JPG, GIF, WebP</small></span>
-              </div>
-            </div>
+            <div class="research-add-grid">
+              <section class="research-add-box" aria-labelledby="addImageHeading">
+                <h2 id="addImageHeading">Add an image</h2>
+                <div class="drop-zone" id="dropZone" role="button" tabindex="0">
+                  <span>Drop or choose images<br><small>PNG, JPG, GIF, WebP</small></span>
+                </div>
+                <input id="imageFile" type="file" accept="image/*" hidden>
+              </section>
 
-            <div class="card-tools">
-              <div>
-                <label class="field-label" for="researchSource">Source link or title</label>
-                <input id="researchSource" type="text" placeholder="Page link or source title">
-              </div>
-              <button class="button primary" id="addTextButton" type="button">Add text card</button>
-              <input id="imageFile" type="file" accept="image/*" hidden>
+              <section class="research-add-box" aria-labelledby="addTextHeading">
+                <h2 id="addTextHeading">Add a text note</h2>
+                <form class="text-note-form" id="textNoteForm">
+                  <div class="text-step">
+                    <span class="text-step-number" aria-hidden="true">1</span>
+                    <div class="text-step-content">
+                      <label class="field-label" for="researchText">Write your note</label>
+                      <textarea class="research-text" id="researchText" placeholder="Write or paste a note…" required></textarea>
+                    </div>
+                  </div>
+                  <div class="text-step">
+                    <span class="text-step-number" aria-hidden="true">2</span>
+                    <div class="text-step-content">
+                      <label class="field-label" for="researchSource">Say where it came from</label>
+                      <input id="researchSource" type="text" placeholder="Source (required): page link or title" required>
+                    </div>
+                  </div>
+                  <div class="text-step">
+                    <span class="text-step-number" aria-hidden="true">3</span>
+                    <div class="text-step-content">
+                      <button class="button primary" id="addTextButton" type="submit" disabled>Add text card</button>
+                    </div>
+                  </div>
+                </form>
+              </section>
             </div>
 
             <p class="research-status" id="researchStatus" role="status"></p>
@@ -770,8 +1505,25 @@
               </div>
             </div>
 
+            <div class="map-zoom-bar" aria-label="Map zoom controls">
+              <button class="button" id="mapZoomOut" type="button" aria-label="Zoom out">−</button>
+              <span class="map-zoom-readout" id="mapZoomReadout" aria-live="polite">Fit</span>
+              <button class="button" id="mapZoomIn" type="button" aria-label="Zoom in">+</button>
+              <button class="button primary" id="mapFit" type="button">Fit</button>
+              <button class="button" id="mapResetLayout" type="button">Reset layout</button>
+            </div>
+            <div class="map-legend" id="mapLegend" aria-label="Connection legend">
+              <span class="map-legend-item"><span class="map-legend-line accepted"></span> Accepted</span>
+              <span class="map-legend-item"><span class="map-legend-line manual"></span> Manual</span>
+              <span class="map-legend-item"><span class="map-legend-line suggestion"></span> Suggested</span>
+              <button class="button" id="toggleSuggestions" type="button">Show all suggestions</button>
+              <label class="map-legend-item"><input id="showDeclined" type="checkbox"> Show removed</label>
+            </div>
             <div class="map-canvas" id="mapCanvas">
-              <svg class="map-lines" id="mapLines" aria-hidden="true"></svg>
+              <div class="map-link-popover hidden" id="mapLinkPopover" role="dialog" aria-modal="false"></div>
+              <div class="map-surface" id="mapSurface">
+                <svg class="map-lines" id="mapLines" aria-hidden="true"></svg>
+              </div>
             </div>
 
             <div class="suggestions-panel" id="suggestionsPanel"></div>
@@ -788,6 +1540,10 @@
                 <strong>Physical cards</strong>
                 <span>Printable cards with images, text, sources and links</span>
               </button>
+              <button class="output-option" type="button" data-output="board">
+                <strong>Mood board</strong>
+                <span>Arrange project images and notes on a printable board</span>
+              </button>
             </div>
           </div>
         </div>
@@ -797,11 +1553,11 @@
           <h1>Ready to export?</h1>
           <p class="subtitle">The printable page will contain only the selected project's research cards.</p>
           <div class="export-layout">
-            <p class="process-note">
+            <p class="process-note" id="exportDescription">
               <strong>Physical cards</strong>
               A print-ready page will show each image or text, its source, and its accepted or manual connection labels.
             </p>
-            <button class="button primary" id="printCardsButton" type="button">Create printable cards</button>
+            <button class="button primary export-print-button" id="printCardsButton" type="button">Create printable cards</button>
           </div>
         </div>
 
@@ -823,14 +1579,49 @@
     </main>
   </div>
 
+  <div class="cutout-modal hidden" id="cutoutModal" role="dialog" aria-modal="true" aria-labelledby="cutoutTitle">
+    <div class="cutout-dialog">
+      <div class="cutout-header">
+        <h2 id="cutoutTitle">Cut out image</h2>
+        <button class="button" id="cutoutCloseButton" type="button">Close</button>
+      </div>
+      <div class="cutout-tools">
+        <button class="button primary" id="cutoutModePolygon" type="button">Draw outline</button>
+        <button class="button" id="cutoutModeMagic" type="button">Magic remove background</button>
+        <button class="button" id="cutoutUndoButton" type="button">Undo point</button>
+        <button class="button" id="cutoutCloseShapeButton" type="button">Close shape</button>
+        <button class="button" id="cutoutClearButton" type="button">Clear</button>
+        <label id="cutoutToleranceWrap" class="hidden">Tolerance <input class="cutout-tolerance" id="cutoutTolerance" type="range" min="5" max="100" value="35"></label>
+      </div>
+      <div class="cutout-workspace">
+        <div class="cutout-editor-wrap"><canvas class="cutout-editor" id="cutoutEditor" width="900" height="600"></canvas></div>
+        <div>
+          <strong>Preview</strong>
+          <div class="cutout-preview"><img id="cutoutPreview" alt="Transparent cut-out preview"></div>
+        </div>
+      </div>
+      <p class="cutout-status" id="cutoutStatus" role="status"></p>
+      <div class="cutout-actions">
+        <button class="button" id="cutoutRestoreButton" type="button">Restore original</button>
+        <button class="button primary" id="cutoutSaveButton" type="button">Save cut-out</button>
+      </div>
+    </div>
+  </div>
+
   <h1 class="print-heading" id="printHeading">Physical cards</h1>
   <section class="print-sheet" id="printSheet" aria-label="Printable physical cards"></section>
+  <h1 class="print-board-heading" id="printBoardHeading">Mood board</h1>
+  <section class="print-board" id="printBoard" aria-label="Printable mood board"></section>
 
   <script>
     (() => {
       const STORAGE_KEY = 'findings.projects.v1';
-      const state = { projects: [], activeId: null, step: 0, cards: [] };
+      const state = { projects: [], activeId: null, step: 0, cards: [], homepage: true };
 
+      const homepage = document.querySelector('#homepage');
+      const homepageProjects = document.querySelector('#homepageProjects');
+      const homeNewProjectButton = document.querySelector('#homeNewProjectButton');
+      const appShell = document.querySelector('#appShell');
       const projectSelect = document.querySelector('#projectSelect');
       const projectName = document.querySelector('#projectName');
       const projectType = document.querySelector('#projectType');
@@ -851,11 +1642,21 @@
       const researchText = document.querySelector('#researchText');
       const researchSource = document.querySelector('#researchSource');
       const researchStatus = document.querySelector('#researchStatus');
+      const textNoteForm = document.querySelector('#textNoteForm');
       const addTextButton = document.querySelector('#addTextButton');
       const dropZone = document.querySelector('#dropZone');
       const imageFile = document.querySelector('#imageFile');
       const mapCanvas = document.querySelector('#mapCanvas');
+      const mapSurface = document.querySelector('#mapSurface');
       const mapLines = document.querySelector('#mapLines');
+      const mapZoomOut = document.querySelector('#mapZoomOut');
+      const mapZoomIn = document.querySelector('#mapZoomIn');
+      const mapFit = document.querySelector('#mapFit');
+      const mapResetLayout = document.querySelector('#mapResetLayout');
+      const toggleSuggestions = document.querySelector('#toggleSuggestions');
+      const showRemovedToggle = document.querySelector('#showDeclined');
+      const mapLinkPopover = document.querySelector('#mapLinkPopover');
+      const mapZoomReadout = document.querySelector('#mapZoomReadout');
       const mapStatus = document.querySelector('#mapStatus');
       const suggestionsPanel = document.querySelector('#suggestionsPanel');
       const manualLinkFrom = document.querySelector('#manualLinkFrom');
@@ -864,7 +1665,37 @@
       const printCardsButton = document.querySelector('#printCardsButton');
       const printSheet = document.querySelector('#printSheet');
       const printHeading = document.querySelector('#printHeading');
+      const printBoard = document.querySelector('#printBoard');
+      const printBoardHeading = document.querySelector('#printBoardHeading');
+      const exportDescription = document.querySelector('#exportDescription');
+      const cutoutModal = document.querySelector('#cutoutModal');
+      const cutoutEditor = document.querySelector('#cutoutEditor');
+      const cutoutPreview = document.querySelector('#cutoutPreview');
+      const cutoutStatus = document.querySelector('#cutoutStatus');
+      const cutoutTolerance = document.querySelector('#cutoutTolerance');
+      const cutoutToleranceWrap = document.querySelector('#cutoutToleranceWrap');
+      let selectedOutput = 'cards';
       let cardDb = null;
+      let cardsPrintFingerprint = '';
+      let mapZoom = 1;
+      let mapBaseWidth = 820;
+      let mapBaseHeight = 520;
+      let mapFitZoom = 1;
+      let mapDragging = false;
+      let showAllSuggestions = false;
+      let showRemoved = false;
+      let mapDragStart = null;
+      let mapOffsetX = 0;
+      let mapOffsetY = 0;
+      let cardDrag = null;
+      let activeLinkPair = null;
+      let boardPrintFingerprint = '';
+      let cutoutCard = null;
+      let cutoutPoints = [];
+      let cutoutMode = 'polygon';
+      let cutoutDragIndex = -1;
+      let cutoutOriginalDataUrl = '';
+      let cutoutImage = null;
       const imageUrls = new Map();
 
       const stepTitles = [
@@ -914,12 +1745,19 @@
         });
       }
 
-      async function dbPut(card) {
+      async function dbPut(card, shouldTouchProject = true) {
         if (!cardDb) cardDb = await openCardDb();
         return new Promise((resolve, reject) => {
           const transaction = cardDb.transaction('cards', 'readwrite');
           transaction.objectStore('cards').put(card);
-          transaction.oncomplete = () => resolve();
+          transaction.oncomplete = () => {
+            const project = shouldTouchProject && state.projects.find(item => item.id === card.projectId);
+            if (project) {
+              project.editedAt = Date.now();
+              save();
+            }
+            resolve();
+          };
           transaction.onerror = () => reject(transaction.error);
         });
       }
@@ -939,6 +1777,64 @@
         } finally {
           if (objectUrl) URL.revokeObjectURL(objectUrl);
         }
+      }
+
+      async function createPrintImageDataUrl(source) {
+        const url = typeof source === 'string' && source.startsWith('data:image/')
+          ? source
+          : (source && typeof Blob !== 'undefined' && source instanceof Blob ? URL.createObjectURL(source) : '');
+        if (!url) throw new Error('No image source available');
+
+        try {
+          const image = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error('Could not decode image'));
+            img.src = url;
+          });
+
+          const longestSide = Math.max(image.naturalWidth, image.naturalHeight);
+          if (longestSide <= 1200) return url.startsWith('blob:') ? await blobToDataUrl(source) : url;
+
+          const scale = 1200 / longestSide;
+          const width = Math.max(1, Math.round(image.naturalWidth * scale));
+          const height = Math.max(1, Math.round(image.naturalHeight * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const context = canvas.getContext('2d', { alpha: true });
+          context.drawImage(image, 0, 0, width, height);
+          return canvas.toDataURL('image/jpeg', 0.88);
+        } finally {
+          if (url.startsWith('blob:')) URL.revokeObjectURL(url);
+        }
+      }
+
+      async function ensurePrintImage(card) {
+        if (card.type !== 'image') return;
+        if (card.printImageDataUrl) return card.printImageDataUrl;
+        const original = card.imageDataUrl
+          || (typeof card.content === 'string' ? card.content : card.content);
+        try {
+          const printImage = await createPrintImageDataUrl(original);
+          card.printImageDataUrl = printImage;
+          await dbPut(card, false);
+          return printImage;
+        } catch (_) {
+          return original;
+        }
+      }
+
+      function printFingerprint(cards) {
+        return cards.map(card => [
+          card.id,
+          card.type,
+          card.source || '',
+          card.content && typeof card.content === 'string' ? card.content.length : 0,
+          card.cutoutDataUrl ? card.cutoutDataUrl.length : 0,
+          JSON.stringify(card.links || []),
+          JSON.stringify(card.suggestionDecisions || {})
+        ].join(':')).join('|');
       }
 
       function blobToDataUrl(blob) {
@@ -976,18 +1872,24 @@
           card.content = await blobToDataUrl(blob);
           card.imageDataUrl = card.content;
           card.contentType = blob.type || card.contentType || 'image/*';
-          await dbPut(card);
+          await dbPut(card, false);
           return true;
         }
         return false;
       }
 
-      async function dbDelete(cardId) {
+      async function dbDelete(cardId, projectId = null) {
         if (!cardDb) cardDb = await openCardDb();
         return new Promise((resolve, reject) => {
           const transaction = cardDb.transaction('cards', 'readwrite');
           transaction.objectStore('cards').delete(cardId);
-          transaction.oncomplete = () => resolve();
+          transaction.oncomplete = () => {
+            if (projectId) {
+              const project = state.projects.find(item => item.id === projectId);
+              if (project) touchProject(project);
+            }
+            resolve();
+          };
           transaction.onerror = () => reject(transaction.error);
         });
       }
@@ -1017,18 +1919,12 @@
         }
 
         if (!state.projects.length) {
-          state.projects = [{
-            id: makeId(),
-            name: 'Untitled project',
-            type: 'design',
-            cards: [],
-            links: []
-          }];
-          state.activeId = state.projects[0].id;
-          save();
+          state.activeId = null;
         }
 
-        if (!state.projects.some(project => project.id === state.activeId)) {
+        if (!state.projects.length) {
+          state.activeId = null;
+        } else if (!state.projects.some(project => project.id === state.activeId)) {
           state.activeId = state.projects[0].id;
         }
       }
@@ -1039,7 +1935,8 @@
             projects: state.projects.map(project => ({
               id: project.id,
               name: project.name,
-              type: project.type
+              type: project.type,
+              editedAt: project.editedAt || null
             })),
             activeId: state.activeId
           }));
@@ -1047,6 +1944,106 @@
         } catch (_) {
           storageStatus.textContent = 'Could not save locally';
         }
+      }
+
+      function projectTypeLabel(type) {
+        return ({ design: 'Design project', research: 'Research report', presentation: 'Presentation', physical: 'Physical outcome' })[type] || 'Design project';
+      }
+
+      function touchProject(project = activeProject()) {
+        if (!project) return;
+        project.editedAt = Date.now();
+        save();
+      }
+
+      async function renderHomepage() {
+        homepageProjects.replaceChildren();
+        if (!state.projects.length) {
+          const empty = document.createElement('div');
+          empty.className = 'homepage-empty';
+          empty.innerHTML = '<div><strong>No projects yet</strong><span>Create a project to begin your research.</span></div>';
+          homepageProjects.append(empty);
+          return;
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'project-card-grid';
+
+        const sortedProjects = [...state.projects].sort((a, b) => {
+          const aTime = typeof a.editedAt === 'number' ? a.editedAt : 0;
+          const bTime = typeof b.editedAt === 'number' ? b.editedAt : 0;
+          return bTime - aTime;
+        });
+
+        for (const project of sortedProjects) {
+          const cards = await dbCards(project.id);
+          const card = document.createElement('article');
+          card.className = 'home-project-card';
+
+          const title = document.createElement('h2');
+          title.textContent = project.name || 'Untitled project';
+          const meta = document.createElement('div');
+          meta.className = 'home-project-meta';
+          const count = document.createElement('div');
+          count.textContent = `${cards.length} card${cards.length === 1 ? '' : 's'}`;
+          const type = document.createElement('div');
+          type.textContent = projectTypeLabel(project.type);
+          const edited = document.createElement('div');
+          if (typeof project.editedAt === 'number' && Number.isFinite(project.editedAt)) {
+            edited.textContent = `Edited ${new Date(project.editedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}`;
+          } else {
+            edited.textContent = 'Edited: Not recorded';
+          }
+          meta.append(count, type, edited);
+
+          const actions = document.createElement('div');
+          actions.className = 'home-project-actions';
+          const open = document.createElement('button');
+          open.type = 'button';
+          open.className = 'button primary';
+          open.textContent = 'Open';
+          open.addEventListener('click', () => openProject(project.id));
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'button danger';
+          remove.textContent = 'Delete';
+          remove.addEventListener('click', () => deleteProjectFromHomepage(project));
+          actions.append(open, remove);
+
+          card.append(title, meta, actions);
+          grid.append(card);
+        }
+
+        homepageProjects.append(grid);
+      }
+
+      function showHomepage() {
+        state.homepage = true;
+        homepage.classList.remove('hidden');
+        appShell.classList.add('hidden');
+        renderHomepage();
+      }
+
+      function openProject(projectId) {
+        state.activeId = projectId;
+        state.homepage = false;
+        state.step = 2;
+        save();
+        homepage.classList.add('hidden');
+        appShell.classList.remove('hidden');
+        renderProjects();
+        updateStep();
+        loadCards();
+      }
+
+      async function deleteProjectFromHomepage(project) {
+        if (!confirm(`Delete “${project.name}” and all of its research?`)) return;
+        const cards = await dbCards(project.id);
+        await Promise.all(cards.map(card => dbDelete(card.id)));
+        state.projects = state.projects.filter(item => item.id !== project.id);
+        if (state.activeId === project.id) state.activeId = state.projects[0]?.id || null;
+        save();
+        await renderHomepage();
       }
 
       function activeProject() {
@@ -1093,7 +2090,8 @@
 
         document.querySelector('#footerStatus').textContent = `Step ${state.step + 1} of 6`;
         document.querySelector('#stepCount').textContent = `${String(state.step + 1).padStart(2, '0')} / 06`;
-        backButton.disabled = state.step === 0;
+        backButton.disabled = false;
+        backButton.textContent = state.step === 0 ? 'Back to homepage' : 'Back';
 
         progressItems.forEach((item, index) => {
           item.classList.toggle('active', index === state.step);
@@ -1102,7 +2100,12 @@
 
         if (isResearchStep) loadCards();
         if (isMapStep) loadCards().then(loadMap);
-        if (isExportStep) loadCards();
+        if (isExportStep) {
+          continueButton.textContent = 'Finish';
+          loadCards();
+        } else {
+          continueButton.textContent = 'Continue →';
+        }
       }
 
       function createProject() {
@@ -1110,6 +2113,7 @@
           id: makeId(),
           name: 'Untitled project',
           type: 'design',
+          editedAt: Date.now(),
           cards: [],
           links: []
         };
@@ -1135,8 +2139,138 @@
           createdAt: Date.now(),
           colourPalette: [],
           links: [],
+          mapPosition: null,
+          cutoutDataUrl: null,
+          cutoutPoints: [],
+          cutoutMethod: null,
           suggestionDecisions: {}
         };
+      }
+
+      async function loadCutoutImage(card) {
+        cutoutCard = card;
+        cutoutOriginalDataUrl = card.imageDataUrl
+          || (typeof card.content === 'string' && card.content.startsWith('data:image/') ? card.content : '');
+        cutoutPoints = Array.isArray(card.cutoutPoints) ? card.cutoutPoints.map(point => ({ x: point.x, y: point.y })) : [];
+        cutoutMode = 'polygon';
+        cutoutDragIndex = -1;
+
+        if (!cutoutOriginalDataUrl) {
+          cutoutStatus.textContent = 'Original image data is unavailable.';
+          return;
+        }
+
+        const image = await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error('Image could not be loaded'));
+          img.src = cutoutOriginalDataUrl;
+        });
+        cutoutImage = image;
+        const longest = Math.max(image.naturalWidth, image.naturalHeight);
+        const scale = longest > 1200 ? 1200 / longest : 1;
+        cutoutEditor.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        cutoutEditor.height = Math.max(1, Math.round(image.naturalHeight * scale));
+        if (card.cutoutDataUrl) cutoutPreview.src = card.cutoutDataUrl;
+        else cutoutPreview.removeAttribute('src');
+        cutoutStatus.textContent = 'Click around the motif, then save the cut-out.';
+        cutoutToleranceWrap.classList.add('hidden');
+        cutoutModal.classList.remove('hidden');
+        drawCutoutEditor();
+        updateCutoutPreview();
+      }
+
+      function drawCutoutEditor() {
+        if (!cutoutImage) return;
+        const context = cutoutEditor.getContext('2d');
+        context.clearRect(0, 0, cutoutEditor.width, cutoutEditor.height);
+        context.drawImage(cutoutImage, 0, 0, cutoutEditor.width, cutoutEditor.height);
+
+        if (cutoutPoints.length) {
+          context.save();
+          context.strokeStyle = '#FF5768';
+          context.lineWidth = 3;
+          context.fillStyle = '#FFFFFF';
+          context.beginPath();
+          cutoutPoints.forEach((point, index) => {
+            const x = point.x * cutoutEditor.width;
+            const y = point.y * cutoutEditor.height;
+            if (index === 0) context.moveTo(x, y);
+            else context.lineTo(x, y);
+          });
+          if (cutoutPoints.length > 2) context.closePath();
+          context.stroke();
+          cutoutPoints.forEach(point => {
+            context.beginPath();
+            context.arc(point.x * cutoutEditor.width, point.y * cutoutEditor.height, 7, 0, Math.PI * 2);
+            context.fill();
+            context.stroke();
+          });
+          context.restore();
+        }
+      }
+
+      function cutoutPointFromEvent(event) {
+        const rect = cutoutEditor.getBoundingClientRect();
+        return {
+          x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)),
+          y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height))
+        };
+      }
+
+      function createPolygonCutoutDataUrl() {
+        if (!cutoutImage || cutoutPoints.length < 3) return '';
+        const canvas = document.createElement('canvas');
+        canvas.width = cutoutImage.naturalWidth;
+        canvas.height = cutoutImage.naturalHeight;
+        const context = canvas.getContext('2d');
+        context.beginPath();
+        cutoutPoints.forEach((point, index) => {
+          const x = point.x * canvas.width;
+          const y = point.y * canvas.height;
+          if (index === 0) context.moveTo(x, y);
+          else context.lineTo(x, y);
+        });
+        context.closePath();
+        context.clip();
+        context.drawImage(cutoutImage, 0, 0);
+        return canvas.toDataURL('image/png');
+      }
+
+      function createMagicCutoutDataUrl(clickPoint) {
+        if (!cutoutImage || !clickPoint) return '';
+        const canvas = document.createElement('canvas');
+        canvas.width = cutoutImage.naturalWidth;
+        canvas.height = cutoutImage.naturalHeight;
+        const context = canvas.getContext('2d', { willReadFrequently: true });
+        context.drawImage(cutoutImage, 0, 0);
+        const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+        const pixels = imageData.data;
+        const x = Math.round(clickPoint.x * canvas.width);
+        const y = Math.round(clickPoint.y * canvas.height);
+        const start = (y * canvas.width + x) * 4;
+        const target = [pixels[start], pixels[start + 1], pixels[start + 2]];
+        const tolerance = Number(cutoutTolerance.value);
+
+        for (let i = 0; i < pixels.length; i += 4) {
+          const distance = Math.sqrt(
+            (pixels[i] - target[0]) ** 2 +
+            (pixels[i + 1] - target[1]) ** 2 +
+            (pixels[i + 2] - target[2]) ** 2
+          );
+          if (distance <= tolerance * 2.8) pixels[i + 3] = 0;
+        }
+        context.putImageData(imageData, 0, 0);
+        return canvas.toDataURL('image/png');
+      }
+
+      let magicBackgroundPoint = null;
+      function updateCutoutPreview() {
+        if (!cutoutCard) return;
+        let dataUrl = '';
+        if (cutoutMode === 'magic') dataUrl = createMagicCutoutDataUrl(magicBackgroundPoint);
+        else dataUrl = createPolygonCutoutDataUrl();
+        cutoutPreview.src = dataUrl || cutoutOriginalDataUrl;
       }
 
       function revokeImageUrls() {
@@ -1202,6 +2336,10 @@
           const sourceRow = document.createElement('div');
           sourceRow.className = 'source-row';
 
+          const sourceField = document.createElement('div');
+          sourceField.className = 'source-field';
+          const sourceLabel = document.createElement('label');
+          sourceLabel.textContent = 'Source (required)';
           const source = document.createElement('input');
           source.type = 'text';
           source.value = card.source || '';
@@ -1215,8 +2353,23 @@
           remove.textContent = '×';
           remove.setAttribute('aria-label', 'Delete card');
 
-          sourceRow.append(source, remove);
+          sourceField.append(sourceLabel, source);
+          sourceRow.append(sourceField, remove);
           body.append(sourceRow);
+
+          if (card.type === 'image') {
+            const cutoutButton = document.createElement('button');
+            cutoutButton.type = 'button';
+            cutoutButton.className = 'button cutout-card-button';
+            cutoutButton.textContent = card.cutoutDataUrl ? 'Cut out · Saved' : 'Cut out';
+            cutoutButton.addEventListener('click', () => {
+              loadCutoutImage(card).catch(() => {
+                cutoutStatus.textContent = 'This image could not be opened.';
+                cutoutModal.classList.remove('hidden');
+              });
+            });
+            body.append(cutoutButton);
+          }
           article.append(body);
           cardsGrid.append(article);
         });
@@ -1237,11 +2390,17 @@
         }
 
         const card = makeCard('text', text, source);
-        await dbPut(card);
+        try {
+          await dbPut(card);
+        } catch (_) {
+          researchStatus.textContent = 'The text card could not be saved locally. It was not added.';
+          return;
+        }
         state.cards.push(card);
         researchText.value = '';
         researchSource.value = '';
-        researchStatus.textContent = 'Text card added and saved locally.';
+        researchStatus.textContent = 'Text card added.';
+        addTextButton.disabled = true;
         renderCards();
       }
 
@@ -1307,6 +2466,11 @@
         const card = makeCard('image', dataUrl, suggestedSource);
         card.imageDataUrl = dataUrl;
         card.contentType = blob.type || 'image/*';
+        try {
+          card.printImageDataUrl = await createPrintImageDataUrl(dataUrl);
+        } catch (_) {
+          card.printImageDataUrl = dataUrl;
+        }
         await dbPut(card);
         state.cards.push(card);
         renderCards();
@@ -1376,7 +2540,15 @@
       }
 
       function cardName(card) {
-        return card.source || (card.type === 'text' ? card.content.slice(0, 28) : 'Pasted image');
+        if (card.source && card.source.trim()) return card.source.trim();
+        if (card.type === 'text') {
+          const words = card.content.trim().split(/\s+/).slice(0, 7).join(' ');
+          return words || 'Text note';
+        }
+        const imageIndex = state.cards
+          .filter(item => item.type === 'image')
+          .findIndex(item => item.id === card.id);
+        return imageIndex >= 0 ? `Image ${imageIndex + 1}` : 'Image';
       }
 
       function findSharedColours(a, b) {
@@ -1413,7 +2585,7 @@
               const imageSource = card.imageDataUrl
                 || (typeof card.content === 'string' && card.content.startsWith('data:image/') ? card.content : card.content);
               card.colourPalette = await analyseColourPalette(imageSource);
-              await dbPut(card);
+              await dbPut(card, false);
               changed = true;
             } catch (_) {
               card.colourPalette = [];
@@ -1433,6 +2605,14 @@
         if (decision === 'accepted') {
           if (!cardA.links.includes(cardB.id)) cardA.links.push(cardB.id);
           if (!cardB.links.includes(cardA.id)) cardB.links.push(cardA.id);
+        } else if (decision === 'rejected') {
+          cardA.links = cardA.links.filter(id => id !== cardB.id);
+          cardB.links = cardB.links.filter(id => id !== cardA.id);
+        } else if (decision === 'restored') {
+          cardA.links = cardA.links.filter(id => id !== cardB.id);
+          cardB.links = cardB.links.filter(id => id !== cardA.id);
+          delete cardA.suggestionDecisions[key];
+          delete cardB.suggestionDecisions[key];
         }
 
         await Promise.all([dbPut(cardA), dbPut(cardB)]);
@@ -1453,10 +2633,10 @@
         await loadMap();
       }
 
-      function renderManualLinkOptions(images) {
+      function renderManualLinkOptions(cards) {
         manualLinkFrom.replaceChildren();
         manualLinkTo.replaceChildren();
-        images.forEach(card => {
+        cards.forEach(card => {
           const from = document.createElement('option');
           from.value = card.id;
           from.textContent = cardName(card);
@@ -1467,73 +2647,529 @@
           to.textContent = cardName(card);
           manualLinkTo.append(to);
         });
-        if (images.length > 1) manualLinkTo.selectedIndex = 1;
+        if (cards.length > 1) manualLinkTo.selectedIndex = 1;
       }
 
-      function linkLine(cardA, cardB) {
+      function cardThumbnail(card) {
+        if (card.type === 'text') {
+          const text = document.createElement('div');
+          text.className = 'map-link-card-text';
+          text.textContent = card.content;
+          return text;
+        }
+        const image = document.createElement('img');
+        const source = card.imageDataUrl
+          || (typeof card.content === 'string' ? card.content : '');
+        if (source) image.src = source;
+        image.alt = cardName(card);
+        return image;
+      }
+
+      function sharedColourReason(cardA, cardB) {
+        const shared = findSharedColours(cardA, cardB);
+        if (!shared.length) return { shared: [], reason: 'These cards have a manual or saved relationship. No common analysed colours were recorded.' };
+        const names = shared.slice(0, 3).map(colour => {
+          const average = (colour[0] + colour[1] + colour[2]) / 3;
+          if (average < 75) return 'dark tones';
+          if (average < 135) return 'muted tones';
+          if (average > 210) return 'light tones';
+          return 'similar tones';
+        });
+        return {
+          shared,
+          reason: `Both cards share ${names.filter((name, index) => names.indexOf(name) === index).join(', ')} in common.`
+        };
+      }
+
+      function closeLinkPopover() {
+        mapLinkPopover.classList.add('hidden');
+        mapLinkPopover.replaceChildren();
+        activeLinkPair = null;
+      }
+
+      function positionLinkPopover(cardA, cardB) {
+        const nodeA = mapCanvas.querySelector(`[data-node-id="${CSS.escape(cardA.id)}"]`);
+        const nodeB = mapCanvas.querySelector(`[data-node-id="${CSS.escape(cardB.id)}"]`);
+        if (!nodeA || !nodeB) return;
+        const rectA = nodeA.getBoundingClientRect();
+        const rectB = nodeB.getBoundingClientRect();
+        const canvasRect = mapCanvas.getBoundingClientRect();
+        const midpointX = ((rectA.left + rectA.width / 2) + (rectB.left + rectB.width / 2)) / 2 - canvasRect.left;
+        const midpointY = ((rectA.top + rectA.height / 2) + (rectB.top + rectB.height / 2)) / 2 - canvasRect.top;
+        const left = Math.max(10, Math.min(mapCanvas.clientWidth - 310, midpointX - 150));
+        const top = Math.max(10, Math.min(mapCanvas.clientHeight - 260, midpointY - 130));
+        mapLinkPopover.style.left = `${left}px`;
+        mapLinkPopover.style.top = `${top}px`;
+      }
+
+      function openLinkPopover(cardA, cardB, status) {
+        if (status === 'rejected') status = 'removed';
+        activeLinkPair = { cardA, cardB, status };
+        mapLinkPopover.replaceChildren();
+
+        const header = document.createElement('div');
+        header.className = 'map-link-popover-header';
+        const statusLabel = document.createElement('span');
+        statusLabel.className = 'map-link-popover-status';
+        statusLabel.textContent = status === 'removed' ? 'Removed' : status;
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'button map-link-close';
+        close.setAttribute('aria-label', 'Close connection details');
+        close.textContent = '×';
+        close.addEventListener('click', closeLinkPopover);
+        header.append(statusLabel, close);
+
+        const cardsRow = document.createElement('div');
+        cardsRow.className = 'map-link-cards';
+        [cardA, cardB].forEach(card => {
+          const item = document.createElement('div');
+          item.className = 'map-link-card';
+          item.append(cardThumbnail(card));
+          const label = document.createElement('span');
+          label.className = 'map-link-card-label';
+          label.textContent = cardName(card);
+          item.append(label);
+          cardsRow.append(item);
+        });
+
+        const sharedInfo = sharedColourReason(cardA, cardB);
+        const reason = document.createElement('div');
+        reason.className = 'map-link-reason';
+        reason.textContent = sharedInfo.reason;
+
+        const colours = document.createElement('div');
+        colours.className = 'map-link-colours';
+        sharedInfo.shared.forEach(colour => {
+          const swatch = document.createElement('span');
+          swatch.className = 'map-link-colour';
+          const dot = document.createElement('span');
+          dot.style.background = rgbHex(colour);
+          swatch.append(dot, document.createTextNode(rgbHex(colour)));
+          colours.append(swatch);
+        });
+
+        const actions = document.createElement('div');
+        actions.className = 'map-link-actions';
+
+        if (status === 'suggested') {
+          const accept = document.createElement('button');
+          accept.type = 'button';
+          accept.className = 'button primary';
+          accept.textContent = 'Accept';
+          accept.addEventListener('click', () => setSuggestionDecision(cardA, cardB, 'accepted').then(closeLinkPopover));
+          actions.append(accept);
+        }
+
+        if (status === 'removed') {
+          const restore = document.createElement('button');
+          restore.type = 'button';
+          restore.className = 'button primary';
+          restore.textContent = 'Restore';
+          restore.addEventListener('click', () => setSuggestionDecision(cardA, cardB, 'restored').then(closeLinkPopover));
+          actions.append(restore);
+        }
+
+        if (status === 'suggested' || status === 'accepted' || status === 'manual') {
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'button danger';
+          remove.textContent = 'Remove';
+          remove.addEventListener('click', () => {
+            if (status === 'manual') removeLink(cardA, cardB).then(closeLinkPopover);
+            else setSuggestionDecision(cardA, cardB, 'rejected').then(closeLinkPopover);
+          });
+          actions.append(remove);
+        }
+
+        mapLinkPopover.append(header, cardsRow, reason, colours, actions);
+        mapLinkPopover.classList.remove('hidden');
+        positionLinkPopover(cardA, cardB);
+        close.focus();
+      }
+
+      function linkLine(cardA, cardB, type, spreadIndex = 0) {
         const nodeA = mapCanvas.querySelector(`[data-node-id="${CSS.escape(cardA.id)}"]`);
         const nodeB = mapCanvas.querySelector(`[data-node-id="${CSS.escape(cardB.id)}"]`);
         if (!nodeA || !nodeB) return;
 
-        const canvasRect = mapCanvas.getBoundingClientRect();
-        const rectA = nodeA.getBoundingClientRect();
-        const rectB = nodeB.getBoundingClientRect();
-        const x1 = rectA.left - canvasRect.left + rectA.width / 2;
-        const y1 = rectA.top - canvasRect.top + rectA.height / 2;
-        const x2 = rectB.left - canvasRect.left + rectB.width / 2;
-        const y2 = rectB.top - canvasRect.top + rectB.height / 2;
+        const ax = parseFloat(nodeA.style.left) || 0;
+        const ay = parseFloat(nodeA.style.top) || 0;
+        const bx = parseFloat(nodeB.style.left) || 0;
+        const by = parseFloat(nodeB.style.top) || 0;
+        const rectA = { left: ax, top: ay, width: nodeA.offsetWidth, height: nodeA.offsetHeight };
+        const rectB = { left: bx, top: by, width: nodeB.offsetWidth, height: nodeB.offsetHeight };
 
-        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        line.setAttribute('x1', x1);
-        line.setAttribute('y1', y1);
-        line.setAttribute('x2', x2);
-        line.setAttribute('y2', y2);
-        line.setAttribute('stroke', '#9ab6ab');
-        line.setAttribute('stroke-width', '2');
-        mapLines.append(line);
+        function nearestEdgePoint(rect, targetX, targetY) {
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const dx = targetX - cx;
+          const dy = targetY - cy;
+          if (Math.abs(dx) >= Math.abs(dy)) {
+            return { x: dx >= 0 ? rect.left + rect.width : rect.left, y: cy };
+          }
+          return { x: cx, y: dy >= 0 ? rect.top + rect.height : rect.top };
+        }
+
+        const acx = ax + rectA.width / 2;
+        const acy = ay + rectA.height / 2;
+        const bcx = bx + rectB.width / 2;
+        const bcy = by + rectB.height / 2;
+        const start = nearestEdgePoint(rectA, bcx, bcy);
+        const end = nearestEdgePoint(rectB, acx, acy);
+
+        const dx = end.x - start.x;
+        const dy = end.y - start.y;
+        const length = Math.sqrt(dx * dx + dy * dy) || 1;
+        const normalX = -dy / length;
+        const normalY = dx / length;
+
+        const pairSeedText = pairKey(cardA.id, cardB.id);
+        let pairSeed = 0;
+        for (let i = 0; i < pairSeedText.length; i += 1) pairSeed = (pairSeed * 31 + pairSeedText.charCodeAt(i)) >>> 0;
+        const wobbleDirection = pairSeed % 2 === 0 ? 1 : -1;
+        const wobbleAmount = 6 + (pairSeed % 9);
+        const sideSag = Math.min(22, 7 + length * 0.035) + wobbleAmount * 0.25;
+
+        const controlOffset = wobbleDirection * sideSag;
+        const cx = (start.x + end.x) / 2 + normalX * controlOffset;
+        const cy = (start.y + end.y) / 2 + normalY * controlOffset;
+
+        if (type === 'rejected' && !showRemoved) return;
+
+        const d = `M ${start.x} ${start.y} Q ${cx} ${cy} ${end.x} ${end.y}`;
+        const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        group.classList.add('map-link-group');
+        group.setAttribute('tabindex', '0');
+        group.setAttribute('role', 'button');
+
+        const hit = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        hit.classList.add('map-link-hit');
+        hit.setAttribute('d', d);
+
+        const visible = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        visible.classList.add('map-link-visible');
+        visible.setAttribute('d', d);
+        visible.setAttribute('fill', 'none');
+        visible.setAttribute('stroke-linecap', 'round');
+
+        if (type === 'accepted') {
+          visible.setAttribute('stroke', getComputedStyle(document.documentElement).getPropertyValue('--raspberry').trim());
+          visible.setAttribute('stroke-width', '2');
+        } else if (type === 'rejected') {
+          visible.setAttribute('stroke', getComputedStyle(document.documentElement).getPropertyValue('--coral').trim());
+          visible.setAttribute('stroke-width', '1.5');
+          visible.setAttribute('stroke-dasharray', '5 7');
+        } else if (type === 'suggestion') {
+          visible.setAttribute('stroke', '#b7bbb7');
+          visible.setAttribute('stroke-width', '1.5');
+          visible.setAttribute('stroke-dasharray', '5 7');
+        } else {
+          visible.setAttribute('stroke', getComputedStyle(document.documentElement).getPropertyValue('--blue').trim());
+          visible.setAttribute('stroke-width', '2');
+        }
+
+        const key = pairKey(cardA.id, cardB.id);
+        group.setAttribute('aria-label', `${cardName(cardA)} to ${cardName(cardB)}, ${type} connection`);
+        group.addEventListener('click', event => {
+          event.stopPropagation();
+          openLinkPopover(cardA, cardB, type);
+        });
+        hit.addEventListener('click', event => {
+          event.stopPropagation();
+          openLinkPopover(cardA, cardB, type);
+        });
+        group.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openLinkPopover(cardA, cardB, type === 'rejected' ? 'removed' : type);
+          }
+        });
+
+        group.append(hit, visible);
+        mapLines.append(group);
+      }
+
+      function layoutMapNodes(cards, width, height) {
+        const nodeWidth = 132;
+        const nodeHeight = 150;
+        const padding = 40;
+        if (cards.length === 1) {
+          return [{ card: cards[0], x: (width - nodeWidth) / 2, y: (height - nodeHeight) / 2 }];
+        }
+
+        const columns = Math.max(1, Math.ceil(Math.sqrt(cards.length * (width - padding * 2) / (height - padding * 2))));
+        const rows = Math.ceil(cards.length / columns);
+        const usedWidth = width - padding * 2;
+        const usedHeight = height - padding * 2;
+        const cellWidth = usedWidth / columns;
+        const cellHeight = usedHeight / rows;
+
+        const positions = cards.map((card, index) => {
+          const column = index % columns;
+          const row = Math.floor(index / columns);
+          const rowCount = row === rows - 1 ? cards.length - row * columns : columns;
+          const rowOffset = (columns - rowCount) * cellWidth / 2;
+          return {
+            card,
+            x: padding + rowOffset + column * cellWidth + (cellWidth - nodeWidth) / 2,
+            y: padding + row * cellHeight + (cellHeight - nodeHeight) / 2
+          };
+        });
+
+        for (let iteration = 0; iteration < 320; iteration += 1) {
+          const forces = positions.map(() => ({ x: 0, y: 0 }));
+
+          for (let i = 0; i < positions.length; i += 1) {
+            for (let j = i + 1; j < positions.length; j += 1) {
+              let dx = positions[j].x - positions[i].x;
+              let dy = positions[j].y - positions[i].y;
+              let distance = Math.sqrt(dx * dx + dy * dy) || 1;
+              const repulsion = Math.min(14, 1600 / Math.max(1, distance * distance));
+              dx /= distance;
+              dy /= distance;
+              forces[i].x -= dx * repulsion;
+              forces[i].y -= dy * repulsion;
+              forces[j].x += dx * repulsion;
+              forces[j].y += dy * repulsion;
+
+              if (distance < 264) {
+                const overlap = (264 - distance) * 0.14;
+                forces[i].x -= dx * overlap;
+                forces[i].y -= dy * overlap;
+                forces[j].x += dx * overlap;
+                forces[j].y += dy * overlap;
+              }
+            }
+
+            ensureCardLinkFields(positions[i].card);
+            positions[i].card.links.forEach(id => {
+              const j = positions.findIndex(position => position.card.id === id);
+              if (j < 0 || j === i) return;
+              const dx = positions[j].x - positions[i].x;
+              const dy = positions[j].y - positions[i].y;
+              const distance = Math.sqrt(dx * dx + dy * dy) || 1;
+              const pull = (distance - 245) * 0.018;
+              forces[i].x += (dx / distance) * pull;
+              forces[i].y += (dy / distance) * pull;
+            });
+
+            forces[i].x += 0;
+            forces[i].y += 0;
+          }
+
+          positions.forEach((position, index) => {
+            position.x = Math.max(40, Math.min(width - nodeWidth - 40, position.x + forces[index].x));
+            position.y = Math.max(40, Math.min(height - nodeHeight - 40, position.y + forces[index].y));
+          });
+        }
+
+        return positions;
+      }
+
+      function redrawMapLines() {
+        mapLines.replaceChildren();
+        const seenLinks = new Map();
+        state.cards.forEach(cardA => {
+          ensureCardLinkFields(cardA);
+          (cardA.links || []).forEach(id => {
+            const cardB = state.cards.find(card => card.id === id);
+            if (!cardB) return;
+            const key = pairKey(cardA.id, cardB.id);
+            if (seenLinks.has(key)) return;
+            seenLinks.set(key, true);
+            const decision = cardA.suggestionDecisions[key];
+            linkLine(cardA, cardB, decision === 'accepted' ? 'accepted' : 'manual', 0);
+          });
+        });
+
+        const images = state.cards.filter(card => card.type === 'image');
+        const suggestions = [];
+        for (let i = 0; i < images.length; i += 1) {
+          for (let j = i + 1; j < images.length; j += 1) {
+            const cardA = images[i];
+            const cardB = images[j];
+            ensureCardLinkFields(cardA);
+            ensureCardLinkFields(cardB);
+            const key = pairKey(cardA.id, cardB.id);
+            const decision = cardA.suggestionDecisions[key];
+            if (decision === 'accepted' || decision === 'rejected' || cardA.links.includes(cardB.id)) continue;
+            const shared = findSharedColours(cardA, cardB);
+            if (shared.length) suggestions.push({ cardA, cardB, score: shared.length });
+          }
+        }
+
+        if (showRemoved) {
+          for (let i = 0; i < images.length; i += 1) {
+            for (let j = i + 1; j < images.length; j += 1) {
+              const cardA = images[i];
+              const cardB = images[j];
+              const key = pairKey(cardA.id, cardB.id);
+              if (cardA.suggestionDecisions[key] === 'rejected') linkLine(cardA, cardB, 'rejected', 0);
+            }
+          }
+        }
+
+        let visible = suggestions;
+        if (!showAllSuggestions) {
+          const strongest = new Map();
+          suggestions.forEach(pair => {
+            [pair.cardA, pair.cardB].forEach(card => {
+              const list = strongest.get(card.id) || [];
+              list.push(pair);
+              strongest.set(card.id, list);
+            });
+          });
+          const kept = new Set();
+          strongest.forEach(list => {
+            list.sort((a, b) => b.score - a.score).slice(0, 3).forEach(pair => {
+              kept.add(pairKey(pair.cardA.id, pair.cardB.id));
+            });
+          });
+          visible = suggestions.filter(pair => kept.has(pairKey(pair.cardA.id, pair.cardB.id)));
+        }
+        visible.forEach((pair, index) => linkLine(pair.cardA, pair.cardB, 'suggestion', index % 3));
+      }
+
+      function applyMapZoom(nextZoom, clientX = null, clientY = null) {
+        const clamped = Math.max(0.4, Math.min(2, nextZoom));
+        const previousZoom = mapZoom;
+        const rect = mapCanvas.getBoundingClientRect();
+        const pointX = clientX === null ? rect.width / 2 : clientX - rect.left + mapCanvas.scrollLeft;
+        const pointY = clientY === null ? rect.height / 2 : clientY - rect.top + mapCanvas.scrollTop;
+
+        const canvasCenterX = rect.width / 2;
+        const canvasCenterY = rect.height / 2;
+        mapOffsetX = canvasCenterX - (canvasCenterX - mapOffsetX) * (clamped / previousZoom);
+        mapOffsetY = canvasCenterY - (canvasCenterY - mapOffsetY) * (clamped / previousZoom);
+        mapZoom = clamped;
+        mapSurface.style.left = `${mapOffsetX / mapZoom}px`;
+        mapSurface.style.top = `${mapOffsetY / mapZoom}px`;
+        mapSurface.style.transform = `scale(${mapZoom})`;
+        mapCanvas.scrollLeft = Math.max(0, mapCanvas.scrollLeft);
+        mapCanvas.scrollTop = Math.max(0, mapCanvas.scrollTop);
+        mapZoomReadout.textContent = `${Math.round(mapZoom * 100)}%`;
+      }
+
+      function fitMap() {
+        const nodes = [...mapSurface.querySelectorAll('.map-node')];
+        if (!nodes.length) {
+          mapFitZoom = 1;
+          mapZoom = 1;
+          mapSurface.style.transform = 'scale(1)';
+          mapZoomReadout.textContent = 'Fit';
+          return;
+        }
+
+        let left = Infinity;
+        let top = Infinity;
+        let right = -Infinity;
+        let bottom = -Infinity;
+
+        nodes.forEach(node => {
+          const x = parseFloat(node.style.left) || 0;
+          const y = parseFloat(node.style.top) || 0;
+          left = Math.min(left, x);
+          top = Math.min(top, y);
+          right = Math.max(right, x + node.offsetWidth);
+          bottom = Math.max(bottom, y + node.offsetHeight);
+        });
+
+        mapLines.querySelectorAll('path').forEach(path => {
+          try {
+            const box = path.getBBox();
+            left = Math.min(left, box.x);
+            top = Math.min(top, box.y);
+            right = Math.max(right, box.x + box.width);
+            bottom = Math.max(bottom, box.y + box.height);
+          } catch (_) {}
+        });
+
+        const availableWidth = Math.max(1, mapCanvas.clientWidth - 40);
+        const availableHeight = Math.max(1, mapCanvas.clientHeight - 40);
+        const contentWidth = Math.max(1, right - left);
+        const contentHeight = Math.max(1, bottom - top);
+        mapFitZoom = Math.max(0.4, Math.min(1, availableWidth / contentWidth, availableHeight / contentHeight));
+
+        const scaledLeft = left * mapFitZoom;
+        const scaledTop = top * mapFitZoom;
+        const scaledWidth = contentWidth * mapFitZoom;
+        const scaledHeight = contentHeight * mapFitZoom;
+        const offsetX = (mapCanvas.clientWidth - scaledWidth) / 2 - scaledLeft;
+        const offsetY = (mapCanvas.clientHeight - scaledHeight) / 2 - scaledTop;
+
+        mapOffsetX = offsetX;
+        mapOffsetY = offsetY;
+        mapSurface.style.left = `${mapOffsetX / mapFitZoom}px`;
+        mapSurface.style.top = `${mapOffsetY / mapFitZoom}px`;
+        mapZoom = mapFitZoom;
+        mapSurface.style.transformOrigin = '0 0';
+        mapSurface.style.transform = `scale(${mapZoom})`;
+        mapCanvas.scrollLeft = 0;
+        mapCanvas.scrollTop = 0;
+        mapZoomReadout.textContent = 'Fit';
       }
 
       async function loadMap() {
         const images = state.cards.filter(card => card.type === 'image');
-        mapCanvas.querySelectorAll('.map-node').forEach(node => node.remove());
+        mapSurface.querySelectorAll('.map-node').forEach(node => node.remove());
         mapLines.replaceChildren();
         suggestionsPanel.replaceChildren();
 
-        if (!images.length) {
-          mapStatus.textContent = 'Add at least two images to see colour connections.';
+        if (!state.cards.length) {
+          mapStatus.textContent = 'Add research cards to see them on the map.';
           renderManualLinkOptions([]);
           return;
         }
 
-        mapStatus.textContent = 'Analysing images in this browser…';
+        mapStatus.textContent = 'Analysing image cards in this browser…';
         await analyseMissingPalettes();
-        renderManualLinkOptions(images);
+        renderManualLinkOptions(state.cards);
 
-        const width = mapCanvas.clientWidth || 820;
-        const height = mapCanvas.clientHeight || 330;
-        const columns = Math.max(2, Math.ceil(Math.sqrt(images.length)));
+        const width = Math.max(360, mapCanvas.clientWidth || 820);
+        const columns = Math.max(1, Math.floor((width - 48) / 264));
+        const rows = Math.ceil(state.cards.length / columns);
+        const height = Math.max(520, 48 + rows * 150 + Math.max(0, rows - 1) * 132);
+        mapBaseWidth = width;
+        mapBaseHeight = height;
+        mapCanvas.style.height = '620px';
+        mapCanvas.style.width = '100%';
+        mapSurface.style.width = `${width}px`;
+        mapSurface.style.height = `${height}px`;
+        mapLines.style.width = `${width}px`;
+        mapLines.style.height = `${height}px`;
 
-        images.forEach((card, index) => {
+        const positions = layoutMapNodes(state.cards, width, height);
+        positions.forEach(({ card, x, y }) => {
+          const savedPosition = card.mapPosition && Number.isFinite(card.mapPosition.x) && Number.isFinite(card.mapPosition.y)
+            ? card.mapPosition
+            : null;
+          const finalX = savedPosition ? Math.max(40, Math.min(width - 172, savedPosition.x)) : x;
+          const finalY = savedPosition ? Math.max(40, Math.min(height - 190, savedPosition.y)) : y;
           const node = document.createElement('article');
           node.className = 'map-node';
           node.dataset.nodeId = card.id;
-          const col = index % columns;
-          const row = Math.floor(index / columns);
-          const left = 24 + col * ((width - 180) / Math.max(1, columns - 1));
-          const top = 24 + row * Math.min(150, (height - 170) / Math.max(1, Math.ceil(images.length / columns) - 1));
-          node.style.left = `${Math.min(left, width - 156)}px`;
-          node.style.top = `${Math.min(top, height - 155)}px`;
+          node.style.left = `${Math.round(finalX)}px`;
+          node.style.top = `${Math.round(finalY)}px`;
 
-          const storedDataUrl = card.imageDataUrl || (typeof card.content === 'string' && card.content.startsWith('data:image/') ? card.content : '');
-          const imageUrl = storedDataUrl
-            ? storedDataUrl
-            : (card.content && typeof Blob !== 'undefined' && card.content instanceof Blob
-              ? URL.createObjectURL(card.content)
-              : '');
-          if (!imageUrl) return;
-          const image = document.createElement('img');
-          image.src = imageUrl;
-          image.alt = 'Pasted research';
+          if (card.type === 'image') {
+            const storedDataUrl = card.imageDataUrl || (typeof card.content === 'string' && card.content.startsWith('data:image/') ? card.content : '');
+            const imageUrl = storedDataUrl
+              ? storedDataUrl
+              : (card.content && typeof Blob !== 'undefined' && card.content instanceof Blob
+                ? URL.createObjectURL(card.content)
+                : '');
+            if (!imageUrl) return;
+            const image = document.createElement('img');
+            image.src = imageUrl;
+            image.alt = 'Pasted research';
+            node.append(image);
+          } else {
+            const text = document.createElement('div');
+            text.className = 'map-node-text';
+            text.textContent = card.content;
+            node.append(text);
+          }
 
           const body = document.createElement('div');
           body.className = 'map-node-body';
@@ -1548,25 +3184,125 @@
             swatch.style.background = rgbHex(colour);
             palette.append(swatch);
           });
-          body.append(name, palette);
-          node.append(image, body);
-          mapCanvas.append(node);
+          body.append(name);
+          if (card.type === 'image') body.append(palette);
+          node.append(body);
+
+          node.addEventListener('pointerdown', event => {
+            event.stopPropagation();
+            event.preventDefault();
+            cardDrag = {
+              card,
+              node,
+              startClientX: event.clientX,
+              startClientY: event.clientY,
+              startX: parseFloat(node.style.left) || 0,
+              startY: parseFloat(node.style.top) || 0
+            };
+            node.classList.add('dragging');
+            node.setPointerCapture(event.pointerId);
+          });
+
+          node.addEventListener('pointermove', event => {
+            if (!cardDrag || cardDrag.node !== node) return;
+            const dx = (event.clientX - cardDrag.startClientX) / mapZoom;
+            const dy = (event.clientY - cardDrag.startClientY) / mapZoom;
+            const x = Math.max(40, Math.min(mapBaseWidth - node.offsetWidth - 40, cardDrag.startX + dx));
+            const y = Math.max(40, Math.min(mapBaseHeight - node.offsetHeight - 40, cardDrag.startY + dy));
+            node.style.left = `${Math.round(x)}px`;
+            node.style.top = `${Math.round(y)}px`;
+            redrawMapLines();
+          });
+
+          node.addEventListener('pointerup', async event => {
+            if (!cardDrag || cardDrag.node !== node) return;
+            const x = parseFloat(node.style.left) || 0;
+            const y = parseFloat(node.style.top) || 0;
+            card.mapPosition = { x, y };
+            node.classList.remove('dragging');
+            if (node.hasPointerCapture(event.pointerId)) node.releasePointerCapture(event.pointerId);
+            cardDrag = null;
+            await dbPut(card);
+            redrawMapLines();
+            fitMap();
+          });
+
+          node.addEventListener('pointercancel', event => {
+            if (!cardDrag || cardDrag.node !== node) return;
+            node.classList.remove('dragging');
+            cardDrag = null;
+            if (node.hasPointerCapture(event.pointerId)) node.releasePointerCapture(event.pointerId);
+          });
+
+          mapSurface.append(node);
         });
 
         requestAnimationFrame(() => {
-          mapLines.setAttribute('viewBox', `0 0 ${mapCanvas.clientWidth} ${mapCanvas.clientHeight}`);
+          fitMap();
+          mapLines.setAttribute('viewBox', `0 0 ${width} ${height}`);
 
-          const seenLinks = new Set();
-          images.forEach(cardA => {
+          const seenLinks = new Map();
+          state.cards.forEach(cardA => {
             ensureCardLinkFields(cardA);
             cardA.links.forEach(id => {
-              const cardB = images.find(card => card.id === id);
+              const cardB = state.cards.find(card => card.id === id);
               if (!cardB) return;
               const key = pairKey(cardA.id, cardB.id);
-              if (seenLinks.has(key)) return;
-              seenLinks.add(key);
-              linkLine(cardA, cardB);
+              if (!seenLinks.has(key)) {
+                seenLinks.set(key, true);
+                const decision = cardA.suggestionDecisions[key];
+                linkLine(cardA, cardB, decision === 'accepted' ? 'accepted' : 'manual', 0);
+              }
             });
+          });
+
+          if (showRemoved) {
+            for (let i = 0; i < images.length; i += 1) {
+              for (let j = i + 1; j < images.length; j += 1) {
+                const cardA = images[i];
+                const cardB = images[j];
+                const key = pairKey(cardA.id, cardB.id);
+                if (cardA.suggestionDecisions[key] === 'rejected') linkLine(cardA, cardB, 'rejected', 0);
+              }
+            }
+          }
+
+          const suggestionPairs = [];
+          for (let i = 0; i < images.length; i += 1) {
+            for (let j = i + 1; j < images.length; j += 1) {
+              const cardA = images[i];
+              const cardB = images[j];
+              ensureCardLinkFields(cardA);
+              ensureCardLinkFields(cardB);
+              const key = pairKey(cardA.id, cardB.id);
+              const decision = cardA.suggestionDecisions[key];
+              if (decision === 'accepted' || decision === 'rejected' || cardA.links.includes(cardB.id)) continue;
+              const shared = findSharedColours(cardA, cardB);
+              if (shared.length) suggestionPairs.push({ cardA, cardB, score: shared.length });
+            }
+          }
+
+          let visibleSuggestions = suggestionPairs;
+          if (!showAllSuggestions) {
+            const strongestPerCard = new Map();
+            suggestionPairs.forEach(pair => {
+              [pair.cardA, pair.cardB].forEach(card => {
+                const list = strongestPerCard.get(card.id) || [];
+                list.push(pair);
+                strongestPerCard.set(card.id, list);
+              });
+            });
+            const keptKeys = new Set();
+            strongestPerCard.forEach(list => {
+              list.sort((a, b) => b.score - a.score).slice(0, 3).forEach(pair => {
+                keptKeys.add(pairKey(pair.cardA.id, pair.cardB.id));
+              });
+            });
+            visibleSuggestions = suggestionPairs.filter(pair => keptKeys.has(pairKey(pair.cardA.id, pair.cardB.id)));
+          }
+
+          visibleSuggestions.forEach((pair, index) => {
+            linkLine(pair.cardA, pair.cardB, 'suggestion', index % 3);
           });
         });
 
@@ -1586,14 +3322,33 @@
           }
         }
 
-        if (!suggestions.length) {
+        let displayedSuggestions = suggestions;
+        if (!showAllSuggestions) {
+          const strongestPerCard = new Map();
+          suggestions.forEach(item => {
+            [item.cardA, item.cardB].forEach(card => {
+              const list = strongestPerCard.get(card.id) || [];
+              list.push(item);
+              strongestPerCard.set(card.id, list);
+            });
+          });
+          const keptKeys = new Set();
+          strongestPerCard.forEach(list => {
+            list.sort((a, b) => b.shared.length - a.shared.length).slice(0, 3).forEach(item => {
+              keptKeys.add(pairKey(item.cardA.id, item.cardB.id));
+            });
+          });
+          displayedSuggestions = suggestions.filter(item => keptKeys.has(pairKey(item.cardA.id, item.cardB.id)));
+        }
+
+        if (!displayedSuggestions.length) {
           const empty = document.createElement('div');
           empty.className = 'suggestion-row';
           empty.innerHTML = '<span class="suggestion-copy">No new colour similarities found. You can add a link manually above.</span>';
           suggestionsPanel.append(empty);
         }
 
-        suggestions.forEach(({ cardA, cardB, shared }) => {
+        displayedSuggestions.forEach(({ cardA, cardB, shared }) => {
           const key = pairKey(cardA.id, cardB.id);
           const row = document.createElement('div');
           row.className = 'suggestion-row';
@@ -1622,7 +3377,7 @@
 
           const reject = document.createElement('button');
           reject.type = 'button';
-          reject.className = 'button';
+          reject.className = 'button danger';
           reject.textContent = 'Reject';
           reject.addEventListener('click', () => setSuggestionDecision(cardA, cardB, 'rejected'));
 
@@ -1633,9 +3388,9 @@
 
         const linkedPairs = [];
         const seen = new Set();
-        images.forEach(cardA => {
+        state.cards.forEach(cardA => {
           (cardA.links || []).forEach(id => {
-            const cardB = images.find(card => card.id === id);
+            const cardB = state.cards.find(card => card.id === id);
             if (!cardB) return;
             const key = pairKey(cardA.id, cardB.id);
             if (seen.has(key)) return;
@@ -1687,82 +3442,558 @@
         return labels;
       }
 
-      async function createPrintableCards() {
-        await loadCards();
-        printSheet.replaceChildren();
-        const project = activeProject();
-        printHeading.textContent = project ? `Physical cards — ${project.name}` : 'Physical cards';
+      async function preparePrintImages(container, fallbackClass, onProgress = () => {}) {
+        const images = [...container.querySelectorAll('img')];
+        let ready = 0;
+        let failures = 0;
 
-        if (!state.cards.length) {
-          const empty = document.createElement('article');
-          empty.className = 'print-card';
-          empty.textContent = 'No cards in the selected project.';
-          printSheet.append(empty);
-          window.print();
+        await Promise.all(images.map(async image => {
+          try {
+            await Promise.race([
+              (async () => {
+                if (!image.complete) {
+                  await new Promise((resolve, reject) => {
+                    image.addEventListener('load', resolve, { once: true });
+                    image.addEventListener('error', () => reject(new Error('Image could not be loaded')), { once: true });
+                  });
+                }
+                if (image.naturalWidth === 0) throw new Error('Image could not be decoded');
+                if (typeof image.decode === 'function') await image.decode();
+                if (image.naturalWidth === 0) throw new Error('Image could not be decoded');
+              })(),
+              new Promise((_, reject) => setTimeout(() => reject(new Error('Image timed out')), 5000))
+            ]);
+            ready += 1;
+          } catch (_) {
+            failures += 1;
+            ready += 1;
+            const fallback = document.createElement('div');
+            fallback.className = fallbackClass;
+            fallback.textContent = 'Image could not be loaded';
+            image.replaceWith(fallback);
+          }
+          onProgress(ready, images.length, failures);
+        }));
+        return { ready, failures, total: images.length };
+      }
+
+      function truncatePrintText(value, maximumLength) {
+        const text = String(value || '').trim();
+        return text.length > maximumLength
+          ? `${text.slice(0, maximumLength).trimEnd()}…`
+          : text;
+      }
+
+      async function createPrintableCards() {
+        const originalText = printCardsButton.textContent;
+        printCardsButton.disabled = true;
+        printCardsButton.textContent = 'Preparing…';
+        exportDescription.innerHTML = '<strong>Preparing physical cards</strong> Preparing print images…';
+
+        try {
+          await loadCards();
+          await Promise.all(state.cards.filter(card => card.type === 'image').map(card => ensurePrintImage(card)));
+          document.body.dataset.printMode = 'cards';
+          printHeading.textContent = '';
+
+          const fingerprint = printFingerprint(state.cards);
+          if (fingerprint !== cardsPrintFingerprint) {
+            printSheet.replaceChildren();
+            let printPage = null;
+            let truncatedTextCards = 0;
+
+            if (!state.cards.length) {
+              const empty = document.createElement('article');
+              empty.className = 'print-card';
+              empty.textContent = 'No cards in the selected project.';
+              printSheet.append(empty);
+            } else {
+              state.cards.forEach((card, index) => {
+                if (index % 6 === 0) {
+                  printPage = document.createElement('div');
+                  printPage.className = 'print-card-page';
+                  printSheet.append(printPage);
+                }
+
+                const printable = document.createElement('article');
+                printable.className = 'print-card';
+
+                if (card.type === 'image') {
+                  const imageUrl = card.printImageDataUrl
+                    || card.imageDataUrl
+                    || (typeof card.content === 'string' && card.content.startsWith('data:image/') ? card.content : '');
+                  if (imageUrl) {
+                    const image = document.createElement('img');
+                    image.src = imageUrl;
+                    image.alt = '';
+                    printable.append(image);
+                  } else {
+                    const fallback = document.createElement('div');
+                    fallback.className = 'print-image-fallback';
+                    fallback.textContent = 'Image could not be loaded';
+                    printable.append(fallback);
+                  }
+                } else {
+                  const text = document.createElement('div');
+                  text.className = 'print-card-text';
+                  const fullText = String(card.content || '');
+                  if (fullText.length > 220) {
+                    text.textContent = `${fullText.slice(0, 220).trimEnd()}…`;
+                    truncatedTextCards += 1;
+                  } else text.textContent = fullText;
+                  text.style.fontSize = fullText.length > 180 ? '8pt' : '9.5pt';
+                  printable.append(text);
+                }
+
+                const source = document.createElement('div');
+                source.className = 'print-source';
+                source.textContent = `Source: ${truncatePrintText(card.source || 'Not recorded', 72)}`;
+                printable.append(source);
+
+                const labels = connectionLabels(card);
+                const links = document.createElement('div');
+                links.className = 'print-links';
+                links.textContent = truncatePrintText(labels.length
+                  ? `Connections: ${labels.join(' · ')}`
+                  : 'Connections: None', 118);
+                printable.append(links);
+                printPage.append(printable);
+              });
+            }
+            cardsPrintFingerprint = fingerprint;
+          }
+
+          const prepared = await preparePrintImages(printSheet, 'print-image-fallback', (ready, total, failures) => {
+            exportDescription.innerHTML = `<strong>Preparing physical cards</strong> Preparing your cards, ${ready} of ${total} images ready${failures ? ` · ${failures} couldn't load` : ''}.`;
+          });
+
+          document.body.dataset.printMode = 'cards';
+          requestAnimationFrame(() => {
+            exportDescription.innerHTML = prepared.failures
+              ? `<strong>Physical cards ready</strong> ${prepared.failures} image${prepared.failures === 1 ? '' : 's'} couldn't load; the print window is open.`
+              : '<strong>Physical cards ready</strong> The print window is open.';
+            printCardsButton.disabled = false;
+            printCardsButton.textContent = originalText;
+            window.print();
+          });
+        } catch (_) {
+          exportDescription.innerHTML = '<strong>Could not prepare physical cards</strong> Please try again.';
+          printCardsButton.disabled = false;
+          printCardsButton.textContent = originalText;
+        }
+      }
+
+      function mostDistinctBoardColours(cards, limit = 8) {
+        const candidates = [];
+        cards.forEach(card => {
+          (card.colourPalette || []).forEach(colour => {
+            const hex = rgbHex(colour);
+            const existingNear = candidates.find(item => rgbDistance(item, colour) < 38);
+            if (!existingNear) candidates.push(colour);
+          });
+        });
+
+        candidates.sort((a, b) => {
+          const countA = cards.reduce((count, card) => count + (card.colourPalette || []).filter(colour => rgbDistance(colour, a) < 38).length, 0);
+          const countB = cards.reduce((count, card) => count + (card.colourPalette || []).filter(colour => rgbDistance(colour, b) < 38).length, 0);
+          return countB - countA;
+        });
+
+        const selected = [];
+        candidates.forEach(colour => {
+          if (selected.length >= limit) return;
+          if (!selected.some(existing => rgbDistance(existing, colour) < 28)) selected.push(colour);
+        });
+        return selected.slice(0, Math.min(limit, Math.max(6, selected.length)));
+      }
+
+      function boardCollageSlots(count) {
+        const slots = [
+          { left: 2, top: 4, width: 44, height: 62, shape: 'rectangle' },
+          { left: 48, top: 0, width: 34, height: 44, shape: 'circle' },
+          { left: 82, top: 3, width: 42, height: 56, shape: 'rectangle' },
+          { left: 7, top: 69, width: 38, height: 50, shape: 'rectangle' },
+          { left: 47, top: 47, width: 47, height: 70, shape: 'rectangle' },
+          { left: 96, top: 62, width: 28, height: 48, shape: 'circle' },
+          { left: 5, top: 122, width: 48, height: 47, shape: 'rectangle' },
+          { left: 55, top: 120, width: 35, height: 44, shape: 'circle' },
+          { left: 92, top: 113, width: 31, height: 56, shape: 'rectangle' },
+          { left: 33, top: 169, width: 62, height: 31, shape: 'rectangle' },
+          { left: 96, top: 170, width: 26, height: 30, shape: 'circle' },
+          { left: 0, top: 174, width: 29, height: 26, shape: 'circle' }
+        ];
+
+        if (count <= 3) return slots.slice(0, count).map((slot, index) => ({
+          ...slot,
+          left: index === 0 ? 8 : slot.left,
+          top: index === 0 ? 18 : slot.top,
+          width: index === 0 ? 70 : slot.width,
+          height: index === 0 ? 150 : slot.height
+        }));
+        if (count <= 6) return slots.slice(0, count).map((slot, index) => ({
+          ...slot,
+          left: slot.left * 0.92,
+          top: slot.top * 0.82,
+          width: slot.width * 1.05,
+          height: slot.height * 0.88
+        }));
+        return slots.slice(0, Math.min(12, count));
+      }
+
+      async function createMoodBoard() {
+        const originalText = printCardsButton.textContent;
+        printCardsButton.disabled = true;
+        printCardsButton.textContent = 'Preparing…';
+        exportDescription.innerHTML = '<strong>Preparing mood board</strong> Preparing print images…';
+
+        try {
+          await loadCards();
+          await Promise.all(state.cards.filter(card => card.type === 'image').map(card => ensurePrintImage(card)));
+          document.body.dataset.printMode = 'board';
+          printSheet.replaceChildren();
+          const project = activeProject();
+          printBoardHeading.textContent = project ? `Mood board — ${project.name}` : 'Mood board';
+
+          const fingerprint = printFingerprint(state.cards);
+          if (fingerprint !== boardPrintFingerprint) {
+            printBoard.replaceChildren();
+
+            if (!state.cards.length) {
+              const page = document.createElement('section');
+              page.className = 'mood-board-page';
+              const title = document.createElement('h1');
+              title.className = 'mood-board-title';
+              title.textContent = project ? project.name : 'Mood board';
+              page.append(title);
+              printBoard.append(page);
+            } else {
+              const perPage = 12;
+              const cardPages = [];
+              for (let start = 0; start < state.cards.length; start += perPage) {
+                cardPages.push(state.cards.slice(start, start + perPage));
+              }
+
+              cardPages.forEach((pageCards, pageIndex) => {
+                const page = document.createElement('section');
+                page.className = 'mood-board-page';
+                if (pageIndex > 0) page.style.breakBefore = 'page';
+
+                const title = document.createElement('h1');
+                title.className = 'mood-board-title';
+                title.textContent = project ? project.name : 'Mood board';
+                page.append(title);
+
+                const collage = document.createElement('div');
+                collage.className = 'mood-board-collage';
+                const slots = boardCollageSlots(pageCards.length);
+
+                pageCards.forEach((card, index) => {
+                  const slot = slots[index];
+                  const item = document.createElement('article');
+                  item.className = 'mood-board-item';
+                  item.style.left = `${slot.left}mm`;
+                  item.style.top = `${slot.top}mm`;
+                  item.style.width = `${slot.width}mm`;
+                  item.style.height = `${slot.height}mm`;
+                  item.style.zIndex = String(index + 1);
+                  if (slot.shape === 'circle') item.style.borderRadius = '50%';
+
+                  const number = document.createElement('span');
+                  number.className = 'mood-board-number';
+                  number.textContent = String(pageIndex * perPage + index + 1);
+                  item.append(number);
+
+                  if (card.type === 'image') {
+                    const cutout = Boolean(card.cutoutDataUrl);
+                    if (cutout) {
+                      item.style.border = '0';
+                      item.style.boxShadow = 'none';
+                      item.style.background = 'transparent';
+                    }
+                    const imageUrl = card.cutoutDataUrl
+                      || card.imageDataUrl
+                      || (typeof card.content === 'string' && card.content.startsWith('data:image/') ? card.content : '');
+                    if (imageUrl) {
+                      const image = document.createElement('img');
+                      image.src = imageUrl;
+                      image.alt = '';
+                      image.style.objectFit = cutout ? 'contain' : 'cover';
+                      image.style.objectPosition = 'center';
+                      item.append(image);
+                    } else {
+                      const fallback = document.createElement('div');
+                      fallback.className = 'mood-board-image-fallback';
+                      fallback.textContent = 'Image could not be loaded';
+                      item.append(fallback);
+                    }
+                  } else {
+                    const note = document.createElement('div');
+                    note.className = 'mood-board-note';
+                    note.textContent = truncatePrintText(card.content, 90);
+                    item.append(note);
+                  }
+                  collage.append(item);
+                });
+                page.append(collage);
+
+                const colourColumn = document.createElement('aside');
+                colourColumn.className = 'mood-board-colour-column';
+                const colours = mostDistinctBoardColours(pageCards, 8);
+                colours.forEach(colour => {
+                  const item = document.createElement('div');
+                  item.className = 'mood-board-colour';
+                  const dot = document.createElement('span');
+                  dot.className = 'mood-board-colour-dot';
+                  dot.style.background = rgbHex(colour);
+                  const hex = document.createElement('span');
+                  hex.textContent = rgbHex(colour);
+                  item.append(dot, hex);
+                  colourColumn.append(item);
+                });
+                page.append(colourColumn);
+
+                const sources = document.createElement('div');
+                sources.className = 'mood-board-sources';
+                pageCards.forEach((card, index) => {
+                  const sourceItem = document.createElement('span');
+                  sourceItem.textContent = `${pageIndex * perPage + index + 1}. ${truncatePrintText(card.source || 'Source not recorded', 58)}`;
+                  sources.append(sourceItem);
+                });
+                page.append(sources);
+
+                printBoard.append(page);
+              });
+            }
+            boardPrintFingerprint = fingerprint;
+          }
+
+          const prepared = await preparePrintImages(printBoard, 'mood-board-image-fallback', (ready, total, failures) => {
+            exportDescription.innerHTML = `<strong>Preparing mood board</strong> Preparing your board, ${ready} of ${total} images ready${failures ? ` · ${failures} couldn't load` : ''}.`;
+          });
+
+          document.body.dataset.printMode = 'board';
+          requestAnimationFrame(() => {
+            exportDescription.innerHTML = prepared.failures
+              ? `<strong>Mood board ready</strong> ${prepared.failures} image${prepared.failures === 1 ? '' : 's'} couldn't load; the print window is open.`
+              : '<strong>Mood board ready</strong> The print window is open.';
+            printCardsButton.disabled = false;
+            printCardsButton.textContent = originalText;
+            window.print();
+          });
+        } catch (_) {
+          exportDescription.innerHTML = '<strong>Could not prepare mood board</strong> Please try again.';
+          printCardsButton.disabled = false;
+          printCardsButton.textContent = originalText;
+        }
+      }
+
+      document.querySelectorAll('.output-option').forEach(option => {
+        option.addEventListener('click', () => {
+          selectedOutput = option.dataset.output;
+          document.querySelectorAll('.output-option').forEach(button => {
+            button.classList.toggle('active', button === option);
+          });
+
+          if (selectedOutput === 'board') {
+            exportDescription.innerHTML = '<strong>Mood board</strong> A print-ready board will arrange the selected project\'s images and notes with their sources.';
+            printCardsButton.textContent = 'Create printable mood board';
+          } else {
+            exportDescription.innerHTML = '<strong>Physical cards</strong> A print-ready page will show each image or text, its source, and its accepted or manual connection labels.';
+            printCardsButton.textContent = 'Create printable cards';
+          }
+        });
+      });
+
+      mapZoomIn.addEventListener('click', () => applyMapZoom(mapZoom * 1.15));
+      mapZoomOut.addEventListener('click', () => applyMapZoom(mapZoom / 1.15));
+      mapFit.addEventListener('click', fitMap);
+      mapResetLayout.addEventListener('click', async () => {
+        state.cards.forEach(card => { card.mapPosition = null; });
+        await Promise.all(state.cards.map(card => dbPut(card, false)));
+        await loadMap();
+      });
+      toggleSuggestions.addEventListener('click', () => {
+        showAllSuggestions = !showAllSuggestions;
+        toggleSuggestions.textContent = showAllSuggestions ? 'Show strongest suggestions' : 'Show all suggestions';
+        loadMap();
+      });
+      showRemovedToggle.addEventListener('change', () => {
+        showRemoved = showRemovedToggle.checked;
+        redrawMapLines();
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !mapLinkPopover.classList.contains('hidden')) closeLinkPopover();
+      });
+
+      mapCanvas.addEventListener('wheel', event => {
+        if (event.ctrlKey || event.metaKey) {
+          event.preventDefault();
+          applyMapZoom(mapZoom * Math.exp(-event.deltaY * 0.01), event.clientX, event.clientY);
+        } else {
+          event.preventDefault();
+          mapOffsetX -= event.deltaX;
+          mapOffsetY -= event.deltaY;
+          mapSurface.style.left = `${mapOffsetX / mapZoom}px`;
+          mapSurface.style.top = `${mapOffsetY / mapZoom}px`;
+        }
+      }, { passive: false });
+
+      mapCanvas.addEventListener('pointerdown', event => {
+        if (!event.target.closest('.map-link-popover')) closeLinkPopover();
+        if (event.target.closest('.map-node') || event.target.closest('.map-link-group')) return;
+        mapDragging = true;
+        mapDragStart = { x: event.clientX, y: event.clientY, offsetX: mapOffsetX, offsetY: mapOffsetY };
+        mapCanvas.classList.add('dragging');
+        mapCanvas.setPointerCapture(event.pointerId);
+      });
+
+      mapCanvas.addEventListener('pointermove', event => {
+        if (!mapDragging || !mapDragStart) return;
+        mapOffsetX = mapDragStart.offsetX + event.clientX - mapDragStart.x;
+        mapOffsetY = mapDragStart.offsetY + event.clientY - mapDragStart.y;
+        mapSurface.style.left = `${mapOffsetX / mapZoom}px`;
+        mapSurface.style.top = `${mapOffsetY / mapZoom}px`;
+      });
+
+      function stopMapDrag(event) {
+        if (!mapDragging) return;
+        mapDragging = false;
+        mapDragStart = null;
+        mapCanvas.classList.remove('dragging');
+        if (event && mapCanvas.hasPointerCapture(event.pointerId)) mapCanvas.releasePointerCapture(event.pointerId);
+      }
+
+      mapCanvas.addEventListener('pointerup', stopMapDrag);
+      mapCanvas.addEventListener('pointercancel', stopMapDrag);
+
+      cutoutEditor.addEventListener('pointerdown', event => {
+        if (!cutoutImage) return;
+        event.preventDefault();
+        const point = cutoutPointFromEvent(event);
+        if (cutoutMode === 'magic') {
+          magicBackgroundPoint = point;
+          cutoutStatus.textContent = 'Background colour selected. Adjust tolerance to refine.';
+          updateCutoutPreview();
           return;
         }
 
-        state.cards.forEach(card => {
-          const printable = document.createElement('article');
-          printable.className = 'print-card';
-
-          const header = document.createElement('div');
-          header.className = 'print-card-header';
-          const type = document.createElement('strong');
-          type.className = 'print-card-type';
-          type.textContent = card.type === 'image' ? 'Image' : 'Text';
-          header.append(type);
-          printable.append(header);
-
-          if (card.type === 'image') {
-            const storedDataUrl = card.imageDataUrl
-              || (typeof card.content === 'string' && card.content.startsWith('data:image/') ? card.content : '');
-            if (storedDataUrl) {
-              const image = document.createElement('img');
-              image.src = storedDataUrl;
-              image.alt = '';
-              printable.append(image);
-            } else if (card.content && typeof Blob !== 'undefined' && card.content instanceof Blob) {
-              const image = document.createElement('img');
-              image.src = URL.createObjectURL(card.content);
-              image.alt = '';
-              printable.append(image);
-            }
-          } else {
-            const text = document.createElement('div');
-            text.className = 'print-card-text';
-            text.textContent = card.content;
-            printable.append(text);
-          }
-
-          const source = document.createElement('div');
-          source.className = 'print-source';
-          source.innerHTML = '<strong>Source:</strong> ';
-          source.append(document.createTextNode(card.source || 'Not recorded'));
-          printable.append(source);
-
-          const labels = connectionLabels(card);
-          const links = document.createElement('div');
-          links.className = 'print-links';
-          links.textContent = labels.length
-            ? `Connections: ${labels.join(' · ')}`
-            : 'Connections: None';
-          printable.append(links);
-
-          printSheet.append(printable);
+        const hitIndex = cutoutPoints.findIndex(existing => {
+          const dx = (existing.x - point.x) * cutoutEditor.width;
+          const dy = (existing.y - point.y) * cutoutEditor.height;
+          return Math.sqrt(dx * dx + dy * dy) <= 14;
         });
+        if (hitIndex >= 0) {
+          cutoutDragIndex = hitIndex;
+          cutoutEditor.setPointerCapture(event.pointerId);
+        } else {
+          cutoutPoints.push(point);
+          drawCutoutEditor();
+          updateCutoutPreview();
+        }
+      });
 
-        const images = [...printSheet.querySelectorAll('img')];
-        await Promise.all(images.map(image => image.complete
-          ? Promise.resolve()
-          : new Promise(resolve => {
-              image.addEventListener('load', resolve, { once: true });
-              image.addEventListener('error', resolve, { once: true });
-            })));
-        requestAnimationFrame(() => window.print());
-      }
+      cutoutEditor.addEventListener('pointermove', event => {
+        if (cutoutDragIndex < 0) return;
+        cutoutPoints[cutoutDragIndex] = cutoutPointFromEvent(event);
+        drawCutoutEditor();
+        updateCutoutPreview();
+      });
 
-      printCardsButton.addEventListener('click', createPrintableCards);
+      cutoutEditor.addEventListener('pointerup', event => {
+        cutoutDragIndex = -1;
+        if (cutoutEditor.hasPointerCapture(event.pointerId)) cutoutEditor.releasePointerCapture(event.pointerId);
+      });
+
+      document.querySelector('#cutoutModePolygon').addEventListener('click', () => {
+        cutoutMode = 'polygon';
+        cutoutToleranceWrap.classList.add('hidden');
+        cutoutStatus.textContent = 'Click around the motif to add outline points.';
+        drawCutoutEditor();
+        updateCutoutPreview();
+      });
+
+      document.querySelector('#cutoutModeMagic').addEventListener('click', () => {
+        cutoutMode = 'magic';
+        cutoutToleranceWrap.classList.remove('hidden');
+        cutoutStatus.textContent = 'Click a background colour, then adjust tolerance.';
+        drawCutoutEditor();
+      });
+
+      document.querySelector('#cutoutUndoButton').addEventListener('click', () => {
+        if (cutoutMode === 'polygon' && cutoutPoints.length) cutoutPoints.pop();
+        if (cutoutMode === 'magic') magicBackgroundPoint = null;
+        drawCutoutEditor();
+        updateCutoutPreview();
+      });
+
+      document.querySelector('#cutoutCloseShapeButton').addEventListener('click', () => {
+        if (cutoutMode !== 'polygon') {
+          cutoutStatus.textContent = 'Close shape is available in Draw outline mode.';
+          return;
+        }
+        if (cutoutPoints.length < 3) {
+          cutoutStatus.textContent = 'Add at least 3 points to close the shape.';
+          return;
+        }
+        drawCutoutEditor();
+        updateCutoutPreview();
+        cutoutStatus.textContent = 'Shape closed. Preview the cut-out, then save.';
+      });
+
+      document.querySelector('#cutoutClearButton').addEventListener('click', () => {
+        cutoutPoints = [];
+        magicBackgroundPoint = null;
+        drawCutoutEditor();
+        cutoutPreview.removeAttribute('src');
+        cutoutStatus.textContent = 'Outline cleared.';
+      });
+
+      cutoutTolerance.addEventListener('input', updateCutoutPreview);
+
+      document.querySelector('#cutoutSaveButton').addEventListener('click', async () => {
+        if (!cutoutCard) return;
+        let dataUrl = cutoutMode === 'magic'
+          ? createMagicCutoutDataUrl(magicBackgroundPoint)
+          : createPolygonCutoutDataUrl();
+        if (!dataUrl) {
+          if (cutoutMode === 'polygon') cutoutStatus.textContent = 'Add at least 3 outline points before saving.';
+          else cutoutStatus.textContent = 'Click a background colour before saving.';
+          return;
+        }
+        cutoutCard.cutoutDataUrl = dataUrl;
+        cutoutCard.cutoutPoints = cutoutPoints.map(point => ({ x: point.x, y: point.y }));
+        cutoutCard.cutoutMethod = cutoutMode;
+        await dbPut(cutoutCard);
+        touchProject(activeProject());
+        cutoutStatus.textContent = 'Cut-out saved.';
+        renderCards();
+      });
+
+      document.querySelector('#cutoutRestoreButton').addEventListener('click', async () => {
+        if (!cutoutCard) return;
+        cutoutCard.cutoutDataUrl = null;
+        cutoutCard.cutoutPoints = [];
+        cutoutCard.cutoutMethod = null;
+        await dbPut(cutoutCard);
+        touchProject(activeProject());
+        cutoutPoints = [];
+        magicBackgroundPoint = null;
+        cutoutPreview.removeAttribute('src');
+        drawCutoutEditor();
+        cutoutStatus.textContent = 'Original restored.';
+        renderCards();
+      });
+
+      document.querySelector('#cutoutCloseButton').addEventListener('click', () => cutoutModal.classList.add('hidden'));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !cutoutModal.classList.contains('hidden')) cutoutModal.classList.add('hidden');
+      });
+
+      printCardsButton.addEventListener('click', () => {
+        if (selectedOutput === 'board') createMoodBoard();
+        else createPrintableCards();
+      });
 
       addManualLink.addEventListener('click', async () => {
         const from = state.cards.find(card => card.id === manualLinkFrom.value);
@@ -1779,7 +4010,27 @@
         await loadMap();
       });
 
-      addTextButton.addEventListener('click', addTextCard);
+      textNoteForm.addEventListener('submit', event => {
+        event.preventDefault();
+        addTextCard();
+      });
+
+      function updateTextButtonState() {
+        const hasText = researchText.value.trim().length > 0;
+        const hasSource = researchSource.value.trim().length > 0;
+        addTextButton.disabled = !(hasText && hasSource);
+
+        if (!hasText && researchText.value.length > 0) {
+          researchStatus.textContent = 'Write a text note before adding it.';
+        } else if (!hasSource && researchSource.value.length > 0) {
+          researchStatus.textContent = 'Add a source for this text card.';
+        } else if (!hasText || !hasSource) {
+          researchStatus.textContent = '';
+        }
+      }
+
+      researchText.addEventListener('input', updateTextButtonState);
+      researchSource.addEventListener('input', updateTextButtonState);
 
       dropZone.addEventListener('click', () => imageFile.click());
       dropZone.addEventListener('keydown', event => {
@@ -1845,7 +4096,7 @@
         const card = state.cards.find(item => item.id === article.dataset.cardId);
         if (!card) return;
         if (!confirm('Delete this research card?')) return;
-        await dbDelete(card.id);
+        await dbDelete(card.id, card.projectId);
         state.cards = state.cards.filter(item => item.id !== card.id);
         researchStatus.textContent = 'Card deleted.';
         renderCards();
@@ -1865,7 +4116,7 @@
         if (!project) return;
         project.name = projectName.value.trim() || 'Untitled project';
         project.type = projectType.value;
-        save();
+        touchProject(project);
         renderProjects();
         projectName.blur();
         continueButton.focus();
@@ -1875,7 +4126,7 @@
         const project = activeProject();
         if (!project) return;
         project.name = projectName.value.trim() || 'Untitled project';
-        save();
+        touchProject(project);
 
         const selectedOption = [...projectSelect.options].find(option => option.value === project.id);
         if (selectedOption) selectedOption.textContent = project.name;
@@ -1885,16 +4136,18 @@
         const project = activeProject();
         if (!project) return;
         project.type = projectType.value;
-        save();
+        touchProject(project);
       });
 
       newProjectButton.addEventListener('click', createProject);
 
-      deleteProjectButton.addEventListener('click', () => {
+      deleteProjectButton.addEventListener('click', async () => {
         if (state.projects.length < 2) return;
         const project = activeProject();
         if (!project) return;
         if (!confirm(`Delete “${project.name}” and all of its research?`)) return;
+        const cards = await dbCards(project.id);
+        await Promise.all(cards.map(card => dbDelete(card.id)));
         state.projects = state.projects.filter(item => item.id !== project.id);
         state.activeId = state.projects[0].id;
         state.step = 0;
@@ -1914,8 +4167,24 @@
         });
       });
 
-      backButton.addEventListener('click', () => {
+      backButton.addEventListener('click', async () => {
+        if (state.step === 0) {
+          const project = activeProject();
+          if (project) {
+            project.name = projectName.value.trim() || 'Untitled project';
+            project.type = projectType.value;
+            touchProject(project);
+          }
+
+          await Promise.all(state.cards.map(dbPut));
+          save();
+          showHomepage();
+          return;
+        }
+
         if (state.step > 0) {
+          await Promise.all(state.cards.map(dbPut));
+          save();
           state.step -= 1;
           updateStep();
         }
@@ -1925,13 +4194,25 @@
         if (state.step < 5) {
           state.step += 1;
           updateStep();
+        } else if (state.step === 5) {
+          showHomepage();
         }
+      });
+
+      homeNewProjectButton.addEventListener('click', () => {
+        homepage.classList.add('hidden');
+        appShell.classList.remove('hidden');
+        createProject();
       });
 
       load();
       renderProjects();
-      updateStep();
-      loadCards();
+      if (state.homepage) showHomepage();
+      else {
+        appShell.classList.remove('hidden');
+        updateStep();
+        loadCards();
+      }
     })();
   </script>
 </body>

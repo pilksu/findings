@@ -4,7 +4,7 @@
 
 This project is a browser-based research-collation tool for design students.
 
-Version 1 is the full storyboard flow:
+Version 1 starts with a homepage of saved projects and the full storyboard flow:
 
 1. Choose a project type
 2. Choose connection types
@@ -51,6 +51,9 @@ The app runs in a modern browser:
 
 ## Projects and Research
 
+- The app opens on a homepage listing every saved project.
+- Project cards show the project name, project type, card count, and last-edited time, with Open and confirmed Delete actions plus a New project button.
+- Finishing at Export 06 / 06 returns the user to the homepage.
 - Users can create, name, switch, edit, and retain multiple projects.
 - Each project keeps its own cards, sources, and connections.
 - Export data only from the selected project.

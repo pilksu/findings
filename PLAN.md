@@ -1,6 +1,9 @@
 # Core Prototype Plan
 
-1. Build the project and workflow shell.
+1. Build the homepage and project workflow shell.
+   - Open first on a homepage that lists saved projects with name, type, card count, and last-edited time.
+   - Provide Open, confirmed Delete, and New project actions while preserving project data.
+   - Make Export Finish return to the homepage.
    - Match the six storyboard stages and `design.png` style.
    - Create, name, switch, and reload multiple projects with isolated data.
    - Check project isolation and confirmation before project deletion.
