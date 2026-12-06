@@ -294,6 +294,132 @@
       background: #fbfcfc;
     }
 
+    .research-layout {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .research-input {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .research-text {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      outline: none;
+    }
+
+    .research-text:focus { border-color: var(--green-line); box-shadow: 0 0 0 3px var(--green-soft); }
+
+    .drop-zone {
+      min-height: 76px;
+      border: 1px dashed var(--green-line);
+      border-radius: 8px;
+      background: #fbfdfc;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #77817b;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .drop-zone.dragging { background: var(--green-soft); border-color: var(--green); }
+
+    .card-tools {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(170px, 220px) auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .card-tools .field-label { margin-bottom: 5px; }
+
+    .research-status {
+      min-height: 18px;
+      margin: 8px 0 12px;
+      color: #77817b;
+      font-size: 12px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-height: 360px;
+      overflow: auto;
+      padding: 2px;
+    }
+
+    .research-card {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      overflow: hidden;
+      text-align: left;
+      position: relative;
+    }
+
+    .research-card-image {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+      background: #f1f3f4;
+    }
+
+    .research-card-body { padding: 10px; }
+
+    .research-card-text {
+      min-height: 92px;
+      margin: 0 0 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #343941;
+      line-height: 1.45;
+      font-size: 12px;
+    }
+
+    .source-row { display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: 5px; }
+
+    .source-row input {
+      height: 34px;
+      font-size: 11px;
+    }
+
+    .source-row input.needs-source { border-color: #c7a49e; background: #fffaf9; }
+
+    .card-delete {
+      width: 28px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: white;
+      color: #9b5148;
+      cursor: pointer;
+    }
+
+    .empty-cards {
+      grid-column: 1 / -1;
+      min-height: 120px;
+      border: 1px solid #edf0f2;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #929aa3;
+      background: #fbfcfc;
+    }
+
     .hidden { display: none !important; }
 
     @media (max-width: 760px) {
@@ -317,6 +443,9 @@
       .sidebar-footer { display: none; }
       .workspace { padding: 42px 20px 30px; }
       .footer { padding: 8px 12px; }
+      .research-input { grid-template-columns: 1fr; }
+      .card-tools { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -382,6 +511,33 @@
           </form>
         </div>
 
+        <div id="stepResearch" class="hidden">
+          <div class="step-count">03 / 06</div>
+          <h1>Drop in your research</h1>
+          <p class="subtitle">Add text and images, then keep the source with each card.</p>
+
+          <div class="research-layout">
+            <div class="research-input">
+              <textarea class="research-text" id="researchText" placeholder="Paste or type a note…"></textarea>
+              <div class="drop-zone" id="dropZone" role="button" tabindex="0">
+                <span>Drop or choose images<br><small>PNG, JPG, GIF, WebP</small></span>
+              </div>
+            </div>
+
+            <div class="card-tools">
+              <div>
+                <label class="field-label" for="researchSource">Source link or title</label>
+                <input id="researchSource" type="text" placeholder="Page link or source title">
+              </div>
+              <button class="button primary" id="addTextButton" type="button">Add text card</button>
+              <input id="imageFile" type="file" accept="image/*" hidden>
+            </div>
+
+            <p class="research-status" id="researchStatus" role="status"></p>
+            <div class="cards-grid" id="cardsGrid"></div>
+          </div>
+        </div>
+
         <div id="stepPlaceholder" class="hidden">
           <div class="step-count" id="placeholderCount">02 / 06</div>
           <h1 id="placeholderTitle">Choose connections</h1>
@@ -403,7 +559,7 @@
   <script>
     (() => {
       const STORAGE_KEY = 'findings.projects.v1';
-      const state = { projects: [], activeId: null, step: 0 };
+      const state = { projects: [], activeId: null, step: 0, cards: [] };
 
       const projectSelect = document.querySelector('#projectSelect');
       const projectName = document.querySelector('#projectName');
@@ -412,11 +568,21 @@
       const newProjectButton = document.querySelector('#newProjectButton');
       const deleteProjectButton = document.querySelector('#deleteProjectButton');
       const stepProject = document.querySelector('#stepProject');
+      const stepResearch = document.querySelector('#stepResearch');
       const stepPlaceholder = document.querySelector('#stepPlaceholder');
       const progressItems = [...document.querySelectorAll('.progress-item')];
       const backButton = document.querySelector('#backButton');
       const continueButton = document.querySelector('#continueButton');
       const storageStatus = document.querySelector('#storageStatus');
+      const cardsGrid = document.querySelector('#cardsGrid');
+      const researchText = document.querySelector('#researchText');
+      const researchSource = document.querySelector('#researchSource');
+      const researchStatus = document.querySelector('#researchStatus');
+      const addTextButton = document.querySelector('#addTextButton');
+      const dropZone = document.querySelector('#dropZone');
+      const imageFile = document.querySelector('#imageFile');
+      let cardDb = null;
+      const imageUrls = new Map();
 
       const stepTitles = [
         'What is your project?',
@@ -440,6 +606,61 @@
         return typeof crypto !== 'undefined' && crypto.randomUUID
           ? crypto.randomUUID()
           : 'project-' + Date.now().toString(36);
+      }
+
+      function openCardDb() {
+        return new Promise((resolve, reject) => {
+          const request = indexedDB.open('findings-card-storage', 1);
+          request.onupgradeneeded = () => {
+            const db = request.result;
+            if (!db.objectStoreNames.contains('cards')) {
+              db.createObjectStore('cards', { keyPath: 'id' });
+            }
+          };
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+      }
+
+      async function dbCards(projectId) {
+        if (!cardDb) cardDb = await openCardDb();
+        return new Promise((resolve, reject) => {
+          const request = cardDb.transaction('cards', 'readonly').objectStore('cards').getAll();
+          request.onsuccess = () => resolve(request.result.filter(card => card.projectId === projectId).sort((a, b) => a.createdAt - b.createdAt));
+          request.onerror = () => reject(request.error);
+        });
+      }
+
+      async function dbPut(card) {
+        if (!cardDb) cardDb = await openCardDb();
+        return new Promise((resolve, reject) => {
+          const transaction = cardDb.transaction('cards', 'readwrite');
+          transaction.objectStore('cards').put(card);
+          transaction.oncomplete = () => resolve();
+          transaction.onerror = () => reject(transaction.error);
+        });
+      }
+
+      async function dbDelete(cardId) {
+        if (!cardDb) cardDb = await openCardDb();
+        return new Promise((resolve, reject) => {
+          const transaction = cardDb.transaction('cards', 'readwrite');
+          transaction.objectStore('cards').delete(cardId);
+          transaction.oncomplete = () => resolve();
+          transaction.onerror = () => reject(transaction.error);
+        });
+      }
+
+      async function loadCards() {
+        try {
+          state.cards = await dbCards(state.activeId);
+          renderCards();
+          storageStatus.textContent = 'Saved locally';
+        } catch (_) {
+          state.cards = [];
+          renderCards();
+          storageStatus.textContent = 'Could not open local image storage';
+        }
       }
 
       function load() {
@@ -473,7 +694,11 @@
       function save() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            projects: state.projects,
+            projects: state.projects.map(project => ({
+              id: project.id,
+              name: project.name,
+              type: project.type
+            })),
             activeId: state.activeId
           }));
           storageStatus.textContent = 'Saved locally';
@@ -507,10 +732,12 @@
 
       function updateStep() {
         const isProjectStep = state.step === 0;
+        const isResearchStep = state.step === 2;
         stepProject.classList.toggle('hidden', !isProjectStep);
-        stepPlaceholder.classList.toggle('hidden', isProjectStep);
+        stepResearch.classList.toggle('hidden', !isResearchStep);
+        stepPlaceholder.classList.toggle('hidden', isProjectStep || isResearchStep);
 
-        if (!isProjectStep) {
+        if (!isProjectStep && !isResearchStep) {
           document.querySelector('#placeholderCount').textContent = `${String(state.step + 1).padStart(2, '0')} / 06`;
           document.querySelector('#placeholderTitle').textContent = stepTitles[state.step];
           document.querySelector('#placeholderSubtitle').textContent = stepDescriptions[state.step];
@@ -524,6 +751,8 @@
           item.classList.toggle('active', index === state.step);
           item.classList.toggle('completed', index < state.step);
         });
+
+        if (isResearchStep) loadCards();
       }
 
       function createProject() {
@@ -540,15 +769,251 @@
         save();
         renderProjects();
         updateStep();
+        loadCards();
         projectName.focus();
         projectName.select();
       }
+
+      function makeCard(type, content, source = '') {
+        return {
+          id: makeId(),
+          projectId: state.activeId,
+          type,
+          content,
+          source,
+          createdAt: Date.now()
+        };
+      }
+
+      function revokeImageUrls() {
+        imageUrls.forEach(url => URL.revokeObjectURL(url));
+        imageUrls.clear();
+      }
+
+      function renderCards() {
+        revokeImageUrls();
+        cardsGrid.replaceChildren();
+
+        if (!state.cards.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-cards';
+          empty.textContent = 'No research cards yet';
+          cardsGrid.append(empty);
+          return;
+        }
+
+        state.cards.forEach(card => {
+          const article = document.createElement('article');
+          article.className = 'research-card';
+          article.dataset.cardId = card.id;
+
+          if (card.type === 'image') {
+            const image = document.createElement('img');
+            image.className = 'research-card-image';
+            image.alt = 'Pasted research';
+            const url = URL.createObjectURL(card.content);
+            imageUrls.set(card.id, url);
+            image.src = url;
+            article.append(image);
+          }
+
+          const body = document.createElement('div');
+          body.className = 'research-card-body';
+
+          if (card.type === 'text') {
+            const text = document.createElement('p');
+            text.className = 'research-card-text';
+            text.textContent = card.content;
+            body.append(text);
+          }
+
+          const sourceRow = document.createElement('div');
+          sourceRow.className = 'source-row';
+
+          const source = document.createElement('input');
+          source.type = 'text';
+          source.value = card.source || '';
+          source.placeholder = 'Page link or source title';
+          source.setAttribute('aria-label', 'Source link or title');
+          source.classList.toggle('needs-source', !card.source);
+
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'card-delete';
+          remove.textContent = '×';
+          remove.setAttribute('aria-label', 'Delete card');
+
+          sourceRow.append(source, remove);
+          body.append(sourceRow);
+          article.append(body);
+          cardsGrid.append(article);
+        });
+      }
+
+      async function addTextCard() {
+        const text = researchText.value.trim();
+        const source = researchSource.value.trim();
+        if (!text) {
+          researchStatus.textContent = 'Paste or type some text before adding a card.';
+          researchText.focus();
+          return;
+        }
+        if (!source) {
+          researchStatus.textContent = 'Add a source link or title for this text card.';
+          researchSource.focus();
+          return;
+        }
+
+        const card = makeCard('text', text, source);
+        await dbPut(card);
+        state.cards.push(card);
+        researchText.value = '';
+        researchSource.value = '';
+        researchStatus.textContent = 'Text card added and saved locally.';
+        renderCards();
+      }
+
+      function usablePageAddress(value) {
+        if (!value) return '';
+        try {
+          const url = new URL(value, window.location.href);
+          if (!['http:', 'https:'].includes(url.protocol)) return '';
+          if (/\.(avif|gif|jpe?g|png|svg|webp)$/i.test(url.pathname)) return '';
+          return url.href;
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function getClipboardAddress(clipboardData) {
+        if (!clipboardData) return '';
+
+        const html = clipboardData.getData('text/html');
+        if (html) {
+          const parsed = new DOMParser().parseFromString(html, 'text/html');
+          const anchor = parsed.querySelector('a[href]');
+          if (anchor) {
+            const address = usablePageAddress(anchor.getAttribute('href'));
+            if (address) return address;
+          }
+          const ogUrl = parsed.querySelector('meta[property="og:url"]');
+          if (ogUrl) {
+            const address = usablePageAddress(ogUrl.getAttribute('content'));
+            if (address) return address;
+          }
+        }
+
+        const uriList = clipboardData.getData('text/uri-list');
+        if (uriList) {
+          const address = usablePageAddress(uriList.split(/\r?\n/).find(line => line && !line.startsWith('#')));
+          if (address) return address;
+        }
+
+        const plain = clipboardData.getData('text/plain').trim();
+        if (/^https?:\/\/[^\s]+$/i.test(plain)) {
+          const address = usablePageAddress(plain);
+          if (address) return address;
+        }
+
+        return '';
+      }
+
+      async function addImage(blob, suggestedSource = '') {
+        if (!blob || !blob.type.startsWith('image/')) {
+          researchStatus.textContent = 'That item is not a supported image.';
+          return;
+        }
+
+        const card = makeCard('image', blob, suggestedSource);
+        await dbPut(card);
+        state.cards.push(card);
+        renderCards();
+
+        if (suggestedSource) {
+          researchStatus.textContent = 'A web address was found in the clipboard. It is suggested as the source; you can edit it on the card.';
+        } else {
+          researchStatus.textContent = 'Image added. Enter the page link or source title on the card; this app has not guessed a source.';
+        }
+      }
+
+      addTextButton.addEventListener('click', addTextCard);
+
+      dropZone.addEventListener('click', () => imageFile.click());
+      dropZone.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          imageFile.click();
+        }
+      });
+
+      imageFile.addEventListener('change', () => {
+        const file = imageFile.files && imageFile.files[0];
+        if (file) addImage(file);
+        imageFile.value = '';
+      });
+
+      dropZone.addEventListener('dragover', event => {
+        event.preventDefault();
+        dropZone.classList.add('dragging');
+      });
+      dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragging'));
+      dropZone.addEventListener('drop', event => {
+        event.preventDefault();
+        dropZone.classList.remove('dragging');
+        const file = [...event.dataTransfer.files].find(item => item.type.startsWith('image/'));
+        if (file) addImage(file);
+      });
+
+      document.addEventListener('paste', event => {
+        if (state.step !== 2) return;
+        const clipboard = event.clipboardData;
+        if (!clipboard) return;
+
+        const imageItem = [...clipboard.items].find(item => item.type.startsWith('image/'));
+        if (imageItem) {
+          event.preventDefault();
+          const blob = imageItem.getAsFile();
+          const address = getClipboardAddress(clipboard);
+          addImage(blob, address);
+          return;
+        }
+
+        const pastedText = clipboard.getData('text/plain');
+        if (pastedText && document.activeElement === researchText) {
+          return;
+        }
+      });
+
+      cardsGrid.addEventListener('input', event => {
+        if (!event.target.matches('.source-row input')) return;
+        const article = event.target.closest('.research-card');
+        const card = state.cards.find(item => item.id === article.dataset.cardId);
+        if (!card) return;
+        card.source = event.target.value;
+        event.target.classList.toggle('needs-source', !card.source.trim());
+        dbPut(card).catch(() => {
+          researchStatus.textContent = 'The source changed, but it could not be saved locally.';
+        });
+      });
+
+      cardsGrid.addEventListener('click', async event => {
+        if (!event.target.matches('.card-delete')) return;
+        const article = event.target.closest('.research-card');
+        const card = state.cards.find(item => item.id === article.dataset.cardId);
+        if (!card) return;
+        if (!confirm('Delete this research card?')) return;
+        await dbDelete(card.id);
+        state.cards = state.cards.filter(item => item.id !== card.id);
+        researchStatus.textContent = 'Card deleted.';
+        renderCards();
+      });
 
       projectSelect.addEventListener('change', () => {
         state.activeId = projectSelect.value;
         save();
         renderProjects();
         updateStep();
+        loadCards();
       });
 
       projectForm.addEventListener('submit', event => {
@@ -593,6 +1058,7 @@
         save();
         renderProjects();
         updateStep();
+        loadCards();
       });
 
       progressItems.forEach(item => {
@@ -622,6 +1088,7 @@
       load();
       renderProjects();
       updateStep();
+      loadCards();
     })();
   </script>
 </body>
