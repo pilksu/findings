@@ -557,6 +557,10 @@
       font-size: 12px;
     }
 
+    .print-heading {
+      display: none;
+    }
+
     .print-sheet {
       display: none;
     }
@@ -578,6 +582,12 @@
       @page { margin: 12mm; }
       body { background: white; }
       .app-shell { display: none !important; }
+      .print-heading {
+        display: block !important;
+        margin-bottom: 6mm;
+        font-family: Georgia, serif;
+        font-size: 18pt;
+      }
       .print-sheet {
         display: grid !important;
         grid-template-columns: repeat(2, 82mm);
@@ -799,6 +809,7 @@
     </main>
   </div>
 
+  <h1 class="print-heading" id="printHeading">Physical cards</h1>
   <section class="print-sheet" id="printSheet" aria-label="Printable physical cards"></section>
 
   <script>
@@ -838,6 +849,7 @@
       const addManualLink = document.querySelector('#addManualLink');
       const printCardsButton = document.querySelector('#printCardsButton');
       const printSheet = document.querySelector('#printSheet');
+      const printHeading = document.querySelector('#printHeading');
       let cardDb = null;
       const imageUrls = new Map();
 
@@ -1664,6 +1676,8 @@
       async function createPrintableCards() {
         await loadCards();
         printSheet.replaceChildren();
+        const project = activeProject();
+        printHeading.textContent = project ? `Physical cards — ${project.name}` : 'Physical cards';
 
         if (!state.cards.length) {
           const empty = document.createElement('article');
